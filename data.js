@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-11-29",
     season: 2026,
     standingsAsOf: { round: 21, name: "라스베이거스 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-11-29", file: "briefings/f1-news-2026-11-29.html", count: 21, spoilers: 6,
+      headline: "카타르 예선, 러셀 폴 — 메르세데스 맨 앞줄 독점, 안토넬리는 출발 순서에 불만 · 피렐리, 공기압·27바퀴 제한 그대로 유지 · FIA, 2030년 DRS 부활 검토 — 한국타이어는 F1 타이어 입찰 준비" },
     { date: "2026-11-28", file: "briefings/f1-news-2026-11-28.html", count: 29, spoilers: 7,
       headline: "카타르 금요일, 안토넬리가 두 연습 주행 모두 1위 — 메르세데스 연속 1·2위 · 피렐리, 15바퀴 만에 마모 100% 나온 타이어에 공기압 추가 인상 검토 · FIA, 엔진 개발 동결 확정 — 2028년 13번째 경기부터" },
     { date: "2026-11-27", file: "briefings/f1-news-2026-11-27.html", count: 25, spoilers: 13,
