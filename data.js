@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-11-29",
+    updatedAt: "2026-11-30",
     season: 2026,
-    standingsAsOf: { round: 21, name: "라스베이거스 GP" }   // 순위표 기준 시점 (결과 노출 없음)
+    standingsAsOf: { round: 22, name: "카타르 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-11-30", file: "briefings/f1-news-2026-11-30.html", count: 19, spoilers: 11,
+      headline: "스트롤, 허리 통증으로 아부다비 출전 불투명 — 애스턴 마틴은 위험한 피트 스톱으로 벌금 · 하스, 2027년용 ‘플립플롭’ 뒷날개 첫 시험 · 해밀턴 “페라리 파워 유닛, 다른 팀보다 1년 뒤처졌다”" },
     { date: "2026-11-29", file: "briefings/f1-news-2026-11-29.html", count: 21, spoilers: 6,
       headline: "카타르 예선, 러셀 폴 — 메르세데스 맨 앞줄 독점, 안토넬리는 출발 순서에 불만 · 피렐리, 공기압·27바퀴 제한 그대로 유지 · FIA, 2030년 DRS 부활 검토 — 한국타이어는 F1 타이어 입찰 준비" },
     { date: "2026-11-28", file: "briefings/f1-news-2026-11-28.html", count: 29, spoilers: 7,
@@ -253,20 +255,20 @@ window.F1DATA = {
 
   // ⚠️ 스포일러 — 드라이버 순위 (standingsAsOf 기준)
   drivers: [
-    { pos: 1,  code: "ANT", name: "키미 안토넬리",     en: "Kimi Antonelli",    team: "Mercedes",     pts: 402 },
-    { pos: 2,  code: "VER", name: "막스 페르스타펜",   en: "Max Verstappen",    team: "Red Bull",     pts: 304 },
-    { pos: 3,  code: "HAM", name: "루이스 해밀턴",     en: "Lewis Hamilton",    team: "Ferrari",      pts: 267 },
-    { pos: 4,  code: "RUS", name: "조지 러셀",         en: "George Russell",    team: "Mercedes",     pts: 264 },
-    { pos: 5,  code: "NOR", name: "랜도 노리스",       en: "Lando Norris",      team: "McLaren",      pts: 264 },
-    { pos: 6,  code: "LEC", name: "샤를 르클레르",     en: "Charles Leclerc",   team: "Ferrari",      pts: 250 },
-    { pos: 7,  code: "PIA", name: "오스카 피아스트리", en: "Oscar Piastri",     team: "McLaren",      pts: 167 },
-    { pos: 8,  code: "HAD", name: "이자크 하자르",     en: "Isack Hadjar",      team: "Red Bull",     pts: 122 },
-    { pos: 9,  code: "LAW", name: "리암 로슨",         en: "Liam Lawson",       team: "Racing Bulls", pts: 89 },
+    { pos: 1,  code: "ANT", name: "키미 안토넬리",     en: "Kimi Antonelli",    team: "Mercedes",     pts: 427 },
+    { pos: 2,  code: "VER", name: "막스 페르스타펜",   en: "Max Verstappen",    team: "Red Bull",     pts: 316 },
+    { pos: 3,  code: "RUS", name: "조지 러셀",         en: "George Russell",    team: "Mercedes",     pts: 282 },
+    { pos: 4,  code: "HAM", name: "루이스 해밀턴",     en: "Lewis Hamilton",    team: "Ferrari",      pts: 275 },
+    { pos: 5,  code: "NOR", name: "랜도 노리스",       en: "Lando Norris",      team: "McLaren",      pts: 274 },
+    { pos: 6,  code: "LEC", name: "샤를 르클레르",     en: "Charles Leclerc",   team: "Ferrari",      pts: 256 },
+    { pos: 7,  code: "PIA", name: "오스카 피아스트리", en: "Oscar Piastri",     team: "McLaren",      pts: 182 },
+    { pos: 8,  code: "HAD", name: "이자크 하자르",     en: "Isack Hadjar",      team: "Red Bull",     pts: 126 },
+    { pos: 9,  code: "LAW", name: "리암 로슨",         en: "Liam Lawson",       team: "Racing Bulls", pts: 91 },
     { pos: 10, code: "GAS", name: "피에르 가슬리",     en: "Pierre Gasly",      team: "Alpine",       pts: 52 },
     { pos: 11, code: "LIN", name: "아르비드 린드블라드", en: "Arvid Lindblad",  team: "Racing Bulls", pts: 38 },
     { pos: 12, code: "COL", name: "프랑코 콜라핀토",   en: "Franco Colapinto",  team: "Alpine",       pts: 35 },
     { pos: 13, code: "BEA", name: "올리버 베어먼",     en: "Oliver Bearman",    team: "Haas",         pts: 23 },
-    { pos: 14, code: "BOR", name: "가브리엘 보르톨레토", en: "Gabriel Bortoleto", team: "Audi",       pts: 14 },
+    { pos: 14, code: "BOR", name: "가브리엘 보르톨레토", en: "Gabriel Bortoleto", team: "Audi",       pts: 15 },
     { pos: 15, code: "HUL", name: "니코 휠켄베르크",   en: "Nico Hulkenberg",   team: "Audi",         pts: 14 },
     { pos: 16, code: "SAI", name: "카를로스 사인츠",   en: "Carlos Sainz",      team: "Williams",     pts: 11 },
     { pos: 17, code: "OCO", name: "에스테반 오콘",     en: "Esteban Ocon",      team: "Haas",         pts: 7 },
@@ -282,14 +284,14 @@ window.F1DATA = {
 
   // ⚠️ 스포일러 — 컨스트럭터 순위
   constructors: [
-    { pos: 1,  team: "Mercedes",     pts: 666 },
-    { pos: 2,  team: "Ferrari",      pts: 517 },
-    { pos: 3,  team: "Red Bull",     pts: 440 },
-    { pos: 4,  team: "McLaren",      pts: 431 },
-    { pos: 5,  team: "Racing Bulls", pts: 114 },
+    { pos: 1,  team: "Mercedes",     pts: 709 },
+    { pos: 2,  team: "Ferrari",      pts: 531 },
+    { pos: 3,  team: "Red Bull",     pts: 456 },
+    { pos: 4,  team: "McLaren",      pts: 456 },
+    { pos: 5,  team: "Racing Bulls", pts: 116 },
     { pos: 6,  team: "Alpine",       pts: 87 },
     { pos: 7,  team: "Haas",         pts: 31 },
-    { pos: 8,  team: "Audi",         pts: 28 },
+    { pos: 8,  team: "Audi",         pts: 29 },
     { pos: 9,  team: "Williams",     pts: 16 },
     { pos: 10, team: "Aston Martin", pts: 7 },
     { pos: 11, team: "Cadillac",     pts: 0 }
