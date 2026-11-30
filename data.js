@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-11-30",
+    updatedAt: "2026-12-01",
     season: 2026,
     standingsAsOf: { round: 22, name: "카타르 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-01", file: "briefings/f1-news-2026-12-01.html", count: 21, spoilers: 12,
+      headline: "볼프, 캐딜락 지분 매각설에 “겉만 번지르르하고 알맹이가 없다” · 도메니칼리 “F1은 언제나 하이브리드” · 제시카 호킨스, 인제 스피디움에서 한국 최초로 F1 차를 몬 여성" },
     { date: "2026-11-30", file: "briefings/f1-news-2026-11-30.html", count: 19, spoilers: 11,
       headline: "스트롤, 허리 통증으로 아부다비 출전 불투명 — 애스턴 마틴은 위험한 피트 스톱으로 벌금 · 하스, 2027년용 ‘플립플롭’ 뒷날개 첫 시험 · 해밀턴 “페라리 파워 유닛, 다른 팀보다 1년 뒤처졌다”" },
     { date: "2026-11-29", file: "briefings/f1-news-2026-11-29.html", count: 21, spoilers: 6,
