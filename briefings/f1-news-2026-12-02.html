@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>F1 데일리 브리핑 — 2026.12.02</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../favicon-192.png">
+<style>
+  :root {
+    --bg:#ffffff; --bg-soft:#f7f7f9; --card:#ffffff; --card-hover:#fbfbfc;
+    --text:#14141a; --text-mid:#4a4a57; --text-dim:#86868f;
+    --border:#e6e6ec; --border-soft:#f0f0f4;
+    --accent:#E10600; --accent-soft:rgba(225,6,0,.08);
+    --spoiler-bg:#fbf7f7; --spoiler-border:#ecdcdc; --chip-bg:#f2f2f5;
+    --shadow:0 1px 2px rgba(20,20,26,.04),0 8px 24px -12px rgba(20,20,26,.10);
+    --bar-bg:rgba(255,255,255,.82);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0e0e11; --bg-soft:#141419; --card:#16161b; --card-hover:#1b1b21;
+      --text:#f0f0f3; --text-mid:#b6b6c0; --text-dim:#82828e;
+      --border:#26262e; --border-soft:#1e1e25;
+      --accent:#FF3B30; --accent-soft:rgba(255,59,48,.12);
+      --spoiler-bg:#1a1416; --spoiler-border:#3a2528; --chip-bg:#1e1e25;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+      --bar-bg:rgba(14,14,17,.82);
+    }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; letter-spacing:-0.01em;
+  }
+  .wrap { max-width:720px; margin:0 auto; padding:0 24px; }
+  header { padding:72px 0 32px; }
+  .kicker { display:flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:18px; }
+  .kicker .dot { width:5px; height:5px; border-radius:50%; background:var(--accent); }
+  h1 { font-size:clamp(34px,7vw,46px); line-height:1.12; margin:0 0 20px; font-weight:800; letter-spacing:-0.035em; }
+  h1 .accent { color:var(--accent); }
+  .lede { font-size:15px; color:var(--text-mid); margin:0; padding-bottom:28px; border-bottom:1px solid var(--border); }
+  .lede b { color:var(--text); font-weight:600; }
+  .digest { margin:28px 0 0; padding:20px 22px; background:var(--bg-soft); border:1px solid var(--border-soft); border-radius:14px; }
+  .digest h2 { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim); margin:0 0 12px; }
+  .digest ol { margin:0; padding-left:20px; }
+  .digest li { font-size:14.5px; color:var(--text-mid); margin-bottom:7px; }
+  .digest li:last-child { margin-bottom:0; }
+  .digest li b { color:var(--text); font-weight:600; }
+  .bar { position:sticky; top:0; z-index:20; margin:36px 0 8px; padding:12px 0; background:var(--bar-bg); backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--border-soft); }
+  .bar-inner { display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; }
+  .chips { display:flex; gap:7px; flex-wrap:wrap; flex:1 1 auto; scrollbar-width:none; -ms-overflow-style:none; padding:2px 0; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:0 0 auto; border:1px solid var(--border); background:var(--chip-bg); color:var(--text-mid); font:inherit; font-size:13px; font-weight:500; padding:6px 13px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .15s,color .15s,border-color .15s; }
+  .chip:hover { color:var(--text); }
+  .chip[aria-pressed="true"] { background:var(--text); color:var(--bg); border-color:var(--text); }
+  .chip .n { opacity:.5; margin-left:4px; font-variant-numeric:tabular-nums; }
+  .unlock { flex:0 0 auto; border:1px solid var(--spoiler-border); background:var(--spoiler-bg); color:var(--accent); font:inherit; font-size:13px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .15s; }
+  .unlock:hover { background:var(--accent-soft); }
+  section { padding-top:44px; scroll-margin-top:70px; }
+  section.hidden { display:none; }
+  .sec-head { display:flex; align-items:baseline; gap:10px; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--text); }
+  .sec-head h2 { font-size:19px; font-weight:750; margin:0; letter-spacing:-0.02em; }
+  .sec-head .count { font-size:12px; color:var(--text-dim); font-variant-numeric:tabular-nums; margin-left:auto; font-weight:500; }
+  .art { display:flex; flex-direction:column; align-items:stretch; gap:16px; padding:26px 0; border-bottom:1px solid var(--border-soft); }
+  .art:last-child { border-bottom:none; }
+  .thumb { width:100%; height:340px; border-radius:14px; overflow:hidden; background:linear-gradient(135deg,var(--accent) 0%,#600 100%); border:1px solid var(--border-soft); }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .art-body { min-width:0; }
+  .art h3 { font-size:21px; font-weight:750; line-height:1.36; margin:0 0 6px; letter-spacing:-0.025em; }
+  .orig { font-size:13px; color:var(--text-dim); margin:0 0 11px; font-style:italic; line-height:1.45; }
+  .meta { display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px; color:var(--text-dim); margin-bottom:12px; }
+  .src { font-weight:650; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:5px; font-size:11.5px; }
+  .sum { font-size:15px; color:var(--text-mid); margin:0 0 4px; line-height:1.75; }
+  details.more { margin:8px 0 14px; }
+  details.more > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:650; color:var(--accent); padding:7px 0; user-select:none; }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary .caret { transition:transform .18s; font-size:10px; }
+  details.more[open] > summary .caret { transform:rotate(90deg); }
+  .detail-body { margin-top:2px; }
+  .detail-body p { margin:0 0 12px; font-size:15px; color:var(--text-mid); line-height:1.75; }
+  .detail-body p:last-child { margin-bottom:0; }
+  .go { display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:600; color:var(--text); text-decoration:none; border:1px solid var(--border); padding:7px 14px; border-radius:8px; transition:border-color .15s,background .15s; }
+  .go:hover { border-color:var(--text); background:var(--bg-soft); }
+  .go svg { width:11px; height:11px; }
+  details.spoiler { position:relative; border-bottom:1px solid var(--border-soft); }
+  section > details.spoiler:last-child { border-bottom:none; }
+  details.spoiler > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:20px 0; user-select:none; }
+  details.spoiler > summary::-webkit-details-marker { display:none; }
+  details.spoiler > summary .lock { flex:0 0 auto; width:44px; height:44px; border-radius:11px; display:grid; place-items:center; font-size:17px; background:var(--spoiler-bg); border:1px solid var(--spoiler-border); }
+  details.spoiler > summary .label { flex:1 1 auto; min-width:0; font-size:15px; font-weight:650; color:var(--text); line-height:1.45; letter-spacing:-0.015em; }
+  details.spoiler > summary .label .tag { color:var(--accent); font-weight:700; margin-right:4px; }
+  details.spoiler > summary .smeta { display:block; margin-top:3px; font-size:12px; font-weight:500; color:var(--text-dim); }
+  details.spoiler > summary .hint { flex:0 0 auto; font-size:12.5px; font-weight:650; color:var(--accent); background:var(--spoiler-bg); border:1px solid var(--spoiler-border); padding:7px 13px; border-radius:8px; transition:background .15s; }
+  details.spoiler > summary:hover .hint { background:var(--accent-soft); }
+  details.spoiler > summary .hint::after { content:"펼쳐 보기"; }
+  details.spoiler[open] > summary { position:absolute; top:38px; right:12px; z-index:2; padding:0; }
+  details.spoiler[open] > summary .hint { background:var(--card); box-shadow:var(--shadow); }
+  details.spoiler[open] > summary .lock, details.spoiler[open] > summary .label { display:none; }
+  details.spoiler[open] > summary .hint::after { content:"다시 접기"; }
+  details.spoiler .art { border-bottom:none; }
+  @media (max-width:560px) { details.spoiler > summary { gap:11px; } details.spoiler > summary .lock { width:38px; height:38px; font-size:15px; } }
+  .glossary { margin-top:12px; }
+  .term { padding:14px 0; border-bottom:1px solid var(--border-soft); }
+  .term:last-child { border-bottom:none; }
+  .term dt { font-size:14.5px; font-weight:700; margin-bottom:3px; }
+  .term dt span { color:var(--text-dim); font-weight:500; font-size:13px; }
+  .term dd { margin:0; font-size:14px; color:var(--text-mid); line-height:1.65; }
+  footer { margin-top:64px; padding:28px 0 56px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-dim); text-align:center; }
+  footer .brand { color:var(--accent); font-weight:650; }
+  @media (max-width:560px) {
+    .wrap { padding:0 18px; }
+    header { padding:48px 0 24px; }
+    .thumb { height:210px; }
+    .art h3 { font-size:19px; }
+    .sec-head h2 { font-size:17px; }
+    .bar-inner { flex-wrap:nowrap; flex-direction:column; align-items:stretch; }
+    .chips { flex-wrap:nowrap; overflow-x:auto; width:100%; }
+    .unlock { width:100%; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+
+  <header>
+    <div class="kicker"><span class="dot"></span> 2026년 12월 2일 수요일 <a href="../index.html" style="margin-left:auto;color:var(--text-dim);text-decoration:none;font-weight:600;letter-spacing:0;text-transform:none">← PIT WALL</a></div>
+    <h1>F1 데일리 <span class="accent">브리핑</span></h1>
+    <p class="lede">해외 매체 <b>7곳</b>(The Race · RaceFans · Motorsport.com · Motor Sport Magazine · PlanetF1 · RacingNews365 · Grandprix.com)의 기사 <b>23건</b>을 정리했습니다. 아부다비 GP 미디어 데이를 하루 앞둔 날이라 새 기사가 많지 않았고, 바로 읽을 수 있는 기사는 <b>12건</b>입니다. 메르세데스의 아부다비 첫 연습 주행 드라이버 교체, 스트롤 대타 후보로 나온 오콘, 페르스타펜의 데이토나 24시 출전 보도, 캐딜락이 밝힌 보타스 재계약 배경, 허타에게 사과한 벅스턴, 카타르 GP 출발 때 그리드에 서 있던 마셜, 리버티 미디어의 의결권 구조 변경, 르완다 GP를 아쉬워한 셱터, 알본의 결혼, 맥라렌 소송에 대한 고든 머리 측 입장, 래이쾨넨의 F1 복귀 15주년 칼럼을 담았습니다. 나머지 <b>11건</b>은 카타르 GP 결승 결과나 순위가 본문에 들어 있어 접어 두었습니다. 접힌 카드도 다른 카드와 같은 분량으로 채웠습니다. Formula1.com·Autosport·Crash.net·GPFans의 새 기사는 다른 매체와 같은 소식이어서 겹치지 않게 뺐고(GPFans의 한 건은 관련 카드 상세 번역에 합침), Racecar Engineering에는 새 F1 기사가 없었습니다.</p>
+    <div class="digest">
+      <h2>오늘의 요약</h2>
+      <ol>
+        <li><b>아부다비 주말 준비:</b> 메르세데스는 금요일 첫 연습 주행에서 러셀의 차를 리저브 드라이버 프레드 베스티에게 맡깁니다. 허리가 아픈 스트롤의 대타 후보로 오콘의 이름도 나왔지만, 애스턴 마틴은 여전히 크로퍼드를 준비시키고 있습니다.</li>
+        <li><b>경기장 밖 소식:</b> 페르스타펜이 내년 1월 데이토나 24시에 나선다는 보도가 나왔고, 리버티 미디어는 창업자의 의결권을 줄인 것이 F1 매각 준비가 아니라고 밝혔습니다. FIA는 카타르 GP 출발 때 마셜이 그리드에 서 있던 일을 계기로 절차를 강화했습니다.</li>
+        <li>🏁 카타르 GP 관련 소식 <b>11건</b> — 아래 스포일러 섹션을 열어 확인하세요.</li>
+      </ol>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="bar-inner">
+      <div class="chips" role="group" aria-label="카테고리 필터">
+        <button class="chip" data-cat="all" aria-pressed="true">전체<span class="n">23</span></button>
+        <button class="chip" data-cat="race" aria-pressed="false">🏁 레이스 위크<span class="n">4</span></button>
+        <button class="chip" data-cat="transfer" aria-pressed="false">🔄 이적/계약<span class="n">2</span></button>
+        <button class="chip" data-cat="tech" aria-pressed="false">🔧 기술/규정<span class="n">2</span></button>
+        <button class="chip" data-cat="people" aria-pressed="false">👤 드라이버/팀<span class="n">8</span></button>
+        <button class="chip" data-cat="fia" aria-pressed="false">⚖️ FIA/거버넌스<span class="n">2</span></button>
+        <button class="chip" data-cat="etc" aria-pressed="false">📰 기타<span class="n">5</span></button>
+        <button class="chip" data-cat="glossary" aria-pressed="false">📖 용어</button>
+      </div>
+      <button class="unlock" id="unlockAll" aria-pressed="false">🔓 스포일러 모두 펼치기</button>
+    </div>
+  </div>
+
+  <!-- ============================ 🏁 레이스 위크 ============================ -->
+  <section id="race" data-cat="race">
+    <div class="sec-head"><h2>🏁 레이스 위크</h2><span class="count">4건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn.racingnews365.com/2026/Russell/XPB_1456939_HiRes.jpg?v=1795798151&amp;width=1800&amp;height=945&amp;quality=75&amp;crop=5064%2C2659%2C0%2C358" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>메르세데스, 아부다비 첫 연습 주행에 러셀 대신 프레드 베스티 — 올해 네 번째 출전으로 신인 의무 채운다</h3>
+        <p class="orig">Mercedes make George Russell change for Abu Dhabi Grand Prix FP1</p>
+        <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">메르세데스가 시즌 마지막 경기 아부다비 GP의 1차 연습 주행(FP1)에서 조지 러셀(George Russell)의 차를 리저브 드라이버 프레드 베스티(Fred Vesti)에게 맡깁니다. 베스티가 올해 메르세데스 W17을 모는 것은 이번이 네 번째입니다. 한 시즌에 네 번, 정규 드라이버 한 명당 두 번씩 신인을 FP1에 내보내야 하는 FIA 규정을 마지막 경기에서 채우는 것입니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>RacingNews365에 따르면 러셀은 12월 4일(금) 야스 마리나 서킷에서 열리는 FP1 동안 차를 내주고, 그다음 세션부터 다시 운전대를 잡습니다.</p>
+        <p>덴마크 출신 베스티는 올해 바르셀로나와 부다페스트에서 키미 안토넬리(Kimi Antonelli)의 차를, 멕시코시티에서 러셀의 차를 대신 몰았습니다. 안토넬리 쪽 두 번은 이미 채웠고 러셀 쪽이 한 번 남아 있어서, 이번에는 러셀이 자리를 내주게 됐습니다.</p>
+        <p>FIA의 ‘FP1 신인 의무 출전’ 규정은 각 팀이 한 시즌에 네 번, 정규 드라이버 한 명당 두 번씩 첫 연습 주행을 신인에게 맡기도록 정하고 있습니다. 시즌 마지막 경기인 아부다비는 남은 횟수를 채우는 팀이 많은 주말입니다.</p>
+        <p>베스티는 2023년 F2에서 테오 푸르셰르(Theo Pourchaire)에 이어 종합 2위를 했고, 르망 24시에 두 번 출전했습니다. 최근 2년은 미국 내구 레이스 시리즈 IMSA에서 캐딜락 웰런 팀 소속으로 뛰면서 메르세데스 리저브 역할을 함께 맡아 왔습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://racingnews365.com/mercedes-make-george-russell-change-for-abu-dhabi-grand-prix-fp1" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://grandprix-photo-library.nyc3.cdn.digitaloceanspaces.com/photos/derivatives/v1/d9/d993ac5de39ac7cf605a5e5fde932b40089a04124f835af011444fdf9191efe7/1280w.webp" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>후속: 스트롤 대타 후보로 오콘 이름까지 나왔다 — 프랑스 중계진은 “가능성 작다”, 애스턴 마틴은 여전히 크로퍼드</h3>
+        <p class="orig">Ocon linked to Aston Martin stand-in role as Stroll faces fitness doubt</p>
+        <div class="meta"><span class="src">Grandprix.com</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">허리 통증으로 아부다비 GP 출전이 불투명한 랜스 스트롤(Lance Stroll)의 대타 후보로 에스테반 오콘(Esteban Ocon)의 이름이 거론됐습니다. 다만 프랑스 카날+ 해설자 쥘리앵 페브로(Julien Fébreau)는 오콘이 자리를 얻을 가능성이 작다고 봤습니다. 애스턴 마틴은 필요하면 리저브 드라이버 잭 크로퍼드(Jak Crawford)를 태우겠다는 입장 그대로이고, 출전 명단 변경은 아직 발표하지 않았습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>지난 보도 이후 달라진 점은 대타 후보로 오콘이라는 새 이름이 나왔다는 것입니다. 어제까지는 애스턴 마틴의 리저브 드라이버 크로퍼드만 거론됐습니다.</p>
+        <p>Grandprix.com은 오콘이 스트롤의 대타로 언급되고 있지만, 카날+ 해설자 페브로가 그 가능성을 작게 봤다고 전했습니다. PlanetF1도 스트롤이 빠지더라도 오콘이 부름을 받을 가능성은 낮다고 보도했습니다.</p>
+        <p>스트롤은 카타르 주말에 허리 통증을 겪었고, 야스 마리나에서 달리기 어려울 수 있다고 직접 말했습니다. 애스턴 마틴의 트랙 운영 책임자 마이크 크랙(Mike Krack)은 필요하면 크로퍼드를 부르는 데 아무 걱정이 없다고 했습니다. 크로퍼드는 올해 연습 주행에서 AMR26을 몰았고 팀 시뮬레이터 작업도 맡고 있습니다.</p>
+        <p>오콘은 하스가 하파엘 카마라(Rafael Camara)를 태운 뒤로 경주에 나서지 못하고 있습니다. 오콘이 시즌 뒤 애스턴 마틴 테스트에 참가한다는 이야기도 돌지만, 그것은 이번 대타 문제와 별개의 일정입니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.grandprix.com/news/ocon-linked-to-aston-martin-stand-in-role-as-stroll-faces-fitness-doubt.html" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 아부다비 GP에 걸린 기록 이야기<span class="smeta">Motorsport.com · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/YBVjgN7Y/s6/andrea-kimi-antonelli-mercedes-a10879645-b705-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>안토넬리, 아부다비에서 이기면 해밀턴의 메르세데스 한 시즌 최다승 11승과 나란히</h3>
+          <p class="orig">How Kimi Antonelli can match Lewis Hamilton Mercedes F1 record in Abu Dhabi</p>
+          <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">카타르 GP에서 올해 10번째 우승을 거둔 키미 안토넬리(Kimi Antonelli)가 일요일 아부다비에서 이기면 11승이 되어, 루이스 해밀턴(Lewis Hamilton)이 가진 메르세데스 드라이버 한 시즌 최다승 기록과 같아집니다. 메르세데스에서 한 해 12승을 한 드라이버는 없습니다. 안토넬리는 한 시즌 10승 이상을 거둔 역대 다섯 번째 드라이버이기도 합니다. 다만 승률로는 해밀턴의 기록에 미치지 못합니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>안토넬리는 이미 F1 역대 최연소 월드 챔피언이고, 메르세데스는 컨스트럭터 타이틀도 차지했습니다. 20살의 안토넬리는 카타르에서 차가 망가진 팀 동료 조지 러셀(George Russell)을 31.476초 차로 따돌리고 올해 10번째이자 통산 10번째 우승을 거뒀습니다.</p>
+          <p>해밀턴은 메르세데스에서 2014·2018·2019·2020년 네 번 한 시즌 11승을 했고, 2015·2016년에는 10승을 했습니다. 안토넬리가 23번째 경기인 아부다비에서 이기면 이 11승과 같아집니다.</p>
+          <p>한 시즌 10승 이상은 미하엘 슈마허(Michael Schumacher, 2002·2004년), 제바스티안 베텔(Sebastian Vettel, 2011·2013년), 해밀턴(여섯 번), 막스 페르스타펜(Max Verstappen, 2021·2022년과 역대 최다 19승의 2023년)에 이어 안토넬리가 다섯 번째입니다.</p>
+          <p>승률은 다릅니다. 아부다비에서 이겨도 안토넬리의 승률은 23경기 중 47.8%로, 해밀턴의 2018·2019년 52.4%에 못 미치고 16경기만 열린 2020년의 68.8%와는 차이가 큽니다.</p>
+          <p>안토넬리의 올해 우승은 중국·일본·마이애미·캐나다·모나코의 초반 다섯 번, 19번 그리드에서 출발해 이긴 몬차, 그리고 벨기에·마드리드·오스틴·루사일입니다. 427점(2위 페르스타펜보다 111점 많음)은 해밀턴의 메르세데스 최고 기록인 2019년 413점을 이미 넘었습니다. 다만 해밀턴 전성기에는 없던 스프린트 경기 점수가 더해진 숫자입니다.</p>
+          <p>10승은 발테리 보타스(Valtteri Bottas)와 함께 메르세데스 역대 다승 공동 3위에 해당합니다. 1위는 해밀턴(84승), 2위는 니코 로스베르크(Nico Rosberg, 23승)입니다. 아부다비에서 이기면 단독 3위가 되고 메르세데스의 올해 우승은 14번이 됩니다. 1년 전 신인이던 안토넬리는 아부다비에서 14번 그리드로 출발해 15위로 시즌을 마쳤습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsport.com/f1/news/kimi-antonelli-can-match-lewis-hamiltons-mercedes-record-in-abu-dhabi/10879645/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 라스베이거스·카타르 GP를 비교한 서킷 칼럼<span class="smeta">Motor Sport Magazine · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://motorsportmagazine.b-cdn.net/wp-content/uploads/2026/11/20261129F1-0156.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>라스베이거스에서 카타르까지 — 규정만으로는 안 된다, F1은 ‘맞는 서킷’에 가야 한다</h3>
+          <p class="orig">Las Vegas to Qatar, and the importance of the right F1 circuits</p>
+          <div class="meta"><span class="src">Motor Sport Magazine</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">Motor Sport Magazine이 추월 352번이 나온 라스베이거스 GP와 추월이 거의 없었던 카타르 GP를 비교하며, 2026년 차의 재미는 서킷에 크게 좌우된다고 짚었습니다. 긴 직선과 느린 코너가 있는 라스베이거스는 전기 에너지를 모으고 쓰기 좋았지만, 중속 코너가 이어지는 루사일은 그럴 곳이 없었습니다. 필자는 규정만 믿지 말고 차의 특성에 맞는 서킷을 고르는 균형이 필요하다고 주장합니다. 드라이버들도 루사일 마지막 코너를 바꾸자고 입을 모았습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>라스베이거스 GP는 50바퀴 동안 추월 352번, 선두 교체 35번이 나왔고 막스 페르스타펜(Max Verstappen)이 여러 번 선두를 내주고도 결국 우승했습니다. 일주일 뒤 루사일에서는 첫 바퀴가 지나자 추월이 손에 꼽을 정도였습니다. 두 서킷은 1년 사이 거의 바뀌지 않았지만, 2026년 차의 특성이 차이를 훨씬 크게 만들었다는 것이 필자의 진단입니다.</p>
+          <p>새 규정에서는 전기 에너지를 어디서 모으고 어디서 쓰느냐가 성적을 크게 좌우합니다. 라스베이거스는 긴 직선과 느린 코너, 낮은 기온 덕분에 에너지를 회수했다가 다음 직선에서 쓸 기회가 많았고, 제동 구간에서 추월을 마무리할 수 있었습니다. 다만 필자는 그 많은 추월이 모두 진짜 싸움이었는지는 의문이라며, 라스베이거스가 모든 서킷의 본보기는 아니라고 했습니다.</p>
+          <p>루사일은 중속의 흐르는 코너가 대부분이고 강하게 제동하는 곳이 적어 에너지를 모으기 어렵습니다. 추월할 만한 곳도 긴 메인 직선 끝 하나뿐입니다. 랜도 노리스(Lando Norris)는 “마지막 코너는 메인 직선으로 이어지는 코너로서 더 나쁠 수가 없다”며 오스틴 1번 코너처럼 넓게 만들어 여러 주행선을 쓸 수 있게 하자고 했습니다.</p>
+          <p>필자는 이 문제가 카타르만의 일이 아니라고 봤습니다. 9월 처음 열린 마드리드의 새 서킷 ‘마드링’은 처음부터 새로 설계했는데도 줄지어 달리는 경기가 됐고, 모나코는 몇 년째 마찬가지입니다. 모나코는 예외로 받아들여졌지만, 좋은 경주가 나오기 어려운 서킷을 계속 추가하는 것이 문제라는 지적입니다.</p>
+          <p>FIA도 서킷마다 차가 받는 부담이 다르다는 점을 인정해, 에너지 사용 한도를 낮춰 주는 경기를 늘리는 식으로 조정해 왔습니다. 필자는 합리적인 대응이지만, 규정을 서킷마다 고쳐야 한다면 캘린더가 차의 특성을 잘 살리고 있는지부터 따져야 한다고 썼습니다. F1이 흥행이 되는 곳을 찾아가는 현실은 인정하되, 돈이 되는 개최지와 좋은 경주 사이에서 더 나은 균형을 찾으라는 결론입니다.</p>
+          <p>드라이버들의 제안도 이어졌습니다(The Race 보도). 올리 베어먼(Ollie Bearman)은 “달리기엔 숨 막히게 멋진 트랙이지만 경기는 지루하다”면서도 “모든 경기가 라스베이거스 같으면 그건 포뮬러 E”라며 한 해 전체로는 섞여 있는 편이 좋다고 했습니다. 드라이버 협회 이사 카를로스 사인츠(Carlos Sainz)는 주변에 땅이 넉넉하니 메인 직선을 늘리고 끝에 헤어핀을 만들자고 했고, 루이스 해밀턴(Lewis Hamilton)은 “바꾸든지, 아니면 여기서 경주를 하지 말든지”라며 마지막 코너를 헤어핀으로 바꾸자고 했습니다. 아비드 린드블라드(Arvid Lindblad)는 자갈 색이 아스팔트와 비슷해 구분이 안 됐다며 색을 바꾸자고 했습니다.</p>
+          <p>루사일은 2004년 문을 연 뒤 줄곧 모토GP를 치러 온, 오토바이 경주를 먼저 생각하고 만든 서킷입니다. F1은 2021년에 처음 왔습니다. 그래서 코스를 바꾸려면 연석과 안전지대가 모토GP에 주는 영향도 따져야 합니다. 9위로 마친 리암 로슨(Liam Lawson)은 앞차 뒤에 갇혀 “아주 괴로웠다”며, 라스베이거스는 한쪽 극단이고 둘을 섞은 정도가 좋겠다고 했습니다(RacingNews365 보도).</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsportmagazine.com/articles/single-seaters/f1/las-vegas-to-qatar-and-the-importance-of-the-right-f1-circuits/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+  </section>
+
+  <!-- ============================ 🔄 이적/계약 ============================ -->
+  <section id="transfer" data-cat="transfer">
+    <div class="sec-head"><h2>🔄 이적/계약</h2><span class="count">2건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn.racingnews365.com/2026/Bottas/Bottas-Qatar.jpg?v=1796127426&amp;width=1800&amp;height=945&amp;quality=75&amp;crop=5394%2C2832%2C0%2C382" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>후속: 캐딜락 CEO “보타스의 결승 속도를 따져 봤다” — 그래도 2027년에 페레스와 함께 두는 게 옳았다</h3>
+        <p class="orig">Cadillac reveal Valtteri Bottas investigation after 'right decision' to continue together</p>
+        <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">캐딜락 F1의 CEO 댄 타우리스(Dan Towriss)가 발테리 보타스(Valtteri Bottas)와 2027년 계약을 확정하기 전에 그의 결승 속도를 따로 들여다봤다고 밝혔습니다. 연습 주행과 예선은 팀 동료 세르히오 페레스(Sergio Perez)와 비슷했지만 결승 속도가 처졌다는 것입니다. 다만 그중 일부는 보타스가 어쩔 수 없는 문제였고, 결국 경험 많은 두 드라이버를 함께 두는 것이 팀에 옳은 결정이었다고 했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>지난 보도 이후 새로 나온 것은 캐딜락이 보타스 재계약을 두고 실제로 고민했다는 CEO의 설명입니다. 지금까지는 보타스 잔류와 콜턴 허타(Colton Herta)의 리저브 제안 거절이라는 결과만 알려져 있었습니다.</p>
+        <p>보타스의 자리가 위태로웠던 적이 있느냐는 질문에 타우리스는 “정말로 살펴보고 싶었다”고 답했습니다. “경기들을 쭉 보면 연습 주행과 예선은 체코(페레스)와 비슷했지만 결승 속도가 떨어졌다. 그중 일부는 발테리가 손쓸 수 없는, 보이지 않는 곳의 문제였다. 그 부분을 들여다보고 싶었다.”</p>
+        <p>RacingNews365는 페레스가 좋은 한 해를 보낸 반면 두 드라이버 사이에 시즌 내내 차이가 있었고, 그 일부는 보타스의 차 MAC-26에 생긴 문제들로 설명된다고 덧붙였습니다. 캐딜락은 보타스가 나아져야 할 부분을 계속 살펴볼 계획입니다.</p>
+        <p>타우리스는 허타를 준비시키는 데도 힘을 쏟았다고 했습니다. “우리는 미국 팀이라 미국인 드라이버가 있는 것이 중요하다. 하지만 따져 보니 발테리가 맞는 사람이었다. 체코와 발테리를 함께 두고 싶었다. 그들의 경험, 연속성, 팀에 주는 것들 때문이다.”</p>
+        <p>허타는 F1 출전에 필요한 슈퍼 라이선스 조건은 채웠지만 F2에서 부진했고, 캐딜락의 리저브 제안을 거절한 뒤 두 라운드를 남기고 소속 팀 하이테크와 합의해 F2를 떠났습니다. 36살인 보타스는 자리가 불확실했던 동안에도 흔들리지 않았고, 타우리스는 그가 제너럴 모터스가 지원하는 신생 팀을 세우는 데 “정말 훌륭했다”고 평가했습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://racingnews365.com/cadillac-reveal-valtteri-bottas-investigation-after-right-decision-to-continue-together" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://grandprix-photo-library.nyc3.cdn.digitaloceanspaces.com/photos/derivatives/v1/56/5624c4246fdb1b427042f85e9df07952fd95c89e247745211388765aa5ee8fae/1280w.webp" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>마리 보야, 2027년 F2는 판 아메르스포르트 레이싱에서 — 애스턴 마틴 아카데미 소속 그대로</h3>
+        <p class="orig">Mari Boya joins Van Amersfoort Racing for 2027 F2 season</p>
+        <div class="meta"><span class="src">Grandprix.com</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">스페인 드라이버 마리 보야(Mari Boya)가 2027년 F2 시즌에 프레마를 떠나 판 아메르스포르트 레이싱(Van Amersfoort Racing)으로 옮깁니다. 2021년 포뮬러 리저널에서 함께했던 팀으로 돌아가는 것입니다. 보야는 애스턴 마틴 드라이버 아카데미 소속을 유지합니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>보야는 올해 프레마에서 F2 첫 시즌을 보내고 있습니다. 2025년 F3에서 종합 3위, 마카오 GP에서 2위를 한 뒤 F2로 올라왔습니다.</p>
+        <p>이번 이적으로 보야는 이미 아는 팀에서 F2 두 번째 시즌을 치르게 됩니다. Grandprix.com은 예전에 함께한 것이 다른 차, 다른 대회에서였지만, 한 해 동안 배운 것을 성적으로 바꾸는 것이 목표라고 전했습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.grandprix.com/news/mari-boya-joins-van-amersfoort-racing-for-2027-f2-season.html" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============================ 🔧 기술/규정 ============================ -->
+  <section id="tech" data-cat="tech">
+    <div class="sec-head"><h2>🔧 기술/규정</h2><span class="count">2건</span></div>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 혼다 배터리 문제와 아부다비 대책<span class="smeta">The Race · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2026/12/XPB_1458403_HiRes.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>후속: 혼다 “라스베이거스 대책으로는 부족했다” — 아부다비가 배터리 원인을 찾을 마지막 기회, 2027년에도 영향 줄 수 있다</h3>
+          <p class="orig">Honda's most confusing F1 reliability problem is back</p>
+          <div class="meta"><span class="src">The Race</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">혼다가 멕시코·브라질에서 애스턴 마틴을 멈춰 세운 배터리 문제가 카타르에서 다시 나왔다고 인정했습니다. 라스베이거스에 가져온 대책으로는 부족했다는 것입니다. 혼다는 아부다비에서 시험을 하며 근본 원인을 찾을 계획이고, 원인을 모른 채 넘어가면 구조를 바꾸는 2027년 배터리에도 문제가 이어질 수 있다고 걱정합니다. 한편 일본 기자는 알론소의 엔진 비판이 “사실과 거리가 멀다”고 반박했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>지난 보도 이후 새로 나온 것은 혼다가 아부다비에서 무엇을 할지입니다. 혼다의 트랙 책임자 오리하라 신타로(Shintaro Orihara)는 아부다비에서 원인을 찾는 시험을 하고, 2027년용 소프트웨어 일부도 이번 주말에 가져온다고 밝혔습니다.</p>
+          <p>오리하라는 The Race에 “데이터를 더 봐야 하지만 현장에서 처음 분석한 바로는 브라질·멕시코와 같은 문제로 보인다”고 했습니다. 이 문제로 페르난도 알론소(Fernando Alonso)는 카타르 결승을 중간에 포기했습니다. “라스베이거스에 대책을 가져갔지만 신뢰성을 높이기엔 부족했다. 공장과 근본 원인을 찾을 방법을 의논하고 있고, 배터리 신뢰성을 높일 대책이 분명히 하나 더 필요하다.”</p>
+          <p>2027년 배터리는 “구조를 일부 바꾸지만” 지금 문제를 이해하는 것이 여전히 중요하다고 했습니다. “내년에 영향을 줄 수 있다. 그래서 먼저 근본 원인을 알아야 하고, 아부다비가 더 분명한 그림을 얻는 데 아주 중요하다.”</p>
+          <p>원인 후보도 좁혔습니다. 문제가 없었던 라스베이거스가 훨씬 서늘했지만 오리하라는 “기온과는 관계없다”고 했고, 여름 휴식기 뒤에 넣은 업그레이드와도 “완전히 별개”라고 했습니다. 시즌 막바지라 부품이 달린 거리가 쌓인 것은 “한 가지 가능성”이라고 했습니다.</p>
+          <p>망가진 배터리를 카타르에서 일본으로 보내는 일도 골칫거리입니다. 손상된 배터리는 항공 운송에 제한이 있고, 배로는 보낼 수 있지만 시간이 오래 걸립니다. 애스턴 마틴의 마이크 크랙(Mike Krack)은 “아무도 실어 나르고 싶어 하지 않는다”고 했습니다. 오리하라에 따르면 손상된 배터리는 차에서 떼어 낸 뒤 24시간 격리 구역에 두고, 전문가가 와서 완전히 방전시킨 다음, 다른 전문가가 분해해 부품을 하나씩 살펴야 합니다.</p>
+          <p>한편 알론소가 카타르에서 “코너에서는 하스·윌리엄스보다 훨씬 빠른데 직선에서 몇 초씩 잃는다. 우리는 다른 리그에 있다”고 한 데 대해, 일본 기자 요네야 미네오키(Mineoki Yoneya)는 웹 스포르티바에 “사실과 거리가 멀다”고 썼습니다(GPFans 보도). 엔진 성능이 뒤지는 것은 맞지만 몇 초씩 차이 날 수는 없고, 12바퀴 뒤 앞이 빈 상태에서 알론소는 알핀의 프랑코 콜라핀토(Franco Colapinto)보다 1초 느렸으며, 두 번째 구간에서 카마라를 따라잡을 때 코너가 압도적으로 빨라 보인 것은 타이어가 8바퀴 더 새것이었기 때문이라는 것입니다. 그는 더 좋은 엔진을 가진 차들도 이 서킷에서는 추월하지 못했다고 덧붙였습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.the-race.com/formula-1/hondas-most-confusing-f1-reliability-problem-is-back/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 카타르 GP 해밀턴의 핸들 화면 문제 분석<span class="smeta">Motorsport.com · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/0o5AarjY/s6/lewis-hamilton-ferrari-vsc-end-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>해밀턴의 핸들 화면에 무슨 일이 있었나 — ‘VSC 종료’ 알림이 몇 초 늦게 떠 직선에서 급감속, 르클레르와 시속 115km 차이</h3>
+          <p class="orig">What actually went wrong with Lewis Hamilton’s steering wheel in F1 Qatar GP</p>
+          <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">카타르 GP에서 가상 세이프티 카(VSC)가 끝날 때 루이스 해밀턴(Lewis Hamilton)이 메인 직선에서 갑자기 속도를 줄여, 팀 동료 샤를 르클레르(Charles Leclerc)가 시속 약 115km 차이로 스쳐 지나갔습니다. Motorsport.com은 핸들 화면에 ‘VSC 종료’ 알림이 제때 뜨지 않다가 몇 초 뒤 갑자기 나타난 것이 원인이라고 분석했습니다. 핸들과 차의 GPS 장치 사이 통신에 문제가 있었습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>기사는 먼저 페라리의 카타르 성적을 짚습니다. 우승한 키미 안토넬리(Kimi Antonelli)가 해밀턴·르클레르보다 1분 앞서 들어왔지만, 그 차이가 전부는 아니라는 것입니다. 르클레르는 첫 피트 스톱에서 문제가 생겨 약 10초를 잃었고, 해밀턴은 막판에 차의 균형 문제와 싸웠습니다. 막스 페르스타펜(Max Verstappen)·랜도 노리스(Lando Norris)와의 실제 속도 차이는 결과만큼 크지 않았다고 봤습니다.</p>
+          <p>VSC가 걸리면 드라이버의 핸들에는 보라색 계열의 전용 화면이 뜨고, 시작과 종료 임박을 알려 재출발을 준비하게 합니다. 해밀턴에게는 문제가 두 가지 있었습니다. 첫째는 VSC 동안 지켜야 하는 기준 시간(델타)이었습니다. VSC 전에는 이사크 하자르(Isack Hadjar) 바로 뒤에 있었는데, 그 바퀴가 끝났을 때는 5초 더 뒤처져 있었습니다.</p>
+          <p>둘째가 더 컸습니다. VSC가 끝나갈 때 ‘VSC 종료 중’ 알림이 떠야 하는데, 해밀턴의 화면은 그냥 평소 레이스 화면으로 돌아갔습니다. 주행 기록을 보면 해밀턴은 마지막 코너를 나오며 완전히는 아니지만 다시 가속하고 있었습니다.</p>
+          <p>그런데 몇 초 뒤 ‘VSC 종료 중’ 알림과 FIA 경고등이 갑자기 켜졌습니다. 기준 시간보다 빨리 달리면 벌을 받기 때문에 해밀턴은 본능적으로 가속 페달에서 발을 떼고 제동하며 4단까지 내렸습니다. 올바른 순서로 알림을 받은 르클레르는 전속력으로 직선을 달리고 있었고, 마지막 순간에 피해야 했습니다. 기사는 위험할 수 있었던 장면이라고 평했습니다.</p>
+          <p>해밀턴은 무전으로 “계기판이 노란 깃발 구간이라고 알려 줘서 속도를 크게 줄여야 했다. 앞의 메르세데스는 계속 멀어져서 ‘무슨 일이지?’ 싶었다”고 했습니다. 레이스 엔지니어는 핸들과 차의 GPS 장치 사이에 통신 문제가 생겼다고 설명했습니다.</p>
+          <p>레이스 컨트롤 설비는 F1과 FIA가 관리하기 때문에, 페라리 엔지니어들은 FIA·FOM과 함께 원인을 찾았습니다. 얼마 뒤 해밀턴은 핸들에 다른 차와의 간격을 실시간으로 보여 주는 FIA 지정 장치 ‘가상 거울’도 믿지 말라는 지시를 받았는데, GPS 문제를 뒷받침하는 또 하나의 근거였습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsport.com/f1/news/what-went-wrong-with-lewis-hamiltons-steering-wheel-in-f1-qatar-gp/10879601/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+  </section>
+
+  <!-- ============================ 👤 드라이버/팀 ============================ -->
+  <section id="people" data-cat="people">
+    <div class="sec-head"><h2>👤 드라이버/팀</h2><span class="count">8건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/YMXbr132/s6/max-verstappen-red-bull-racing-2.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>페르스타펜, 내년 1월 데이토나 24시 출전 보도 — 메르세데스-AMG GT3로 GTD 프로 클래스</h3>
+        <p class="orig">Report: Max Verstappen to compete in Rolex 24 at Daytona</p>
+        <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">막스 페르스타펜(Max Verstappen)이 내년 1월 북미 최대 내구 레이스인 롤렉스 데이토나 24시에 처음 출전한다고 디 애슬레틱이 보도했습니다. 메르세데스-AMG GT3를 타고 GTD 프로 클래스에 나설 것으로 알려졌습니다. Motorsport.com도 출전 논의가 꽤 오래 이어져 왔다고 확인했고, 공식 발표는 이번 주 후반으로 예상됩니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>페르스타펜은 라스베이거스 GP를 앞두고 데이토나를 다녀왔는데, 당시에는 레드불 촬영 일정이라고 설명했습니다. 지난달 데이토나 24시 출전을 묻는 질문에는 “알아보는 중이다. 꼭 해 보고 싶은 경기”라고만 답했습니다.</p>
+        <p>화요일 보도에 따르면 차는 메르세데스-AMG GT3이고 클래스는 GTD 프로입니다. 데이토나 24시에는 프로토타입 두 클래스(GTP·LMP2)와 GT 두 클래스(GTD 프로·GTD)가 함께 달립니다.</p>
+        <p>페르스타펜이 운영하는 내구 레이스 팀도 메르세데스-AMG GT3를 쓰고 있고, 올해 뉘르부르크링 24시에 루카스 아워(Lucas Auer)·쥘 구농(Jules Gounon)·다니엘 훈카데야(Daniel Juncadella)와 함께 출전했습니다. 네 번 F1 챔피언에 오른 페르스타펜은 아직 IMSA 경기에 나선 적이 없습니다.</p>
+        <p>IMSA는 12월 11~13일 데이토나에서 테스트를 엽니다. 12월 6일 아부다비에서 F1 시즌이 끝난 직후인데, 페르스타펜이 참가할지는 알려지지 않았습니다. 이번이 65회째인 데이토나 24시 출전 공식 발표에서 함께할 팀과 동료 드라이버가 공개될 것으로 보입니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.motorsport.com/imsa/news/report-max-verstappen-to-compete-in-rolex-24-at-daytona/10879741/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F12%2F01105647%2FIMAGE-WITH-COLOUR-NEON-1.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>후속: 윌 벅스턴, 허타에게 공개 사과 — “쓰러진 사람을 걷어찼다, 내 기준에 못 미쳤다”</h3>
+        <p class="orig">Will Buxton apologises for Colton Herta outburst after F1 snub</p>
+        <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">캐딜락의 리저브 제안을 거절하고 F2를 떠난 콜턴 허타(Colton Herta)를 “극도로 유치하다”고 비판했던 해설자 윌 벅스턴(Will Buxton)이 공개 사과했습니다. 벅스턴은 허타의 선택에 대한 실망을 사람에 대한 실망처럼 드러냈고 분석도 제대로 하지 못했다고 인정했습니다. 다만 허타의 결정에 동의하지 않는다는 생각은 그대로라고 했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>지난 보도 이후 달라진 점은 벅스턴이 자신의 발언을 거두고 사과했다는 것입니다. F1 해설을 하다가 인디카 중계로 옮긴 벅스턴은 지난주 팟캐스트 ‘스피드 온 폭스’에서 허타의 태도를 강하게 비판했습니다.</p>
+        <p>벅스턴은 같은 방송에서 “우리는 드라이버와 팀에 책임을 묻는 만큼 우리 자신에게도 책임을 물어야 한다”며 “지난주 나는 나 자신과 시청자들을 실망시켰다. 무엇보다 콜턴 허타에게 사과하고 싶다. 내가 스스로 정한 기준에 못 미쳤다”고 했습니다.</p>
+        <p>이어 “그의 선택에 대한 실망이 그 사람에 대한 실망처럼 드러났고, 내 분석은 제대로 된 것이 아니었다. 이 방송은 레이싱에 대한 사랑과 사람을 북돋는 것이 중심인데 나는 정반대로 했다. 더 나쁜 건 쓰러진 사람을 걷어찼다는 것”이라고 했습니다. 아침에 딸을 학교에 보내며 ‘누군가가 좋은 하루를 보내는 이유가 되라’고 말했는데 지난주의 자신은 그런 사람이 아니었다고도 했습니다.</p>
+        <p>생각 자체가 바뀐 것은 아닙니다. 벅스턴은 “여전히 콜턴의 결정에 동의하지 않지만, 시간이 지나 그가 옳고 내가 틀렸다고 밝혀지길 바란다. 지난주에는 더 나은 방법이 있었다. 전달 방식이 잘못됐고 정말 미안하다”고 했습니다.</p>
+        <p>허타는 미국의 새 F1 드라이버가 되겠다며 2025년을 끝으로 인디카를 떠나 F2로 내려왔지만 기대만큼 성적을 내지 못했습니다. 슈퍼 라이선스는 얻었으나 캐딜락이 2027년에도 보타스·페레스를 그대로 두기로 하면서 자리가 없었고, 두 라운드를 남기고 F2를 떠났습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.planetf1.com/news/colton-herta-will-buxton-apology-cadillac" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://motorsportmagazine.b-cdn.net/wp-content/uploads/2026/12/20121102F1-0252.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>“그냥 내버려 둬” — 키미 래이쾨넨의 F1 ‘2막’은 더 평가받아야 한다</h3>
+        <p class="orig">Just leave him alone: Kimi Räikkönen's second act deserves more credit</p>
+        <div class="meta"><span class="src">Motor Sport Magazine</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">칼럼니스트 맷 비숍(Matt Bishop)이 키미 래이쾨넨(Kimi Räikkönen)의 F1 복귀 발표 15주년을 맞아 그의 두 번째 F1 시절을 돌아봤습니다. 2년 동안 랠리와 나스카를 하다 2012년 로터스로 돌아온 래이쾨넨은 그해 아부다비에서 우승했고 시즌 3위를 했습니다. 페라리로 돌아간 뒤에는 2018년 오스틴에서 114경기 만에 마지막 우승을 거뒀습니다. 필자는 2막이 1막만큼 그의 실력과 사람됨을 잘 보여 준다고 말합니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>래이쾨넨은 2011년 11월 29일, 이듬해 F1에 돌아온다고 발표했습니다. 그 전 두 해는 월드 랠리 챔피언십(WRC)에서 보냈습니다. 2010년 시트로엥 주니어 팀에서 시작해 세 번째 대회인 요르단 랠리에서 8위를 하며, 카를로스 로이테만(Carlos Reutemann)에 이어 F1과 WRC 양쪽에서 점수를 딴 역대 두 번째 드라이버가 됐습니다. 2주 뒤 터키에서는 5위를 했습니다.</p>
+        <p>2011년에는 자신을 위해 꾸려진 팀 ‘아이스 원 레이싱’에서 시트로엥 DS3 WRC를 몰아 여섯 대회에서 점수를 땄고, 나스카 하위 시리즈에도 두 번 나갔습니다. 필자는 그가 그저 하고 싶어서 이 모든 것을 했던 것 같다고 썼습니다.</p>
+        <p>래이쾨넨의 F1 경력은 2001~2009년과 2012~2021년, 두 부분으로 나뉩니다. 회고는 대개 전반부에 몰립니다. 맥라렌에서 2003·2005년 타이틀을 아깝게 놓쳤고, 2007년 페라리에서 마지막 두 경기를 이겨 1점 차로 챔피언이 된 시기입니다.</p>
+        <p>2년 공백이 감각을 무디게 했을 것이라는 예상과 달리, 2012년 로터스에서 그는 곧바로 성과를 냈습니다. 아부다비 GP 우승에 포디움 여섯 번을 더해 시즌 3위를 했고, 20경기 가운데 19경기에서 점수를 땄습니다. 아부다비에서 엔지니어에게 한 “그냥 내버려 둬, 뭘 해야 하는지 알아”라는 무전은 F1에서 가장 오래 기억되는 말 가운데 하나가 됐습니다. 필자는 이것이 웃긴 말이기도 했지만, 피트에서 끊임없이 지시가 오는 시대에 대한 고집스러운 선언이었다고 봤습니다.</p>
+        <p>2013년에는 개막전 호주 GP를 이기고 포디움에 일곱 번 더 올랐지만, 허리 수술로 마지막 두 경기를 뛰지 못했습니다. 이후 페라리에서는 2014년 페르난도 알론소(Fernando Alonso), 2015~2018년 제바스티안 베텔(Sebastian Vettel) 옆에서 달렸습니다. 필자는 이 시기의 그를 팬들에게 사랑받되 팀의 주인공이 되려는 욕심은 덜했던 클레이 레가초니(Clay Regazzoni)의 페라리 말년에 견줬습니다.</p>
+        <p>그래도 번뜩이는 순간은 있었습니다. 페라리에서 다섯 시즌 동안 포디움 25번을 했고, 39번째 생일을 나흘 넘긴 2018년 오스틴에서 3번 그리드로 출발해 첫 코너에서 선두로 나선 뒤 한 번만 피트에 들어가는 전략으로 타이어를 아끼며 막스 페르스타펜(Max Verstappen)과 루이스 해밀턴(Lewis Hamilton)을 각각 1.281초, 2.342초 차로 막아 냈습니다. 통산 21번째이자 마지막 우승이었고, 114경기 이어진 무승을 끝냈습니다. 필자는 그해 은퇴했다면 멋진 마무리였겠지만 그는 세 시즌을 더 달렸다고 덧붙였습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.motorsportmagazine.com/articles/single-seaters/f1/just-leave-him-alone-kimi-raikkonens-second-act-deserves-more-credit/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 카타르 GP 메르세데스 무전 지시의 배경<span class="smeta">Motorsport.com · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/6zoDaxe0/s6/george-russell-mercedes-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>후속: 볼프가 안토넬리와 러셀의 싸움을 멈춘 이유 — “2016년 스페인이 떠올랐다”</h3>
+          <p class="orig">The reason why Toto Wolff stopped Kimi Antonelli's fight with George Russell at Qatar GP</p>
+          <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">메르세데스의 토토 볼프(Toto Wolff) 대표가 카타르 GP 초반 키미 안토넬리(Kimi Antonelli)에게 조지 러셀(George Russell) 공격을 멈추라고 한 이유를 설명했습니다. 루이스 해밀턴(Lewis Hamilton)과 니코 로스베르크(Nico Rosberg)가 서로 부딪쳐 둘 다 멈춘 2016년 스페인 GP가 떠올랐다는 것입니다. 볼프는 평소에는 두 드라이버가 자유롭게 싸우게 둔다고 강조했습니다. 데이비드 쿨사드(David Coulthard)는 이런 지시가 일상이 될까 걱정했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>지난 보도 이후 새로 나온 것은 볼프가 직접 밝힌 이유입니다. 지난번에는 볼프가 무전으로 싸움을 멈췄다는 사실까지만 전해졌습니다.</p>
+          <p>카타르 결승에서 러셀은 폴 포지션, 안토넬리는 2번 그리드에서 출발했고 두 대는 첫 11바퀴 동안 뒤차들을 7초 넘게 따돌렸습니다. 러셀은 2바퀴째에 파편을 밟아 차 바닥이 망가졌고, 그 틈에 안토넬리가 1번과 4번 코너에서 추월을 시도했습니다. 러셀이 잘 막아 냈지만 볼프는 첫 타이어 구간이 끝날 때까지 싸우지 말라고 무전으로 지시했습니다.</p>
+          <p>2016년 바르셀로나에서는 폴 포지션의 해밀턴과 2번 그리드의 로스베르크가 4번 코너에서 부딪쳐 함께 탈락했고, 레드불 데뷔전이던 막스 페르스타펜(Max Verstappen)이 우승했습니다. 볼프는 “두 대가 거기 멈춰 서는 걸 원하지 않았다”고 했습니다.</p>
+          <p>볼프는 “그냥 평소대로의 일이다. 우리는 둘이 경쟁하게 두고, 아침에도 그렇게 말했다. 하지만 우승이나 1·2위, 그리고 조지의 챔피언십 점수를 위태롭게 하고 싶지는 않았다. 보기 즐거운 수준을 조금 넘어섰기 때문에 즉시 멈춰야 했다”고 설명했습니다. 러셀의 손상이 확인된 뒤에는 다시 자유롭게 싸워도 된다고 알렸다고 합니다.</p>
+          <p>러셀은 파편을 빼내려던 피트 스톱이 10.3초 걸리면서 안토넬리 뒤로 밀렸고, 안토넬리가 31초 차로 우승했습니다. 막판에 안토넬리가 우승을 넘겨주겠다고 한 데 대해 볼프는 “그런 생각을 했다니 듣기 좋지만, 드라이버에게 우승을 포기하라고 할 수는 없다. 30초 뒤에 있는 상황에서 그런 시나리오는 없었다”고 했습니다.</p>
+          <p>시상식 대기실에서는 3위 오스카 피아스트리(Oscar Piastri)가 “로스베르크·해밀턴 같은 상황 좀 만들어 주지 그랬냐”고 농담했고, 안토넬리는 “토토가 바로 무전으로 끼어들었다”고 답했습니다.</p>
+          <p>전 F1 드라이버 쿨사드는 팟캐스트에서 메르세데스와 페라리가 모두 ‘자리 지켜라, 싸우지 마라’고 지시한 것이 조금 걱정된다고 했습니다(RacingNews365 보도). “라스베이거스에서 추월 잔치를 벌여 놓고, 어차피 추월이 안 되는 트랙에서는 ‘제발 싸우지 마’라고 한다. 팀 동료는 친구가 아니다. 네 실패가 팀 동료의 성공이다.” 그는 앞으로 팀의 지시를 듣지 않을 드라이버는 페르스타펜 한 명뿐일 것이라며, 누구도 그에게 팀을 위해 양보하라고 말하지 못할 것이라고 했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsport.com/f1/news/the-reason-for-toto-wolff-stopping-kimi-antonellis-fight-with-george-russell-at-f1s-qatar-gp/10879607/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 맥라렌 드라이버의 카타르 GP 뒤 소감과 팀의 평가<span class="smeta">Motorsport.com · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/0R7B33o2/s6/oscar-piastri-mclaren-a10879389-b706-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>피아스트리 “내 부진의 원인은 파워 유닛이 아니다” — 스텔라는 두 경기 연속 3위에도 “돌파구라고 하진 않겠다”</h3>
+          <p class="orig">Oscar Piastri: Power units “aren’t really the cause of my struggles” in 2026</p>
+          <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">오스카 피아스트리(Oscar Piastri)가 카타르 GP에서 두 경기 연속 3위를 하고도, 올해 부진의 원인은 2026년 파워 유닛이 아니라 맥라렌 차의 균형과 타이어 다루기라고 말했습니다. 2027년에 전기 비중을 줄이는 규정 변경이 자신에게 유리하냐는 질문에도 “조금은”이라고만 답했습니다. 안드레아 스텔라(Andrea Stella) 대표는 최근 성적이 고무적이지만 돌파구라고 부르지는 않겠다고 했습니다. 맥라렌은 레드불과 456점 동점으로 아부다비에 갑니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>4번 그리드에서 출발한 피아스트리는 팀 동료 랜도 노리스(Lando Norris)가 첫 바퀴에 클러치 문제를 겪는 사이 앞으로 나섰고, 막스 페르스타펜(Max Verstappen)을 1.237초 차로 막아 3위를 했습니다. 카타르 GP 네 번 출전에 네 번째 포디움이고, ‘오늘의 드라이버’에도 뽑혔습니다.</p>
+          <p>이번 주말이 반등의 신호냐는 질문에 그는 “알기 어렵다”고 했습니다. “늘 좋아하고 편했던 서킷이고, 이번 주말은 차에서 뭐가 필요한지, 어떻게 해야 빠른지 잘 맞아떨어졌다. 올해 몇몇 경기와 비교하면 좋은 변화다.”</p>
+          <p>파워 유닛 이야기에는 선을 그었습니다. “솔직히 올해 내 어려움의 원인은 파워 유닛이 아니다. 지금 차의 균형과 접지력으로 어떻게 최대한을 끌어내느냐의 문제다. 타이어와 차를 제대로 쓰려면 작년과 아주 다르게 몰아야 한다. 아직 원하는 속도에는 못 미치지만 최근 두 주말은 좋은 방향으로 한 걸음 나아갔다.”</p>
+          <p>F1과 FIA는 에너지 운용에 지나치게 기대는 경주를 줄이려고 2027년 엔진 대 전기 비율을 53:47에서 58:42로 바꾸기로 했습니다. 연료 흐름을 5% 늘리고 기본 레이스 거리를 305km에서 290km로 줄이며, 2028년에는 60:40으로 갑니다.</p>
+          <p>맥라렌도 올해 차 MCL40의 예민한 움직임을 인정해 왔습니다. 노리스는 “모든 코너에서 칼날 위에 있는 것 같다”고 표현했고, 스텔라는 10월 싱가포르 GP 뒤 이 특성이 부드럽게 모는 피아스트리와 맞지 않으며 2027년 차 MCL41 전에는 근본적으로 고치기 어렵다고 했습니다.</p>
+          <p>숫자도 달라졌습니다. 지난해 7승에 410점으로 시즌 3위였던 피아스트리는 올해 우승 없이 포디움 네 번, 182점으로 7위입니다. 올해 3승을 한 노리스(274점, 5위)보다 92점 적습니다. 그래도 17번 그리드에서 3위까지 올라온 라스베이거스에 이어 두 경기 연속 좋은 흐름입니다.</p>
+          <p>스텔라는 “돌파구라고 말하지는 않겠다”면서도(PlanetF1 보도) 성적이 안 나올 때도 기술과 운전 양쪽에서 나아지는 흐름을 보고 있었고 이제 보상을 받기 시작했다고 했습니다. 업그레이드와, 피아스트리에게 잘 맞는 카타르의 코스도 도움이 됐을 것이라고 했습니다. “레드불과의 작은 챔피언십에서 두 드라이버 모두 점수를 많이 따야 하니, 시즌을 마무리하는 가장 좋은 방식”이라고도 했습니다. 피아스트리의 직전 포디움은 5월 초 마이애미였습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsport.com/f1/news/oscar-piastri-power-units-arent-really-the-cause-of-my-struggles-in-2026/10879389/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 레드불 대표의 카타르 GP 하자르 관련 발언<span class="smeta">Motorsport.com · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/Y9lNZV72/s6/isack-hadjar-red-bull-racing-a10879382-b707-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>레드불 메키스 “하자르에게 빚을 졌다” — 앞날개 문제는 “우리 잘못”, 순서 바꾸기는 “쉬운 결정”</h3>
+          <p class="orig">Red Bull admits “we owe him one” after Isack Hadjar’s Qatar front wing failure</p>
+          <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">레드불의 로랑 메키스(Laurent Mekies) 대표가 카타르 GP에서 이사크 하자르(Isack Hadjar)의 경기를 망친 앞날개 문제를 팀 책임으로 돌리며 “우리가 그에게 빚을 졌다”고 말했습니다. 예선에서 막스 페르스타펜(Max Verstappen)을 0.041초 앞섰던 하자르는 초반 5위로 달리다 앞날개 이상으로 자리를 내주고 날개를 바꾸느라 8위로 마쳤습니다. 메키스는 라스베이거스 때의 고장과는 무관하다고 했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>하자르는 첫 바퀴에 코스를 벗어났다 돌아온 직후부터 앞날개에 문제가 생겼습니다. 이때 튄 자갈이 뒤따르던 페르스타펜의 차에도 날아갔습니다. 주행 기록에 다운포스 손실이 바로 나타났고 앞의 오스카 피아스트리(Oscar Piastri)가 멀어지자, 레드불은 하자르에게 페르스타펜을 앞으로 보내라고 지시했습니다.</p>
+          <p>메키스는 “거의 곧바로 이사크의 앞날개에 뭔가 제대로 작동하지 않는다는 걸 봤다. 랩 타임을 꽤 잃을 걸 알았다. 피아스트리가 사라지는 걸 봤고 이사크의 차가 정상이 아니라는 걸 알았으니 순서를 바꾸는 건 쉬운 결정이었다”고 했습니다.</p>
+          <p>하자르는 첫 피트 스톱에서 앞날개를 교체했습니다. 가상 세이프티 카 때 레드불이 두 대를 연달아 불러들인 탓에 정지 시간이 더 길어졌고(RacingNews365 보도), 순위가 크게 떨어진 뒤 8위까지 올라왔습니다. 페르스타펜은 4위였습니다.</p>
+          <p>메키스는 새 날개를 단 뒤의 속도를 높이 평가했습니다. “이번 주말 차의 성능을 생각하면 예선도 강했고, 차를 고친 뒤 결승 속도도 강했다. 그 점에서는 아주 만족한다. 하지만 앞날개는 우리 책임이고, 그래서 피트 스톱이 길어져 자리를 잃었다. 우리가 그에게 빚을 졌다.”</p>
+          <p>하자르는 라스베이거스에서도 직선용 모드에서 날개판을 닫다가 앞날개가 주저앉아 4번 그리드에서 15위로 밀렸습니다. 레드불은 카타르를 앞두고 앞날개를 보강했습니다. 연석을 밟은 것이 원인이냐는 질문에 메키스는 “라스베이거스 문제와는 전혀 관계없다. 주운 손상도 일부 있지만 우리 쪽에 만족스럽지 않은 부분이 있었다. 우리 잘못이라고 본다”고 답했습니다.</p>
+          <p>하자르는 첫 구간을 “괴로웠다. 차를 거의 몰 수 없었다”고 돌아봤습니다. 메키스가 “빚을 졌다”고 말한 것은 10월 싱가포르에 이어 6주 사이 두 번째입니다. 카타르에서 맥라렌이 25점, 레드불이 16점을 따면서 두 팀은 456점 동점으로 컨스트럭터 3위를 놓고 아부다비에 갑니다. 하자르는 포디움 세 번, 126점으로 드라이버 순위 8위입니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsport.com/f1/news/red-bull-admits-we-owe-him-one-after-isack-hadjars-qatar-front-wing-failure/10879382/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 해밀턴이 돌아본 페라리의 2026 시즌<span class="smeta">RacingNews365 · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn.racingnews365.com/2026/Hamilton/XPB_1457879_HiRes.jpg?v=1795897116&amp;width=1800&amp;height=945&amp;quality=75&amp;crop=5268%2C2766%2C0%2C373" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>해밀턴 “내가 요구한 앞 서스펜션과 브레이크가 차를 앞으로 밀었다” — 페라리 컨스트럭터 2위에 “분명한 위안”</h3>
+          <p class="orig">Lewis Hamilton highlights his Ferrari influence behind F1 form turnaround</p>
+          <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">루이스 해밀턴(Lewis Hamilton)이 페라리가 올해 컨스트럭터 2위를 확정한 데 대해, 자신이 요구한 변화들이 차를 발전시켰다고 말했습니다. 지난해 요청한 앞 서스펜션과 브레이크를 두 드라이버가 모두 쓰게 됐고, 팀의 일하는 방식도 여러 곳을 바꿨다는 것입니다. 페라리는 지난해 4위에서 2위로 올라섰지만, 최근 경기들에서는 이유를 알 수 없는 부진을 겪고 있습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>페라리는 올해도 타이틀 경쟁에는 못 미쳤지만 컨스트럭터 순위에서 지난해 4위보다 두 계단 오른 2위를 확정했습니다. 지난해 한 번도 3위 안에 들지 못했던 해밀턴은 올해 우승 한 번을 포함해 포디움에 일곱 번 올랐습니다.</p>
+          <p>힘든 시즌 속에 2위가 위안이 되느냐는 RacingNews365의 질문에 해밀턴은 “분명히 그렇다”고 답했습니다. “이 팀에서 컨스트럭터 2위는 처음이다. 올해 초 내가 요청한 변화들과 함께 이룬 것이다.”</p>
+          <p>구체적인 예도 들었습니다. “작년에 내가 요청한 앞 서스펜션을 차에 달았고 결국 둘 다 1년 내내 썼다. 내가 요청한 브레이크도, 내가 속도를 내기 시작하자 다른 쪽 차도 요청해서 따라왔다. 이런 것들이 차를 앞으로 밀어 줬다. 보이지 않는 곳에서 일하는 절차도 많이 바꿨다.”</p>
+          <p>다만 올해도 기복이 있었습니다. 시즌 중반과 최근 경기들에서는 포디움이 드물었습니다. 해밀턴은 “최근 두 경기는 왜 그런지 모르겠다. 아마 직선일 텐데, 여기(카타르)서 왜 이렇게 고전했는지는 정말 모르겠다”고 했습니다.</p>
+          <p>그래도 한 해 전체는 긍정적으로 봤습니다. “팀에게 강한 한 해였다. 나아질 곳이 많지만 분명히 한 걸음 나아갔다. 레드불과 맥라렌보다 앞선 2위는 공장에서 일하는 사람들의 놀라운 노력 덕분이다.” 올해 페라리보다 앞선 팀은 큰 차이로 달아난 메르세데스뿐입니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://racingnews365.com/lewis-hamilton-points-to-his-ferrari-influence-over-2026-f1-improvements" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 카타르 GP 뒤 메르세데스 차고 영상 해프닝<span class="smeta">Motorsport.com · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/2dEoejBY/s6/george-russell-mercedes-a10879406-b705-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>메르세데스 “이런, 다른 이탈리아 팀이었네요. 미안해요 페라리” — 볼프가 러셀 차의 파편을 페라리 것으로 착각</h3>
+          <p class="orig">Mercedes issues apology after mistakenly blaming Ferrari for George Russell’s Qatar GP damage</p>
+          <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">메르세데스가 카타르 GP 직후 차고에서 찍은 영상을 공개하며 페라리에 장난 섞인 사과를 했습니다. 영상에서 토토 볼프(Toto Wolff) 대표와 팀원은 조지 러셀(George Russell)의 차 바닥에 박힌 파편을 페라리 부품으로 짐작했습니다. 실제로는 또 다른 이탈리아 팀 레이싱 불스의 앞날개 끝판이었습니다. 이 파편 때문에 러셀은 한 바퀴에 0.75~1초를 잃었습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>영상에서 볼프는 러셀의 63번 W17 옆에 쪼그려 앉아 바닥 앞쪽에 낀 조각을 살펴보며 “차에서 꽤 많이 떨어져 나왔네. 저게 뭐지?”라고 묻습니다.</p>
+          <p>곁에 있던 팀원은 색을 보고 페라리를 지목했습니다. “페라리 거예요. 페라리 끝판처럼 흰색이니까요. 레드불은 흰색이 없어요. 그리고 직조에 케블라가 들어 있으니 F1 차가 확실해요. F2라면 이게 없을 거예요.” 볼프는 페라리가 충돌에 얽혔느냐고 묻더니 “사진 찍어서 보내 줘. 페라리에 돌려줘야 할지도 모르니까”라고 농담했습니다.</p>
+          <p>하지만 메르세데스는 영상을 올리며 설명을 바로잡았습니다. 붙인 글은 “이런, 다른 이탈리아 팀이었네요. 미안해요 페라리”였습니다.</p>
+          <p>진짜 주인은 이탈리아 파엔차에 본부를 둔 레이싱 불스였습니다. 첫 바퀴에 팀 동료 리암 로슨(Liam Lawson)과 얽힌 아비드 린드블라드(Arvid Lindblad)가 스티로폼 거리 표지판을 들이받았고, 41번 차의 앞날개 끝판을 비롯한 파편이 코스에 흩어졌습니다.</p>
+          <p>폴 포지션에서 출발해 선두를 달리던 러셀은 2바퀴째에 그 파편 위를 그대로 지나갔고, 끝판이 차 바닥 앞부분과 스플리터에 끼었습니다. 팀 엔지니어들에 따르면 다운포스가 약 20포인트 줄어 한 바퀴에 0.75초에서 1초 가까이 손해를 봤습니다. 35바퀴째 두 번째 피트 스톱에서 정비사들이 조각을 잡아 빼려 했지만 10초가 걸리고도 일부만 빠졌고 스플리터 지지대까지 상했습니다. 볼프는 “사람 힘으로는 뺄 수 없었다. 전기톱이 필요했다”고 농담했습니다.</p>
+          <p>팀 동료 키미 안토넬리(Kimi Antonelli)가 31.476초 차로 올해 10번째 우승을 거두는 동안 러셀은 오스카 피아스트리(Oscar Piastri)를 1.541초 차로 막아 2위를 지켰고, 드라이버 순위에서 루이스 해밀턴(Lewis Hamilton)과 랜도 노리스(Lando Norris)를 제치고 3위로 올라섰습니다. 러셀은 파편이 널린 채 경기가 계속된 데 대해 “코너를 돌았더니 사방에 파편이 있었다. 받아들일 수 없는 일”이라고 했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsport.com/f1/news/mercedes-apologises-to-ferrari-after-toto-wolff-wrongly-blames-ferrari-for-russells-qatar-gp-damage/10879406/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+  </section>
+
+  <!-- ============================ ⚖️ FIA/거버넌스 ============================ -->
+  <section id="fia" data-cat="fia">
+    <div class="sec-head"><h2>⚖️ FIA/거버넌스</h2><span class="count">2건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://www.racefans.net/wp-content/uploads/2026/12/racefansdotnet-marshalontrack-2.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>카타르 GP, 그리드에 마셜이 서 있는 채로 출발했다 — FIA “절차 다시 점검하고 강화”</h3>
+        <p class="orig">FIA reviews procedures after Qatar GP started with a marshal on the grid</p>
+        <div class="meta"><span class="src">RaceFans</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">일요일 카타르 GP 출발 때 마셜 한 명이 그리드 옆 위험한 위치에 서 있었던 것으로 확인됐습니다. 출발 신호등이 꺼지는 순간 이 마셜은 18번 그리드의 하파엘 카마라(Rafael Camara) 차 옆에 있었습니다. FIA는 출발 절차 도중 실수를 알아챘지만 끼어들 시간이 없었다며, 서킷과 함께 경위를 살피고 재발을 막도록 절차를 강화했다고 밝혔습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>문제의 마셜은 모든 차가 그리드에 제자리를 잡았고 출발해도 된다는 뜻으로 초록 깃발을 흔드는 역할이었습니다. FIA의 표준 절차는 이 마셜이 차들이 출발한 뒤에야 피트 월 쪽으로 돌아가도록 정하고 있습니다.</p>
+        <p>그런데 출발 영상을 보면 마셜은 출발 신호대의 빨간 불이 켜지기 시작할 때 이미 피트 월을 따라 걷기 시작했습니다. 불 다섯 개가 꺼져 경기가 시작된 순간에는 22대 그리드 가운데 18번 자리인 카마라의 하스 옆에 서 있었습니다.</p>
+        <p>FIA 대변인은 RaceFans에 출발 절차 중에 실수를 발견했지만 출발 신호가 나가기 전에 끼어들 시간이 없었다고 설명했습니다. FIA는 서킷 측과 이 일을 검토했고 같은 상황이 되풀이되지 않도록 절차를 강화했습니다.</p>
+        <p>마셜의 모습은 카마라보다 뒤에서 출발한 차들의 앞쪽 카메라에 잡혔습니다. 맨 뒤에서 출발한 세르히오 페레스(Sergio Perez)도 그중 한 명입니다. 페레스는 2019년 모나코 GP에서 피트 레인을 나서다 마셜 두 명과 아슬아슬하게 스친 적이 있습니다.</p>
+        <p>경기 중인 코스에 마셜이 있었던 일은 지난해에도 있었습니다. 멕시코 GP에서 리암 로슨(Liam Lawson)이 코스 위의 마셜 두 명과 마주쳤습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.racefans.net/2026/12/01/fia-reviews-procedures-after-qatar-gp-started-with-a-marshal-on-the-grid/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2026/12/XPB_1458269_HiRes.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>리버티 미디어 CEO “F1을 팔려는 게 아니다” — 창업자 멀론의 의결권을 48%에서 3%로 줄인 진짜 이유</h3>
+        <p class="orig">What this major Liberty change really means for F1</p>
+        <div class="meta"><span class="src">The Race</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">F1의 소유주 리버티 미디어의 CEO 데릭 창(Derek Chang)이 최근 창업자 존 멀론(John Malone)의 의결권을 크게 줄인 것은 F1 매각 준비가 아니라 오히려 팔리지 않게 하려는 조치였다고 밝혔습니다. 멀론의 의결권은 약 48%에서 3%로 줄었고, 이제 누구도 9%를 넘게 갖지 않습니다. 창은 지배 구조가 안정된 만큼 F1과 모토GP에 길게 투자할 수 있게 됐다고 했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>지난달 리버티 미디어는 멀론이 의결권이 큰 주식을 팔고 의결권이 작은 주식으로 바꿨다고 발표했습니다. 멀론은 1991년 리버티 미디어를 세웠고 올해 초 이사회 의장에서 물러났습니다. 이 거래로 그의 의결권은 약 48%에서 3%로 줄었고, 리버티 미디어 주주 가운데 의결권을 9% 넘게 가진 사람은 없어졌습니다.</p>
+        <p>The Race에 따르면 목적은 멀론의 의결권이 매각이나 상속을 통해 제3자에게 넘어갈 가능성을 사실상 없애는 것이었습니다. 다른 누군가가 영향력을 쥘 길을 막아 회사의 통제권을 길게 보장받았고, 그만큼 장기 투자에 마음 놓고 나설 수 있게 됐다는 설명입니다.</p>
+        <p>창은 The Race 인터뷰에서 “리버티의 지배 구조가 근본적으로 바뀌었다”면서도 “우리가 가진 회사, 곧 F1과 모토GP를 어떻게 더 좋게 만들고 키울지에 집중한다는 점은 바뀌지 않는다”고 했습니다. 지금 가진 사업과 시너지가 나는 주변 분야에 추가 투자를 할 수 있는지도 살펴보겠다고 했습니다.</p>
+        <p>매각의 전 단계가 아니냐는 해석에 대해서는 반대로 설명했습니다. “존은 이제 85세다. 자신의 삶과 유산 정리를 단순하게 하려 한다. 만에 하나 그에게 무슨 일이 생겨 주식이 유산으로 넘어가면, 맡아 관리할 사람에게 큰 짐이 될 거라고 그는 느꼈다. 그들은 지배 주식을 쥐고 있던 그만큼의 지식과 경험이 없을 것이다. 그리고 사람들은 그의 지배 주식을 살 수 있느냐고 계속 물어 왔다.”</p>
+        <p>최근 몇 년 동안 F1을 리버티에서 인수하려는 곳이 있다는 소문이 여러 번 돌았습니다. 창은 진행 중인 대화가 있는지는 “필요해질 때까지 말하지 않겠다”고 했지만, 외부의 인수 관심이 멀론이 이 문제를 꺼낸 계기였다는 점은 인정했습니다.</p>
+        <p>창은 “그를 의결권 없는 주식으로 바꿔 주는 해법이 모두에게 가장 합리적이었다. 덕분에 우리는 계속 이 스포츠를 운영하고 투자하며 모든 파트너에게 옳은 일을 할 수 있다”고 정리했습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.the-race.com/business/what-this-major-liberty-change-really-means-for-f1/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============================ 📰 기타 ============================ -->
+  <section id="etc" data-cat="etc">
+    <div class="sec-head"><h2>📰 기타</h2><span class="count">5건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://www.racefans.net/wp-content/uploads/2020/06/racefansdotnet-20200627-220522-1.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>1979년 챔피언 셱터 “F1이 남아공 대신 르완다를 택해 슬프다” — “카얄라미는 조금만 손보면 된다”</h3>
+        <p class="orig">Scheckter “sad” F1 chose Rwanda over South Africa for grand prix return</p>
+        <div class="meta"><span class="src">RaceFans</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">남아프리카공화국 출신의 1979년 월드 챔피언 조디 셱터(Jody Scheckter)가 F1의 아프리카 복귀 개최지가 고국이 아니라 르완다로 정해진 것을 두고 “미친 일”이라며 아쉬워했습니다. 그는 르완다 GP가 아프리카 대륙에 큰 의미가 있다고 인정하면서도, 요하네스버그의 카얄라미 서킷은 르완다보다 훨씬 적게 고쳐도 됐다고 말했습니다. 남아공 정부가 모터스포츠를 지원하지 않는다는 비판도 했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>셱터는 블룸버그 인터뷰에서 “내가 슬픈 건, 왜 남아공으로 가지 않았느냐는 것”이라고 했습니다. “남아공은 아주 오래된 레이싱의 나라다. 내 삼촌은 1937년 이스트 런던에서 열린 그랑프리에 나갔다. 레이스가 그렇게 많았는데 갑자기 그랑프리를 열지 않는다. F1이 요즘 이렇게 인기인데 나라에 큰 도움이 됐을 것이다. 미친 일이다.”</p>
+        <p>F1이 남아공에서 마지막으로 경기한 것은 1993년 요하네스버그 카얄라미 서킷이었습니다. 셱터는 “요하네스버그와 카얄라미는 문제없다. 조금 손봐야 하지만 르완다보다 훨씬 적다. 정부와 몇몇 사람이 뒤에서 밀어 주기만 하면 됐다”고 했습니다.</p>
+        <p>그는 남아공 정부가 모터스포츠 유산을 알리는 데 충분히 나서지 않았다고 봤습니다. “정부가 지원해야 한다. 내가 본 바로는 어떤 레이싱에도 정부 지원이 없다. 이제 가까이 있지 않으니 단정하면 안 되겠지만 격려하는 분위기가 없다. 내가 달리던 때에도 남아공에서 스포츠는 럭비와 크리켓뿐이었다. 그랑프리가 열리고 있었는데도 그랬다.”</p>
+        <p>F1은 지난 10월 르완다와 10년 개최 계약을 발표했고, 첫 경기는 2030년대 초로 잡혀 있습니다. 수십 년 만에 아프리카에서 열리는 그랑프리가 됩니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.racefans.net/2026/12/01/scheckter-sad-f1-chose-rwanda-over-south-africa-for-grand-prix-return/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2026/12/SnapInsta.to_938956088_18668033599059135_7348347827633566298_n-1.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>알본, 오랜 연인 릴리 허와 결혼 — “평생 계약에 서명했다”</h3>
+        <p class="orig">Alex Albon marries longtime partner Muni 'Lily' He</p>
+        <div class="meta"><span class="src">The Race</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">윌리엄스의 알렉스 알본(Alex Albon)과 프로 골퍼 무니 ‘릴리’ 허(Muni ‘Lily’ He)가 결혼 소식을 알렸습니다. 두 사람은 인스타그램에 결혼식 사진과 함께 “평생 계약에 서명했다”는 글을 올렸습니다. 식은 미국 캘리포니아 샌타바버라 법원 청사에서 조촐하게 치른 것으로 보입니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>알본과 가까운 친구인 조지 러셀(George Russell)이 가장 먼저 축하 댓글을 단 사람 가운데 하나였습니다. “축하해, 둘 다.”</p>
+        <p>두 사람이 몰래 결혼했다는 소문은 며칠 전부터 돌았습니다. 카타르 GP 미디어 데이에 알본이 결혼반지를 끼고 패독에 나타났고, The Race 기자들은 그가 반지를 숨기려는 기색이 별로 없었다고 전했습니다.</p>
+        <p>두 사람은 2019년부터 사귀었고 올해 1월 “이제 서로에게 꼼짝없이 묶였다”는 글로 약혼을 알렸습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.the-race.com/extra/alex-albon-marries-longtime-partner-muni-lily-he/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn.racingnews365.com/2026/GMSV-S1-011.jpg?v=1796030112&amp;width=1800&amp;height=945&amp;quality=75&amp;crop=3560%2C1869%2C0%2C66" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>후속: 고든 머리 측 “소송에 단호히 맞서겠다, 우리 입장에 자신 있다” — 맥라렌 소송에 첫 공식 입장</h3>
+        <p class="orig">GMA issue defensive statement after McLaren take legal action</p>
+        <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.01</span></div>
+        <p class="sum">맥라렌이 전 기술 감독 고든 머리(Gordon Murray)와 그의 새 슈퍼카 S1을 상대로 낸 소송에 대해, 고든 머리 그룹이 잘못이 없다는 입장을 냈습니다. 성명은 “청구에 단호히 맞서 방어할 것이며 우리 입장에 자신이 있다”고 밝혔습니다. 맥라렌은 S1이 머리가 설계에 참여한 전설적인 로드카 맥라렌 F1과 지나치게 닮았다고 주장하고 있습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+        <p>지난 보도 이후 새로 나온 것은 머리 측의 공식 반응입니다. 어제까지는 맥라렌이 소송을 냈다는 텔레그래프 보도와 맥라렌의 확인만 있었습니다.</p>
+        <p>고든 머리 그룹은 RacingNews365에 보낸 성명에서 “고든 머리는 세계적인 엔지니어이자 슈퍼카 디자이너로, 관습에 도전하는 혁신적인 설계로 가볍고 독특한 운전 경험을 만드는 선구적인 방식과 철학으로 널리 인정받고 있다”고 했습니다.</p>
+        <p>이어 “고든 머리 오토모티브는 고든 본인과 함께 S1 LM과 S1으로 정말 뛰어난 차를 내놓는 데 변함없이 집중하고 있다”며 “고든이 식도암과 싸우는 동안 구상하고 설계한 S1 LM은 그와 회사의 회복력, 결단, 그리고 공학과 디자인을 향한 변치 않는 열정을 보여 주는 차”라고 덧붙였습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://racingnews365.com/gma-issue-defensive-statement-after-mclaren-take-legal-action" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 카타르 GP 관중 수 집계<span class="smeta">Grandprix.com · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://grandprix-photo-library.nyc3.cdn.digitaloceanspaces.com/photos/derivatives/v1/f3/f3e99f90187b03603ecf99234029322f559966dfea552681f1a3e434094d90a6/1280w.webp" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>카타르 GP 주말 관중 12만 4,600명 — 지난해보다 23.5% 줄었다</h3>
+          <p class="orig">Qatar Grand Prix attendance falls 23.5 percent</p>
+          <div class="meta"><span class="src">Grandprix.com</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">루사일 서킷이 올해 카타르 GP 주말 관중이 12만 4,600명이었다고 발표했습니다. 지난해 16만 2,972명보다 3만 8,372명, 23.5% 줄어든 숫자입니다. 서킷은 이유를 밝히지 않았습니다. 지난해와 달리 두 타이틀이 이미 결정된 채 열렸다는 점과 지역 안보 불안이 배경으로 거론됩니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>서킷은 일요일 결승 뒤 이 숫자를 발표했습니다. 발표 자료는 사흘 합계만 담고 있어 실제 방문자 수가 몇 명인지, 입장을 어떻게 셌는지 비교할 만큼 자세하지 않습니다. 줄어든 것이 특정한 하루에 몰렸는지 사흘에 고르게 퍼졌는지도 알 수 없습니다.</p>
+          <p>2025년 경기는 드라이버 챔피언십이 아직 결정되지 않은 상태에서 열렸습니다. 올해는 두 타이틀이 모두 정해진 뒤였고, 경기는 월드 챔피언 키미 안토넬리(Kimi Antonelli)가 이끈 메르세데스의 1·2위로 끝났습니다.</p>
+          <p>지역 안보에 대한 걱정도 영향을 줬을 수 있습니다. 여러 나라 정부가 카타르 여행에 주의를 높이거나 재고하라고 권고하고 있었고, 주최 측도 올 사람들이 불안해한다고 공개적으로 인정했습니다.</p>
+          <p>다만 루사일은 주말 전에 표가 거의 다 팔렸고 지난해와 비슷한 관중을 기대한다고 했습니다. Grandprix.com은 그래서 지금 나온 숫자만으로는 관중이 왜 줄었는지 확정할 수 없다고 정리했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.grandprix.com/news/qatar-grand-prix-attendance-falls-23-5-percent.html" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 메르세데스 W17의 레이싱 시뮬레이터 수록 소식<span class="smeta">Grandprix.com · 2026.12.01</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://grandprix-photo-library.nyc3.cdn.digitaloceanspaces.com/photos/derivatives/v1/ba/baa7d1b80b0651d190f66c4a938a1a131e02cb985022aba5c36731359ef1aa0a/1280w.webp" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>메르세데스의 챔피언 차 W17, 2027년 초 아이레이싱에 나온다 — 가변 날개와 새 하이브리드 장치를 처음부터 새로 구현</h3>
+          <p class="orig">Mercedes' title-winning W17 is coming to iRacing</p>
+          <div class="meta"><span class="src">Grandprix.com</span><span>·</span><span>2026.12.01</span></div>
+          <p class="sum">레이싱 시뮬레이터 아이레이싱(iRacing)이 2027년 초 메르세데스 W17을 추가할 계획입니다. 키미 안토넬리(Kimi Antonelli)가 2026년 F1 타이틀을 딴 차를 가입자들이 직접 몰아 볼 수 있게 됩니다. 정확한 출시일은 밝히지 않았고, 다음 개발 소식에서 더 설명하겠다고 했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+          <p>아이레이싱의 그레그 힐(Greg Hill)이 11월 개발 소식에서 ‘메르세데스-AMG F1 W17 E 퍼포먼스’ 추가를 알렸습니다.</p>
+          <p>힐은 개발진이 차의 움직이는 앞·뒤 날개와 새 하이브리드 파워 유닛 장치를 처음부터 새로 만들고 있다고 했습니다. 따로 나뉜 ‘부스트’와 ‘오버테이크’ 모드도 구현 대상이라, 이용자는 어디서 제동할지 말고도 익힐 것이 더 많아집니다.</p>
+          <p>아이레이싱의 그랑프리 투어에는 이미 메르세데스 W13이 달리고 있습니다. Grandprix.com은 W17이 들어오면 시뮬레이터가, 직선에서 가속 페달만 밟고 있어서는 안 되는 지금 규정 시대로 넘어가게 된다고 평했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.grandprix.com/news/mercedes-title-winning-w17-is-coming-to-iracing.html" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+  </section>
+
+  <section id="glossary" data-cat="glossary">
+    <div class="sec-head"><h2>📖 오늘의 용어</h2><span class="count">20개</span></div>
+    <dl class="glossary">
+      <div class="term"><dt>FP1 신인 의무 출전 <span>(FP1 rookie mandate)</span></dt><dd>각 팀이 한 시즌에 네 번, 정규 드라이버 한 명당 두 번씩 첫 연습 주행을 신인에게 맡겨야 하는 FIA 규정입니다.</dd></div>
+      <div class="term"><dt>리저브 드라이버 <span>(Reserve driver)</span></dt><dd>정규 드라이버가 다치거나 아플 때 대신 나서는 예비 드라이버입니다.</dd></div>
+      <div class="term"><dt>슈퍼 라이선스 <span>(Super licence)</span></dt><dd>F1 결승에 나서려면 꼭 있어야 하는 FIA 면허입니다. 하위 대회 성적으로 점수를 쌓아야 받습니다.</dd></div>
+      <div class="term"><dt>IMSA <span>(International Motor Sports Association)</span></dt><dd>미국의 스포츠카 내구 레이스 시리즈를 여는 단체입니다. 데이토나 24시가 대표 경기입니다.</dd></div>
+      <div class="term"><dt>GTD 프로 <span>(GTD Pro)</span></dt><dd>데이토나 24시에서 GT3 차로 프로 드라이버들이 겨루는 클래스입니다.</dd></div>
+      <div class="term"><dt>GT3 <span>(GT3)</span></dt><dd>양산 스포츠카를 바탕으로 만든 레이스카 등급입니다. 내구 레이스에서 널리 쓰입니다.</dd></div>
+      <div class="term"><dt>WRC <span>(World Rally Championship)</span></dt><dd>일반 도로와 비포장길을 구간별로 달려 시간을 겨루는 세계 랠리 대회입니다.</dd></div>
+      <div class="term"><dt>의결권 <span>(Voting power)</span></dt><dd>주주가 회사의 중요한 결정에 표를 던질 수 있는 힘입니다. 주식 종류에 따라 한 주당 표의 수가 다를 수 있습니다.</dd></div>
+      <div class="term"><dt>마셜 <span>(Marshal)</span></dt><dd>코스 곁에서 깃발을 흔들고 사고를 수습하는 진행 요원입니다. 대부분 자원봉사자입니다.</dd></div>
+      <div class="term"><dt>가상 세이프티 카 <span>(Virtual Safety Car, VSC)</span></dt><dd>실제 안전차를 내보내지 않고 모든 차가 정해진 기준 시간보다 느리게 달리도록 하는 조치입니다.</dd></div>
+      <div class="term"><dt>델타 타임 <span>(Delta time)</span></dt><dd>VSC나 세이프티 카 때 넘기면 안 되는 기준 시간과 내 시간의 차이입니다. 핸들 화면에 표시됩니다.</dd></div>
+      <div class="term"><dt>스플리터 <span>(Splitter)</span></dt><dd>차 바닥 맨 앞에 튀어나온 판입니다. ‘T-트레이’라고도 하며 바닥 아래로 가는 공기를 나눕니다.</dd></div>
+      <div class="term"><dt>끝판 <span>(Endplate)</span></dt><dd>앞날개 양 끝에 세로로 선 판입니다. 날개 끝의 공기 흐름을 다듬습니다.</dd></div>
+      <div class="term"><dt>다운포스 <span>(Downforce)</span></dt><dd>공기가 차를 땅으로 누르는 힘입니다. 많을수록 코너를 빨리 돌 수 있습니다. 팀들은 ‘포인트’라는 단위로 세기도 합니다.</dd></div>
+      <div class="term"><dt>스트레이트 모드 <span>(Straight mode)</span></dt><dd>2026년 차가 직선에서 앞·뒤 날개판을 눕혀 공기 저항을 줄이는 상태입니다.</dd></div>
+      <div class="term"><dt>에너지 운용 <span>(Energy management)</span></dt><dd>한 바퀴 동안 배터리 전기를 어디서 모으고 어디서 쓸지 배분하는 것입니다. 2026년 규정에서 랩 타임을 크게 좌우합니다.</dd></div>
+      <div class="term"><dt>팀 오더 <span>(Team orders)</span></dt><dd>팀이 무전으로 두 드라이버의 순서를 정하거나 서로 싸우지 말라고 지시하는 것입니다.</dd></div>
+      <div class="term"><dt>더블 스택 <span>(Double stack)</span></dt><dd>한 팀의 두 대를 같은 바퀴에 연달아 피트로 불러들이는 것입니다. 뒤차는 앞차 작업이 끝날 때까지 기다려야 합니다.</dd></div>
+      <div class="term"><dt>헤어핀 <span>(Hairpin)</span></dt><dd>머리핀처럼 급하게 꺾여 속도를 크게 줄여야 하는 코너입니다. 추월이 자주 나옵니다.</dd></div>
+      <div class="term"><dt>시뮬레이터 <span>(Simulator)</span></dt><dd>실제 차와 서킷을 컴퓨터로 재현해 운전을 연습하는 장치나 프로그램입니다.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <span class="brand">Claude</span>가 번역·정리한 F1 뉴스 · 2026.12.02<br>
+    원문 저작권은 각 매체에 있으며, 핵심 요약만 제공합니다.
+  </footer>
+</div>
+<script>
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-cat]'));
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var cat = chip.dataset.cat;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      sections.forEach(function (s) { s.classList.toggle('hidden', cat !== 'all' && s.dataset.cat !== cat); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  var btn = document.getElementById('unlockAll');
+  var spoilers = Array.prototype.slice.call(document.querySelectorAll('details.spoiler'));
+  function render(open) { btn.setAttribute('aria-pressed', String(open)); btn.textContent = open ? '🔒 스포일러 모두 접기' : '🔓 스포일러 모두 펼치기'; }
+  btn.addEventListener('click', function () { var open = btn.getAttribute('aria-pressed') !== 'true'; spoilers.forEach(function (d) { d.open = open; }); render(open); });
+  spoilers.forEach(function (d) { d.addEventListener('toggle', function () { render(spoilers.every(function (x) { return x.open; })); }); });
+  render(false);
+})();
+</script>
+
+</body>
+</html>
