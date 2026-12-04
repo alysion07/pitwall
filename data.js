@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-03",
+    updatedAt: "2026-12-04",
     season: 2026,
     standingsAsOf: { round: 22, name: "카타르 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-04", file: "briefings/f1-news-2026-12-04.html", count: 24, spoilers: 10,
+      headline: "애스턴 마틴, 아부다비 FP1에 두 정규 드라이버 모두 뺀다 — 반도른·크로퍼드 출전 · 페르스타펜, 람비아세와 마지막 경기 “우정은 계속된다” · 노리스 “나는 배터리가 싫다”" },
     { date: "2026-12-03", file: "briefings/f1-news-2026-12-03.html", count: 30, spoilers: 14,
       headline: "2030년 엔진 ‘이적 시장’ 개막, 맥라렌·알핀·윌리엄스 중 한 팀은 메르세데스를 떠나야 · 페르스타펜, 데이토나 24시 출전 공식 발표 · 아부다비 타이어는 가장 무른 C3·C4·C5" },
     { date: "2026-12-02", file: "briefings/f1-news-2026-12-02.html", count: 23, spoilers: 11,
