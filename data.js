@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-04",
+    updatedAt: "2026-12-05",
     season: 2026,
     standingsAsOf: { round: 22, name: "카타르 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-05", file: "briefings/f1-news-2026-12-05.html", count: 24, spoilers: 15,
+      headline: "아부다비 금요일 연습 주행, FP1은 페르스타펜·FP2는 노리스가 1위 · 스트롤, 피트 리미터 실수로 피아스트리 앞 급감속해 견책 · 볼프 “드라이버는 결국 상처 입은 작은 아이들”" },
     { date: "2026-12-04", file: "briefings/f1-news-2026-12-04.html", count: 24, spoilers: 10,
       headline: "애스턴 마틴, 아부다비 FP1에 두 정규 드라이버 모두 뺀다 — 반도른·크로퍼드 출전 · 페르스타펜, 람비아세와 마지막 경기 “우정은 계속된다” · 노리스 “나는 배터리가 싫다”" },
     { date: "2026-12-03", file: "briefings/f1-news-2026-12-03.html", count: 30, spoilers: 14,
