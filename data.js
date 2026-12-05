@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-05",
+    updatedAt: "2026-12-06",
     season: 2026,
     standingsAsOf: { round: 22, name: "카타르 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-06", file: "briefings/f1-news-2026-12-06.html", count: 21, spoilers: 9,
+      headline: "하자르, 시즌 마지막 예선에서 생애 첫 폴 — 안토넬리·러셀이 뒤, 페르스타펜 4위 · 피렐리, 2027년 가장 무른 C6 부활·인터미디어트는 두 종류로 · 머스크, 해밀턴의 ‘조만장자’ 발언에 “위선자” 반박" },
     { date: "2026-12-05", file: "briefings/f1-news-2026-12-05.html", count: 24, spoilers: 15,
       headline: "아부다비 금요일 연습 주행, FP1은 페르스타펜·FP2는 노리스가 1위 · 스트롤, 피트 리미터 실수로 피아스트리 앞 급감속해 견책 · 볼프 “드라이버는 결국 상처 입은 작은 아이들”" },
     { date: "2026-12-04", file: "briefings/f1-news-2026-12-04.html", count: 24, spoilers: 10,
