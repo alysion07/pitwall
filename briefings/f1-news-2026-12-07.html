@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>F1 데일리 브리핑 — 2026.12.07</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../favicon-192.png">
+<style>
+  :root {
+    --bg:#ffffff; --bg-soft:#f7f7f9; --card:#ffffff; --card-hover:#fbfbfc;
+    --text:#14141a; --text-mid:#4a4a57; --text-dim:#86868f;
+    --border:#e6e6ec; --border-soft:#f0f0f4;
+    --accent:#E10600; --accent-soft:rgba(225,6,0,.08);
+    --spoiler-bg:#fbf7f7; --spoiler-border:#ecdcdc; --chip-bg:#f2f2f5;
+    --shadow:0 1px 2px rgba(20,20,26,.04),0 8px 24px -12px rgba(20,20,26,.10);
+    --bar-bg:rgba(255,255,255,.82);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0e0e11; --bg-soft:#141419; --card:#16161b; --card-hover:#1b1b21;
+      --text:#f0f0f3; --text-mid:#b6b6c0; --text-dim:#82828e;
+      --border:#26262e; --border-soft:#1e1e25;
+      --accent:#FF3B30; --accent-soft:rgba(255,59,48,.12);
+      --spoiler-bg:#1a1416; --spoiler-border:#3a2528; --chip-bg:#1e1e25;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+      --bar-bg:rgba(14,14,17,.82);
+    }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; letter-spacing:-0.01em;
+  }
+  .wrap { max-width:720px; margin:0 auto; padding:0 24px; }
+  header { padding:72px 0 32px; }
+  .kicker { display:flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:18px; }
+  .kicker .dot { width:5px; height:5px; border-radius:50%; background:var(--accent); }
+  h1 { font-size:clamp(34px,7vw,46px); line-height:1.12; margin:0 0 20px; font-weight:800; letter-spacing:-0.035em; }
+  h1 .accent { color:var(--accent); }
+  .lede { font-size:15px; color:var(--text-mid); margin:0; padding-bottom:28px; border-bottom:1px solid var(--border); }
+  .lede b { color:var(--text); font-weight:600; }
+  .digest { margin:28px 0 0; padding:20px 22px; background:var(--bg-soft); border:1px solid var(--border-soft); border-radius:14px; }
+  .digest h2 { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim); margin:0 0 12px; }
+  .digest ol { margin:0; padding-left:20px; }
+  .digest li { font-size:14.5px; color:var(--text-mid); margin-bottom:7px; }
+  .digest li:last-child { margin-bottom:0; }
+  .digest li b { color:var(--text); font-weight:600; }
+  .bar { position:sticky; top:0; z-index:20; margin:36px 0 8px; padding:12px 0; background:var(--bar-bg); backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--border-soft); }
+  .bar-inner { display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; }
+  .chips { display:flex; gap:7px; flex-wrap:wrap; flex:1 1 auto; scrollbar-width:none; -ms-overflow-style:none; padding:2px 0; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:0 0 auto; border:1px solid var(--border); background:var(--chip-bg); color:var(--text-mid); font:inherit; font-size:13px; font-weight:500; padding:6px 13px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .15s,color .15s,border-color .15s; }
+  .chip:hover { color:var(--text); }
+  .chip[aria-pressed="true"] { background:var(--text); color:var(--bg); border-color:var(--text); }
+  .chip .n { opacity:.5; margin-left:4px; font-variant-numeric:tabular-nums; }
+  .unlock { flex:0 0 auto; border:1px solid var(--spoiler-border); background:var(--spoiler-bg); color:var(--accent); font:inherit; font-size:13px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .15s; }
+  .unlock:hover { background:var(--accent-soft); }
+  section { padding-top:44px; scroll-margin-top:70px; }
+  section.hidden { display:none; }
+  .sec-head { display:flex; align-items:baseline; gap:10px; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--text); }
+  .sec-head h2 { font-size:19px; font-weight:750; margin:0; letter-spacing:-0.02em; }
+  .sec-head .count { font-size:12px; color:var(--text-dim); font-variant-numeric:tabular-nums; margin-left:auto; font-weight:500; }
+  .art { display:flex; flex-direction:column; align-items:stretch; gap:16px; padding:26px 0; border-bottom:1px solid var(--border-soft); }
+  .art:last-child { border-bottom:none; }
+  .thumb { width:100%; height:340px; border-radius:14px; overflow:hidden; background:linear-gradient(135deg,var(--accent) 0%,#600 100%); border:1px solid var(--border-soft); }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .art-body { min-width:0; }
+  .art h3 { font-size:21px; font-weight:750; line-height:1.36; margin:0 0 6px; letter-spacing:-0.025em; }
+  .orig { font-size:13px; color:var(--text-dim); margin:0 0 11px; font-style:italic; line-height:1.45; }
+  .meta { display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px; color:var(--text-dim); margin-bottom:12px; }
+  .src { font-weight:650; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:5px; font-size:11.5px; }
+  .sum { font-size:15px; color:var(--text-mid); margin:0 0 4px; line-height:1.75; }
+  details.more { margin:8px 0 14px; }
+  details.more > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:650; color:var(--accent); padding:7px 0; user-select:none; }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary .caret { transition:transform .18s; font-size:10px; }
+  details.more[open] > summary .caret { transform:rotate(90deg); }
+  .detail-body { margin-top:2px; }
+  .detail-body p { margin:0 0 12px; font-size:15px; color:var(--text-mid); line-height:1.75; }
+  .detail-body p:last-child { margin-bottom:0; }
+  .go { display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:600; color:var(--text); text-decoration:none; border:1px solid var(--border); padding:7px 14px; border-radius:8px; transition:border-color .15s,background .15s; }
+  .go:hover { border-color:var(--text); background:var(--bg-soft); }
+  .go svg { width:11px; height:11px; }
+  details.spoiler { position:relative; border-bottom:1px solid var(--border-soft); }
+  section > details.spoiler:last-child { border-bottom:none; }
+  details.spoiler > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:20px 0; user-select:none; }
+  details.spoiler > summary::-webkit-details-marker { display:none; }
+  details.spoiler > summary .lock { flex:0 0 auto; width:44px; height:44px; border-radius:11px; display:grid; place-items:center; font-size:17px; background:var(--spoiler-bg); border:1px solid var(--spoiler-border); }
+  details.spoiler > summary .label { flex:1 1 auto; min-width:0; font-size:15px; font-weight:650; color:var(--text); line-height:1.45; letter-spacing:-0.015em; }
+  details.spoiler > summary .label .tag { color:var(--accent); font-weight:700; margin-right:4px; }
+  details.spoiler > summary .smeta { display:block; margin-top:3px; font-size:12px; font-weight:500; color:var(--text-dim); }
+  details.spoiler > summary .hint { flex:0 0 auto; font-size:12.5px; font-weight:650; color:var(--accent); background:var(--spoiler-bg); border:1px solid var(--spoiler-border); padding:7px 13px; border-radius:8px; transition:background .15s; }
+  details.spoiler > summary:hover .hint { background:var(--accent-soft); }
+  details.spoiler > summary .hint::after { content:"펼쳐 보기"; }
+  details.spoiler[open] > summary { position:absolute; top:38px; right:12px; z-index:2; padding:0; }
+  details.spoiler[open] > summary .hint { background:var(--card); box-shadow:var(--shadow); }
+  details.spoiler[open] > summary .lock, details.spoiler[open] > summary .label { display:none; }
+  details.spoiler[open] > summary .hint::after { content:"다시 접기"; }
+  details.spoiler .art { border-bottom:none; }
+  @media (max-width:560px) { details.spoiler > summary { gap:11px; } details.spoiler > summary .lock { width:38px; height:38px; font-size:15px; } }
+  .glossary { margin-top:12px; }
+  .term { padding:14px 0; border-bottom:1px solid var(--border-soft); }
+  .term:last-child { border-bottom:none; }
+  .term dt { font-size:14.5px; font-weight:700; margin-bottom:3px; }
+  .term dt span { color:var(--text-dim); font-weight:500; font-size:13px; }
+  .term dd { margin:0; font-size:14px; color:var(--text-mid); line-height:1.65; }
+  footer { margin-top:64px; padding:28px 0 56px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-dim); text-align:center; }
+  footer .brand { color:var(--accent); font-weight:650; }
+  @media (max-width:560px) {
+    .wrap { padding:0 18px; }
+    header { padding:48px 0 24px; }
+    .thumb { height:210px; }
+    .art h3 { font-size:19px; }
+    .sec-head h2 { font-size:17px; }
+    .bar-inner { flex-wrap:nowrap; flex-direction:column; align-items:stretch; }
+    .chips { flex-wrap:nowrap; overflow-x:auto; width:100%; }
+    .unlock { width:100%; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+
+  <header>
+    <div class="kicker"><span class="dot"></span> 2026년 12월 7일 월요일 <a href="../index.html" style="margin-left:auto;color:var(--text-dim);text-decoration:none;font-weight:600;letter-spacing:0;text-transform:none">← PIT WALL</a></div>
+    <h1>F1 데일리 <span class="accent">브리핑</span></h1>
+    <p class="lede">해외 매체 <b>8곳</b>(RaceFans · The Race · Motorsport.com · Autosport · PlanetF1 · Crash.net · GPFans · RacingNews365)의 기사 <b>21건</b>을 정리했습니다. 어제(일) 2026 시즌 최종전 아부다비 GP 결승이 열려 오늘은 결승 관련 기사가 대부분입니다. 바로 읽을 수 있는 기사는 <b>8건</b>으로, 아부다비 GP의 2040년까지 계약 연장, 캐딜락 지분 매각설을 둘러싼 맥라렌의 비판, 람비아세의 맥라렌 역할, 알론소의 은퇴 언급, 페라리 예선 데이터 분석, 화요일 시즌 뒤 테스트 안내 등을 담았습니다. 결승 결과·반응과 순위가 섞인 나머지 <b>13건</b>은 접어 두었습니다. 본문에 다른 매체의 내용을 더한 곳은 괄호로 밝혔습니다.</p>
+    <div class="digest">
+      <h2>오늘의 요약</h2>
+      <ol>
+        <li><b>캘린더·거버넌스:</b> 아부다비 GP가 10년 연장 계약으로 2040년까지 F1에 남습니다. 맥라렌 잭 브라운은 캐딜락 대주주의 지분 매각설에 “TWG는 F1에 좋지 않다”며 신규 팀의 최소 보유 기간 같은 규칙을 제안했습니다.</li>
+        <li><b>사람들:</b> 알론소가 “내년 말이 마지막일지도”라며 은퇴를 처음 구체적으로 언급했습니다. 맥라렌은 람비아세가 ‘레이싱 총괄’로 온다고 밝혔지만 합류 날짜는 공개하지 않았습니다.</li>
+        <li>🏁 아부다비 GP 관련 소식 <b>13건</b> — 아래 스포일러 섹션을 열어 확인하세요.</li>
+      </ol>
+    </div>
+  </header>
+
+  <div class="bar">
+    <div class="bar-inner">
+      <div class="chips" role="group" aria-label="카테고리 필터">
+        <button class="chip" data-cat="all" aria-pressed="true">전체<span class="n">21</span></button>
+        <button class="chip" data-cat="race" aria-pressed="false">🏁 레이스 위크<span class="n">10</span></button>
+        <button class="chip" data-cat="transfer" aria-pressed="false">🔄 이적/계약<span class="n">1</span></button>
+        <button class="chip" data-cat="tech" aria-pressed="false">🔧 기술/규정<span class="n">1</span></button>
+        <button class="chip" data-cat="people" aria-pressed="false">👤 드라이버/팀<span class="n">5</span></button>
+        <button class="chip" data-cat="fia" aria-pressed="false">⚖️ FIA/거버넌스<span class="n">1</span></button>
+        <button class="chip" data-cat="etc" aria-pressed="false">📰 기타<span class="n">3</span></button>
+        <button class="chip" data-cat="glossary" aria-pressed="false">📖 용어</button>
+      </div>
+      <button class="unlock" id="unlockAll" aria-pressed="false">🔓 스포일러 모두 펼치기</button>
+    </div>
+  </div>
+
+  <!-- ============================ 🏁 레이스 위크 ============================ -->
+  <section id="race" data-cat="race">
+    <div class="sec-head"><h2>🏁 레이스 위크</h2><span class="count">10건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F12%2F05195638%2FIMAGE-WITH-COLOUR-NEON-23.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>페라리 예선, 숫자로 보면 결과보다 좋았다 — 하룻밤 새 직선 속도 시속 7~8km 회복, 해밀턴은 피아스트리에 0.003초 뒤진 6위</h3>
+        <p class="orig">Why Ferrari’s Abu Dhabi qualifying was better than the result suggests</p>
+        <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.06</span></div>
+        <p class="sum">금요일 연습 주행에서 크게 처졌던 페라리가 예선에서는 3위와 불과 몇백분의 1초 차까지 따라붙었습니다. PlanetF1이 텔레메트리(주행 기록 데이터)를 분석해 보니 토요일 사이 직선 속도가 평균 시속 7~8km 빨라졌고, 코너에서는 원래도 강했습니다. 루이스 해밀턴(Lewis Hamilton)은 마지막 코너 탈출에서 전기 출력이 모자라 오스카 피아스트리(Oscar Piastri)에게 0.003초 뒤진 6위로 끝났습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>페라리는 금요일 FP2까지 상위 네 팀 중 가장 느려 보였습니다. 첫 신호는 토요일 오전 FP3에서 나왔습니다. 순위표만 보면 티가 나지 않지만 데이터를 뜯어보면 차의 균형이 전날보다 훨씬 안정됐고, 느린 코너가 몰린 마지막 구간(섹터 3) 기록이 특히 좋았습니다.</p>
+            <p>FP3에서 해밀턴과 샤를 르클레르(Charles Leclerc)가 앞선 팀들에 뒤진 곳은 사실상 직선뿐이었습니다. 최고 속도가 낮은 데다 배터리를 충전하는 ‘하베스팅’에 더 일찍 들어가야 해서, 한 랩에 약 0.5초를 직선에서만 잃었다는 계산입니다.</p>
+            <p>예선에서는 이 약점이 크게 줄었습니다. 직선 속도가 평균 시속 7~8km 올라, 가장 긴 직선에서는 해밀턴과 피아스트리의 속도 차이가 거의 없었습니다. 다만 마지막 직선에서는 여전히 하베스팅을 일찍 시작해 시간을 조금 잃었습니다.</p>
+            <p>두 사람의 가장 빠른 랩을 겹쳐 보면 첫 구간은 팽팽했고, 해밀턴이 느린 6·7번 코너에서 앞서자 피아스트리가 다음 직선과 9번 코너에서 만회했습니다. 해밀턴은 10번 코너에서 SF-26의 강한 전기 출력(디플로이먼트) 덕에 다시 앞섰지만, 마지막 코너 탈출이 더 깨끗했던 피아스트리가 결승선 직전에 0.003초 차로 뒤집었습니다.</p>
+            <p>2위 키미 안토넬리(Kimi Antonelli)의 랩까지 놓고 보면 세 사람은 마지막에서 두 번째 코너까지 거의 같은 기록이었습니다. 해밀턴과 피아스트리 모두 마지막 코너 탈출에서 전기 출력이 부족해 결승선에서 차이가 벌어졌을 뿐, 실제 속도 차이는 더 작았다는 게 분석의 결론입니다.</p>
+            <p>PlanetF1은 “SF-26은 차체와 공기역학이 아주 강한 차이고, 맞는 균형은 언제나 찾을 수 있다”며 “맥라렌이 이 비교에서 훨씬 강한 메르세데스 파워 유닛을 쓴다는 점도 기억해야 한다”고 덧붙였습니다. 해가 진 뒤 기온이 내려가는 결승에서 온도에 예민한 SF-26이 어떤 페이스를 낼지가 남은 변수로 꼽혔습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.planetf1.com/features/ferrari-abu-dhabi-qualifying-data" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn.racingnews365.com/XPB_1397426_HiRes.jpg?v=1796208618&amp;width=1800&amp;height=945&amp;quality=75&amp;crop=5185%2C2722%2C0%2C369" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>화요일(8일) 야스 마리나에서 시즌 뒤 테스트 — 한 대는 신인, 한 대는 2027년 타이어 시험</h3>
+        <p class="orig">Full driver line-ups for 2026 post-Abu Dhabi Grand Prix F1 test</p>
+        <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.02</span></div>
+        <p class="sum">시즌은 끝났지만 아부다비에서 하루가 더 남았습니다. 결승 이틀 뒤인 12월 8일(화) 야스 마리나에서 시즌 뒤 테스트가 열립니다. 팀마다 한 대는 그랑프리 출전이 두 번 미만인 젊은 드라이버에게 맡기고, 다른 한 대로는 정규 드라이버가 피렐리의 2027년 타이어를 시험합니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>시즌 뒤 아부다비 테스트는 해마다 이어지는 관례입니다. 올해는 하루짜리로, 두 가지 일이 한꺼번에 진행됩니다. 하나는 신인 드라이버 주행(영 드라이버 테스트)이고, 다른 하나는 내년 타이어를 미리 써 보는 피렐리 타이어 시험입니다.</p>
+            <p>규정상 팀은 한 대를 그랑프리 출전이 두 번이 안 되는 드라이버에게 줘야 합니다. 다른 한 대는 2027년에도 뛸 정규 드라이버가 타고 피렐리 일을 맡습니다.</p>
+            <p>맥라렌은 피렐리 시험을 반나절씩 랜도 노리스(Lando Norris)와 피아스트리에게 나눠 맡기고, 신인 주행은 레오나르도 포르나롤리(Leonardo Fornaroli)가 하루 내내 합니다. 지금까지 알려진 다른 팀의 신인 주행은 메르세데스 프레데릭 베스티(Frederik Vesti), 레드불 이와사 아유무(Ayumu Iwasa), 아우디 프레디 슬레이터(Freddie Slater), 애스턴 마틴 마리 보야(Mari Boya)입니다(RacingNews365 명단, 계속 갱신 중).</p>
+            <p>애스턴 마틴은 페르난도 알론소(Fernando Alonso)와 랜스 스트롤(Lance Stroll) 모두 이 테스트에 나오지 않습니다. 보야는 이날 처음으로 F1 차를 몹니다.</p>
+            <p>피렐리는 이미 2027년에 가장 무른 C6 컴파운드를 되살리고, 인터미디어트 타이어를 두 종류로 나누기로 했습니다. 이번 테스트가 그 타이어를 실제 F1 차에 끼워 보는 마지막 기회입니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://racingnews365.com/full-driver-line-ups-for-2026-post-abu-dhabi-grand-prix-f1-test" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 아부다비 GP 결승 리포트<span class="smeta">RaceFans · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://www.racefans.net/wp-content/uploads/2026/12/racefansdotnet-24-12-06-15-42-15-3-SI202612060431.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>페르스타펜, 마지막에서 두 번째 랩에 피아스트리를 넘어 우승 — 람비아세와의 마지막 경기, 안토넬리 3위·폴의 하자르는 8위</h3>
+          <p class="orig">Verstappen passes Piastri to win his final race with Lambiase</p>
+          <div class="meta"><span class="src">RaceFans</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">막스 페르스타펜(Max Verstappen)이 시즌 최종전에서 58랩 중 57랩째에 오스카 피아스트리를 추월해 우승했습니다. 맥라렌은 한 번만 타이어를 바꾸는 원스톱 작전으로 앞서 나갔지만, 마지막 소프트 타이어로 바꾼 페르스타펜이 안토넬리와 두 맥라렌을 차례로 넘었습니다. 피아스트리 2위, 챔피언 안토넬리 3위였고, 폴에서 출발한 이사크 하자르(Isack Hadjar)는 8위로 밀렸습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>출발에서는 안토넬리가 폴의 하자르를 1번 코너에서 넘어 선두로 나섰고, 페르스타펜도 첫 랩이 끝나기 전 팀 동료를 앞질렀습니다.</p>
+              <p>레드불은 첫 피트 스톱에서 선두를 가져왔습니다. 페르스타펜을 먼저 넣자 메르세데스도 안토넬리를 불렀는데, 레드불이 같은 랩에 하자르까지 들여보내 하자르가 안토넬리의 피트 앞을 지나가는 동안 메르세데스가 차를 내보내지 못했습니다. 그 사이 페르스타펜이 앞으로 나왔습니다.</p>
+              <p>맥라렌은 두 차 모두 원스톱으로 버티며 우승 경쟁에 끼어들었습니다. 처음에는 피아스트리가 앞섰지만 피트 스톱을 늦게 하는 바람에 노리스 뒤로 나왔고, 노리스가 자리를 내줘 다시 앞섰습니다. 반면 미디엄 타이어 구간에서 크게 고전한 페르스타펜은 마지막에 소프트로 바꾸자 살아나 안토넬리와 맥라렌 두 대를 손쉽게 넘었습니다.</p>
+              <p>노리스는 안토넬리 뒤 4위로 들어왔지만, 마지막 랩 직전 조지 러셀(George Russell)과 싸우다 트랙 밖으로 나간 일로 결승 뒤 조사를 받았습니다. 이 결과가 레드불과 맥라렌의 컨스트럭터 3위 싸움을 가르게 됐습니다.</p>
+              <p>하자르는 레이스 중반부터 페이스를 잃어 페라리 두 대 뒤로 밀렸고, 러셀과 싸우다 트랙을 벗어났지만 다음 랩에 결국 자리를 내줬습니다. 해밀턴과 르클레르는 마지막 구간에서 두 번 자리를 바꾼 끝에 6·7위였습니다.</p>
+              <p>피에르 가슬리(Pierre Gasly)는 첫 랩에 아르비드 린드블라드(Arvid Lindblad)를 쳐 리타이어시켜 5초 페널티를 받았지만 9위를 지켰고, 올리 베어먼(Ollie Bearman)이 10위로 마지막 점수를 가져갔습니다. 아우디는 니코 휠켄베르크(Nico Hulkenberg)가 또 11위, 가브리에우 보르툴레투(Gabriel Bortoleto)가 리타이어해 하스를 넘어 팀 순위 7위에 오르지 못했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.racefans.net/2026/12/06/verstappen-passes-piastri-to-win-his-final-race-with-lambiase/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 페르스타펜의 결승 뒤 소감<span class="smeta">Motorsport.com · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/24QGjO5Y/s6/max-verstappen-red-bull-racing-a10881005-b707-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>페르스타펜, 우승을 세상을 떠난 삼촌에게 — “이모와 사촌들에게 그를 위해 이기겠다고 약속했다”</h3>
+          <p class="orig">Max Verstappen dedicates emotional Abu Dhabi win to late uncle: “I promised my family”</p>
+          <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">4위에서 출발해 우승한 페르스타펜은 이번 주 화요일 세상을 떠난 삼촌 요한(Johan)에게 승리를 바쳤습니다. 그는 “가족에게 그를 위해 이기겠다고 약속했고 오늘 해냈다, 정말 자랑스럽다”고 말했습니다. 람비아세와의 마지막 경기이기도 해서 “여러 감정이 한꺼번에 몰려왔다”고 했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>페르스타펜은 57랩째 9번 코너 안쪽으로 과감하게 파고들어 피아스트리를 넘었고, 1.672초 앞서 결승선을 지났습니다. 챔피언 안토넬리가 3위였습니다.</p>
+              <p>그의 삼촌 요한은 화요일에 세상을 떠났습니다. 페르스타펜은 목요일 드라이버 만찬에 빠졌고, 주말 내내 삼촌을 기리는 문구를 헬멧에 달고 달렸습니다.</p>
+              <p>그는 경기 직후 “가족을 잃은, 정말 감정적인 한 주였다. 받아들이기 힘들었다. 그래서 가족, 이모, 사촌들에게 그를 위해 이기겠다고 약속했고 오늘 그렇게 했다. 정말 자랑스럽다”고 말했습니다.</p>
+              <p>이어 “동시에 GP(잔피에로 람비아세, Gianpiero Lambiase)와의 마지막 경기라는 것도 알고 있었다. 여러 감정이 겹쳤고 오늘은 정말 이기고 싶었다. 그걸 해냈다는 게 믿기지 않는다”고 했습니다. 람비아세는 맥라렌으로 옮깁니다.</p>
+              <p>한동안은 동화 같은 결말이 오지 않을 것 같았습니다. 이른 첫 피트 스톱 뒤 미디엄 타이어로 달린 중반에 페이스가 크게 떨어졌고, 그 사이 맥라렌 두 대는 길게 버텼습니다.</p>
+              <p>페르스타펜은 “정말 미친 레이스였다. 미디엄으로 달린 중반이 너무 힘들어서 끝났다고 생각했다. 그런데 마지막 소프트에서 페이스가 아주 좋아 다시 공격할 수 있었다”고 돌아봤습니다. 새 소프트를 끼운 뒤 그는 러셀, 안토넬리, 노리스를 넘고 마지막 랩 직전 피아스트리마저 제쳤습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsport.com/f1/news/max-verstappen-dedicates-emotional-abu-dhabi-win-to-late-uncle-i-promised-my-family/10881005/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 노리스 관련 결승 뒤 스튜어드 판정<span class="smeta">The Race · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2026/12/XPB_1460617_HiRes-1.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>노리스 5초 페널티로 맥라렌이 컨스트럭터 3위를 1점 차로 놓쳤다 — 맥라렌은 재심 요청 검토, 러셀은 노리스 편</h3>
+          <p class="orig">McLaren loses third in F1 constructors' battle after Norris penalty</p>
+          <div class="meta"><span class="src">The Race</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">스튜어드(경기 심판)가 결승 뒤 노리스에게 5초 페널티를 매겨 4위가 5위로 내려갔고, 맥라렌은 2점을 잃어 컨스트럭터 3위를 레드불에 1점 차(485 대 484)로 내줬습니다. 노리스가 러셀과 싸우다 6·7번 시케인에서 트랙 밖으로 나간 뒤 자리를 돌려주지 않아 ‘지속적 이득’을 얻었다는 판단입니다. 3위와 4위의 상금 차이는 약 1,000만 달러로 알려졌고, 맥라렌은 판정에 동의하지 않는다며 재심(Right of Review) 요청을 검토하고 있습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>피아스트리와 노리스가 2·4위로 들어오며 맥라렌은 레드불을 1점 차(486 대 485)로 앞서는 듯했습니다. 하지만 곧바로 조사가 붙었습니다. 노리스는 마지막 랩 직전 러셀과 거칠게 싸우다 6·7번 시케인에서 트랙을 벗어났고, 마지막 랩에 러셀을 다시 넘었습니다.</p>
+              <p>스튜어드는 판정문에서 “6번 코너 진입 전 러셀의 앞바퀴 축이 노리스의 미러보다 앞서 있었고, 트랙 안에서 받아들일 만한 라인으로 추월을 해냈다. 정당한 추월”이라고 봤습니다. 노리스는 “컨스트럭터 순위가 걸려 있어 충돌을 피하려고 나갔다”고 했고 스튜어드도 이를 사실로 받아들였습니다.</p>
+              <p>문제는 그 뒤였습니다. 트랙에 돌아온 노리스는 러셀보다 1.1초 앞서 있었고, 팀에 자리를 돌려줘야 하냐고 묻자 “러셀 앞에 있으라”는 답을 들었습니다. 그는 이후 일곱 코너 동안 가속을 줄여 간격을 0.3초까지 좁혔고, 이것으로 얻은 이득을 돌려줬다고 생각했습니다.</p>
+              <p>러셀은 다음 랩에 노리스를 넘었지만 스튜어드는 “노리스가 자리를 내준 게 아니라 정상적인 공방 끝에 나온 추월”이라고 봤습니다. 노리스가 나가지 않았다면 러셀이 앞에 있었을 것이므로 ‘지속적 이득’이라는 결론입니다. 다만 시간상 이득은 일부 돌려줬다는 점을 감안해 기본 페널티를 5초로 낮췄다고 밝혔습니다.</p>
+              <p>노리스는 경기 직후 “오늘 같은 날 접촉하면 안 됐다. 그는 위험을 감수할 수 있지만 나는 아니었다. 트랙에 남았다면 부딪쳐 둘 다 끝났을 것”이라고 말했습니다. 스카이 인터뷰에서는 러셀에게 자리를 내준 적이 있냐는 질문에 “아니, 그럴 필요가 없었다”고 답했습니다(RaceFans 보도).</p>
+              <p>러셀은 오히려 노리스를 감쌌습니다. 그는 “그는 정정당당하게 나를 추월했다. 벽이 있는 곳에 트랙 리밋 선이 있으면 안 된다. 아무것도 바뀌지 않길 바란다, 그러면 너무 가혹하다”고 했고, 노리스가 공간이 없었다는 말에도 “맞는 말일 수 있다”고 했습니다(Motorsport.com 보도). 결국 판정으로 5위였던 러셀이 4위로 올랐습니다.</p>
+              <p>맥라렌은 성명에서 판정에 동의하지 않으며 재심 요청 가능성을 살펴보겠다고 밝혔습니다. 안드레아 스텔라(Andrea Stella) 대표는 스튜어드에게 레이싱 공간을 지켜 달라고 호소했습니다(Motorsport.com 보도).</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.the-race.com/formula-1/mclaren-loses-third-in-f1-constructors-battle-after-norris-penalty/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 하자르의 결승 뒤 반응<span class="smeta">The Race · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2026/12/SI202612060374.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>하자르는 왜 폴에서 8위까지 떨어졌나 — “뒤쪽 다운포스가 사라졌다, 몰 수 없는 차가 됐다”</h3>
+          <p class="orig">Why Hadjar fell from pole to eighth</p>
+          <div class="meta"><span class="src">The Race</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">생애 첫 폴에서 출발한 하자르는 8위로 끝났습니다. 그는 두 번째 미디엄 구간 도중 “뒤쪽 접지력(다운포스)이 빠져나가는 느낌”이 들었고 거의 사고가 날 뻔했다며, “좋던 것이 끔찍해졌다. 마지막엔 카마라도 못 넘었다, 정말 창피했다”고 말했습니다. 레드불 엔지니어들도 뒤쪽 다운포스 손실을 확인했다고 합니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>출발에서 챔피언 안토넬리가 1번 코너에서 하자르를 넘었고, 첫 랩 끝 무렵에는 팀 동료 페르스타펜도 그를 앞질렀습니다. 그래도 하자르는 15랩째 첫 피트 스톱까지 3위 안에 있었고 “메르세데스가 빠른 게 보였지만 맥스 바로 뒤에 붙어 있는 게 목표였다”고 했습니다.</p>
+              <p>미디엄 타이어로 바꾼 두 번째 구간 초반에도 그는 앞의 안토넬리 페이스를 따라갔습니다. 16~22랩에는 결국 우승한 페르스타펜과 비슷하거나 더 빨랐습니다. 그러다 23랩에 0.7초, 24랩에 1초, 25랩에 2.5초를 잃었고, 36랩에 소프트로 바꾼 뒤에야 다시 페르스타펜 수준으로 돌아왔습니다.</p>
+              <p>하자르는 “어느 순간 거의 사고가 날 뻔해서 팀에 뭔가 정말 이상하다고 알렸다. 데이터는 못 봤지만 예선 첫 랩부터 그 구간까지는 다 좋았는데 갑자기 모든 게 사라졌다”며 “타이어 문제가 아니다. 뒤쪽 하중이 빠져나가는 게 느껴졌다. 팀이 설명을 해 줬지만 내가 할 수 있는 건 없었다. 그냥 몰 수 없는 차가 됐다”고 말했습니다.</p>
+              <p>거의 전속력으로 지나가는 2·3번 코너에서 차를 잃을 뻔할 정도였다고 합니다. 그는 “코너라고 하기도 어려운 곳인데 차를 붙잡아야 했다. 펑크인가 싶었고 온갖 생각을 했다”고 했습니다. 2026년 차는 타이어 찌꺼기·먼지·자갈이 차체에 붙어 공기역학 효율이 떨어지는 ‘에어로 저하’에 특히 민감한 것으로 알려져 있습니다.</p>
+              <p>그는 6·7번 시케인에서 러셀과 싸우다 트랙을 벗어났지만, 다음 랩에 러셀이 그를 넘으면서 페널티는 피했습니다. 하자르는 “이 시점엔 상관없었다. 차가 더는 말을 듣지 않았다. 어차피 넘어갈 테니 시간을 잃고 싶지 않았다”고 했습니다.</p>
+              <p>하자르는 “우리는 한 랩은 빠른데 레이스는 늘 조금 길게 느껴진다. 2027년엔 어떻게 될지 정말 기대된다”며 “오늘 같은 레이스로는 아무것도 보여 줄 수 없다. 오늘은 팀에 짐이 된 것 같아 자랑스러울 게 없다. 머리는 벌써 내년에 가 있다”고 말했습니다. 그는 4점을 더해 드라이버 순위 8위로 시즌을 마쳤습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.the-race.com/formula-1/isack-hadjar-abu-dhabi-gp-f1-slump-explained/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 피아스트리·맥라렌의 전략 이야기<span class="smeta">RaceFans · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://www.racefans.net/wp-content/uploads/2026/12/racefansdotnet-24-12-06-18-17-30-1-2308535055.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>피아스트리 “한 랩만 일찍 들어갔어도” — 늦은 피트 스톱이 우승 기회를 앗아갔다고 본다</h3>
+          <p class="orig">Piastri suspects late pit stop cost him best chance to win</p>
+          <div class="meta"><span class="src">RaceFans</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">2위로 들어온 피아스트리는 맥라렌이 피트 스톱을 너무 늦게 불러 우승 기회를 놓쳤다고 봅니다. 팀은 다음 미디엄 구간을 짧게 하려고 그를 세 랩 더 밖에 뒀는데, 그 사이 노리스 뒤로 나와 시간을 잃었고 결국 페르스타펜에게 따라잡혔습니다. 그래도 그는 “원스톱을 고른 것 자체는 맞는 선택이었다”고 했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>맥라렌은 피아스트리를 세 랩 더 달리게 했습니다. 다른 팀들이 더 단단한 미디엄 타이어에서 고전하는 걸 보고, 그다음 미디엄 구간의 길이를 줄이려는 계산이었다고 나중에 설명했습니다.</p>
+              <p>하지만 피트 스톱이 너무 늦어 피아스트리는 노리스 뒤로 나왔습니다. 노리스가 결국 자리를 내줬지만 그 사이 잃은 시간 때문에 페르스타펜이 경기 막판 그를 따라잡았고, 쉽게 추월했습니다.</p>
+              <p>첫 구간을 너무 길게 탔냐는 질문에 피아스트리는 “그렇다”고 짧게 답했습니다. 그는 “미디엄이 꽤 빨리 닳아서 얼마나 탈지 정하기는 어렵다. 그래도 한 랩만 일찍 들어갔어도 꽤 도움이 됐을 것”이라고 말했습니다.</p>
+              <p>그래도 원스톱이 레드불을 이길 최선의 방법이었다는 생각은 같았습니다. 그는 “늘 원스톱과 투스톱 사이였다. 첫 구간 페이스가 아주 좋았고, 다들 알아서 피트로 들어가 길을 비켜 줬다”며 “처음엔 투스톱으로 공격적으로 가야 레드불을 이길 수 있다고 봤는데, 다른 팀들이 대신 그렇게 해 줘서 우리는 길게 버텼다”고 설명했습니다.</p>
+              <p>피아스트리는 “결국 맞는 전략이었다. 최선으로 실행하지는 못했지만 원스톱을 고르고 밀고 나간 건 옳았다”고 정리했습니다. 반면 스텔라 대표는 “피트 타이밍은 정확했다”며 후회는 없다고 밝혔습니다(Motorsport.com 보도).</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.racefans.net/2026/12/06/piastri-suspects-late-pit-stop-cost-him-best-chance-to-win/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 메르세데스, 결승 피트 스톱 상황 평가<span class="smeta">RaceFans · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://www.racefans.net/wp-content/uploads/2026/12/racefansdotnet-24-12-06-17-13-18-3-M662680_F1_Grand_Prix_of_Abu_Dhabi.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>메르세데스 “하자르로 안토넬리를 묶은 레드불, 정당한 작전이었다” — “놓쳐 버린 레이스로 기억될 것”</h3>
+          <p class="orig">Red Bull using Hadjar to delay Antonelli in pits was “fair play” – Mercedes</p>
+          <div class="meta"><span class="src">RaceFans</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">레드불은 첫 피트 스톱 때 하자르를 안토넬리와 같은 랩에 불러, 하자르가 메르세데스 피트 앞을 지나는 동안 안토넬리가 출발하지 못하게 했습니다. 그 사이 페르스타펜이 선두로 올라섰습니다. 메르세데스의 앤드루 숄린(Andrew Shovlin)은 “레드불이 잘했다. 정당한 작전이었다”며 “우리는 이 레이스를 놓쳐 버린 경기로 기억할 것”이라고 말했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>레드불이 페르스타펜을 피트로 불렀을 때 안토넬리는 그보다 3초 가까이 앞서 있었고, 하자르는 다시 2초쯤 뒤에 있었습니다.</p>
+              <p>안토넬리와 하자르의 간격이 5초 가까이였다는 건, 둘이 같은 랩에 들어오면 안토넬리가 다시 나갈 준비가 끝날 즈음 하자르가 메르세데스 피트 앞을 지나간다는 뜻이었습니다. 그렇다고 메르세데스가 안토넬리를 밖에 두면 새 타이어를 낀 페르스타펜에게 자리를 내줄 위험이 있었습니다.</p>
+              <p>메르세데스는 안토넬리를 불렀고 하자르도 곧바로 따라 들어왔습니다. 안토넬리는 하자르가 지나가길 기다려야 했고, 그 지연 때문에 페르스타펜이 선두로 나섰습니다(The Race는 지연을 약 1.5초로 봤습니다).</p>
+              <p>메르세데스는 레드불의 의도를 짐작하고 있었던 것으로 보입니다. 안토넬리를 부르기 직전 무전으로 “페르스타펜의 스톱이 너무 이르다”는 말을 흘렸는데, 레드불에 ‘우리는 안 들어간다’고 믿게 하려던 시도였을 수 있습니다.</p>
+              <p>숄린은 “좋은 출발이었고 키미가 첫 구간을 훌륭하게 달렸다. 레드불이 하자르를 써서 키미가 스톱을 마친 뒤 나가지 못하게 한 건 잘한 일이고, 정당한 작전이었다”고 말했습니다.</p>
+              <p>그는 “깨끗한 공기 속에 있었다면 계속 격차를 벌릴 수 있었을 것 같다. 하지만 다른 차 뒤에서는 키미가 코너 진입 때 뒤쪽이 불안정해 고전했다”며 페르스타펜 뒤로 밀린 것이 안토넬리의 페이스를 깎았다고 설명했습니다. 안토넬리는 3위로 경기를 마쳤습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.racefans.net/2026/12/06/red-bull-using-hadjar-to-delay-antonelli-in-pits-was-fair-play-mercedes/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 페라리 두 드라이버의 결승 자리 바꾸기<span class="smeta">PlanetF1 · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F12%2F06170936%2Flewis-hamilton-ferrari-abu-dhabi-2026-planetf1-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>해밀턴, 르클레르와 두 번 자리 바꾼 팀 오더에 “좋은 실험이었다” — 6위로 페라리 선두, 드라이버 순위 5위로 마감</h3>
+          <p class="orig">Lewis Hamilton responds to Ferrari team orders ‘experiment’ at Abu Dhabi GP</p>
+          <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">페라리는 러셀을 쫓으려고 해밀턴과 르클레르의 자리를 바꿨다가, 진전이 없자 다시 돌려놨습니다. 마지막에는 해밀턴이 직접 르클레르를 넘어 6위, 르클레르가 7위였습니다. 해밀턴은 “팀으로선 좋은 실험이었다. 6위 싸움이라 순위는 신경 안 썼고, 오늘 유일하게 재미있던 부분”이라고 했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>르클레르는 가상 세이프티카(VSC) 때 싼값에 피트 스톱을 해 해밀턴 앞으로 나왔지만, 레이스 초반부터 프런트 윙이 부서진 채 달리고 있었습니다.</p>
+              <p>페라리는 해밀턴이 더 빠르자 그를 6위로 올려 러셀을 쫓게 했습니다. 해밀턴은 앞으로 나간 뒤 “거리가 벌어지지 않는다”고 무전한 뒤 자리를 르클레르에게 돌려줬습니다. 르클레르도 러셀을 위협하지 못했고, 마지막엔 해밀턴이 그를 넘어 6위로 들어왔습니다.</p>
+              <p>해밀턴은 “나는 3위 안을 다투고 있었다. 프레드(바스뢰르 대표)가 ‘도와줄 수 있는지 보자’고 했다. 그때는 내가 조금 빨라서 조지를 잡으려 했다”고 설명했습니다.</p>
+              <p>이어 “앞으로 나가 보니 슬립스트림(앞차 뒤에서 공기 저항이 줄어드는 효과)이 정말 중요했다. 앞에 아무도 없고 찰스가 바로 뒤에 있으니 내가 떨어져 나가질 못했다. 그래서 다시 보내 주겠다고 했다. 이번 주말엔 자유롭게 경주할 수 있었고, 재미있었다”고 했습니다.</p>
+              <p>해밀턴은 “우리가 서로 싸울 수 있다는 걸 보여 준 단순하고 좋은 장면이었다. 하지만 6위 싸움이었으니 순위는 전혀 신경 쓰지 않았다. 오늘 재미있던 건 그것뿐이었다”고 덧붙였습니다.</p>
+              <p>르클레르는 “앞에 있는 두 대를 잡아 보려고 자리를 바꿨다. 솔직히 뒤에 있는 차가 늘 더 빨라서 계속 붙어 다녔다”며 “초반 손상 때문에 앞쪽이 많이 힘들어서 뒤에 있는 게 오히려 도움이 됐다”고 말했습니다. 페라리는 이미 컨스트럭터 2위를 확정했고, 해밀턴은 드라이버 순위 5위로 르클레르보다 한 계단, 21점 앞서 시즌을 마쳤습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.planetf1.com/news/lewis-hamilton-ferrari-team-orders-2026-abu-dhabi-grand-prix" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 아부다비 GP 결승 총평<span class="smeta">The Race · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2026/12/SI202612060401_hires_jpeg_24bit_rgb.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>아부다비 GP 승자와 패자 — 레드불·페르스타펜·가슬리는 웃고, 맥라렌·하자르·페라리, 그리고 TV 중계는 울었다</h3>
+          <p class="orig">Winners and losers from F1's 2026 Abu Dhabi Grand Prix</p>
+          <div class="meta"><span class="src">The Race</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">The Race 기자들이 최종전의 승자와 패자를 골랐습니다. 승자는 페르스타펜과 레드불(컨스트럭터 3위와 상금 약 1,000만 달러), 9위로 시즌 10위를 지킨 가슬리, 팀 최고 성적인 5위를 확정한 레이싱 불스였습니다. 패자는 1점 차로 3위를 놓친 맥라렌, 폴에서 8위로 떨어진 하자르, 시상대에 13초 넘게 못 미친 페라리, 그리고 결정적 장면을 놓친 TV 중계였습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>맥라렌: 원스톱이라는 과감한 선택은 우승을 거의 가져올 뻔했습니다. 하지만 피아스트리의 피트 스톱이 34랩보다 두세 랩 일렀어야 하지 않았는지, 57랩 9번 코너에서 페르스타펜에게 허를 찔린 건 아닌지 의문이 남습니다. 결국 레드불에 1점 뒤진 것이 맥라렌을 패자 쪽에 놓았습니다.</p>
+              <p>레드불: 페르스타펜의 이번 우승은 그의 F1 최고 승리 중 하나로 꼽힐 만하다는 평입니다. 두 번째 스톱 뒤 순위상 5위, 선두 노리스보다 10초 뒤에서 20랩 남짓을 남겨 두고 우승을 예상한 사람은 거의 없었습니다. 하자르가 피트 레인에서 안토넬리를 약 1.5초 묶은 것도 결과적으로 결정적이었습니다.</p>
+              <p>TV 중계: 두 챔피언십이 다 정해진 데다 아부다비가 원래 재미없기로 유명한데도 꽤 즐거운 레이스였습니다. 그러나 피아스트리가 노리스와 나란히 피트에서 나오는 장면도, 컨스트럭터 3위가 걸린 노리스와 러셀의 마지막 랩 싸움도 화면에 제대로 잡히지 않았습니다. 드론 카메라 같은 혁신은 좋았지만 기본부터 챙겨야 한다는 지적입니다.</p>
+              <p>하자르: 예선의 번뜩이는 속도는 그 전까지 어떤 조짐도 없었는데, 결승에서는 원래 수준으로 돌아갔고 페라리 두 대에게도 밀렸습니다. 팀 동료와의 격차는 23.772초였습니다.</p>
+              <p>페라리: 시상대와 13.487초, 14.735초 차였습니다. 해밀턴과 르클레르의 작은 신경전이 시선을 돌렸을 뿐, SF-26이 시즌 끝에 경쟁에서 밀렸다는 점이 더 큰 문제라는 분석입니다. 르클레르는 “지금은 0.5초 이야기다. 우리가 아직 이해하지 못한 큰 무언가가 있다”고 걱정했습니다.</p>
+              <p>가슬리: 첫 랩 7번 코너에서 린드블라드를 밀어내 리타이어시킨 덕을 봤고, 뒤의 느린 베어먼이 5초 페널티를 상쇄할 완충 역할을 했습니다. 그래도 9위를 지켜 세 번째로 시즌 10위를 기록했습니다.</p>
+              <p>레이싱 불스: 린드블라드가 첫 랩에 빠지고, 리암 로슨(Liam Lawson)은 10위로 들어왔지만 트랙 리밋 위반 누적으로 5초 페널티를 받아 13위로 밀렸습니다. 그래도 팀 역대 최고인 컨스트럭터 5위를 확정했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.the-race.com/formula-1/winners-losers-f1-2026-abu-dhabi-grand-prix/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+  </section>
+
+  <!-- ============================ 🔄 이적/계약 ============================ -->
+  <section id="transfer" data-cat="transfer">
+    <div class="sec-head"><h2>🔄 이적/계약</h2><span class="count">1건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/27NQlQR0/s6/gianpiero-lambiase-red-bull-ra-2.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>후속: 맥라렌 기자회견 열렸지만 람비아세 합류 날짜는 “아직 비밀” — 스텔라 “대표 자리가 아니라 레이싱 총괄”</h3>
+        <p class="orig">McLaren details Lambiase's future F1 role and agreement with Red Bull</p>
+        <div class="meta"><span class="src">Autosport</span><span>·</span><span>2026.12.06</span></div>
+        <p class="sum">지난 보도에서 맥라렌이 일요일 아침 예정에 없던 기자회견을 잡아 발표가 나올지 관심이 모였는데, 실제로는 날짜 발표가 없었습니다. 잭 브라운(Zak Brown) CEO는 “레드불과 합의한 계획이 있지만 아직 공개할 때가 아니다”라고 했습니다. 대신 안드레아 스텔라 대표가 잔피에로 람비아세가 ‘최고 레이싱 책임자’로서 맡을 일을 구체적으로 설명했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>지난 보도 이후 바뀐 점: 맥라렌은 일요일 오전 브라운과 스텔라가 나선 자리를 가졌지만, 브라운은 첫마디부터 “이건 기자회견이 아니라 그냥 미디어와 이야기하는 자리”라며 “밤사이 온갖 웃긴 이야기를 들었는데, 가짜 뉴스라고 부를 만한 것들”이라고 선을 그었습니다(PlanetF1 보도). 합류 날짜는 끝내 공개되지 않았습니다.</p>
+            <p>브라운은 “레드불과 관계가 아주 좋다. 로랑 메키에스(Laurent Mekies)가 온 뒤로 두 팀이 일하는 방식이 매우 건강하다. 우리끼리 정한 계획이 있고 때가 되면 알리겠지만, 아직은 아니다”라고 말했습니다.</p>
+            <p>맥라렌은 처음 람비아세가 ‘늦어도 2028년까지’ 온다고만 했지만, 실제로는 더 일찍 올 가능성이 커 보입니다. 람비아세는 아부다비 GP 뒤 다른 팀에 바로 갈 수 없는 유급 휴직 기간(가든 리브)에 들어갑니다.</p>
+            <p>소셜 미디어에서는 그가 스텔라의 자리를 이어받을 거라는 소문도 돌았지만, 스텔라는 “GP는 최고 레이싱 책임자로 와서 레이싱 활동을 이끈다”고 분명히 했습니다. 레드불은 그 직책에 나중에 팀 대표로 올라갈 선택지가 붙어 있다고 여러 번 밝혀 왔습니다.</p>
+            <p>스텔라는 “지금 조직에서는 내가 이 역할을 임시로 맡고 있다. 팀 전체를 이끌면서 레이싱까지 맡으면 꽤 바쁘다”며 “나는 일종의 ‘기술형’ 팀 대표라 기술 쪽 일에도 가까이 붙어 있어야 해서 도움이 필요하다”고 설명했습니다.</p>
+            <p>그는 “레드불에서 챔피언십을 이기고 4회 챔피언과 일해 온 GP의 경험을 우리 것과 섞기를 기대한다. 팀 전체가 기다리고 있다”고 말했습니다. 람비아세는 레드불에서도 페르스타펜의 레이스 엔지니어이자 사실상 메키에스 다음 서열인 레이싱 총괄을 맡아 왔습니다.</p>
+            <p>레드불에서는 람비아세의 일이 두 사람에게 나뉩니다. 내년부터 톰 하트(Tom Hart)가 페르스타펜의 정식 레이스 엔지니어를 맡고, 애스턴 마틴에서 오는 톰 매컬러(Tom McCullough)가 레이싱 총괄 업무를 넘겨받습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.autosport.com/f1/news/mclaren-details-gianpiero-lambiases-future-f1-role-and-agreement-with-red-bull/10880940/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================ 🔧 기술/규정 ============================ -->
+  <section id="tech" data-cat="tech">
+    <div class="sec-head"><h2>🔧 기술/규정</h2><span class="count">1건</span></div>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 메르세데스의 아부다비 페이스 분석<span class="smeta">Autosport · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/0rVPJkq0/s6/george-russell-mercedes-andrea-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>메르세데스의 아부다비 수수께끼 — 카타르에선 압도, 여기선 0.5초 열세… “오래된 노면에 약한 것 같다”</h3>
+          <p class="orig">How Mercedes' Abu Dhabi puzzle could affect its 2027 F1 season</p>
+          <div class="meta"><span class="src">Autosport</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">두 타이틀을 이미 확정한 메르세데스가 일주일 전 카타르에서의 압도적 속도를 아부다비에서 재현하지 못했고, 그 이유를 아직 다 설명하지 못하고 있습니다. 유력한 가설은 최신 사양이 노면 아스팔트의 거칠기에 민감해졌다는 것입니다. 안토넬리는 “새 노면에선 엄청 강한데 오래된 노면에선 그렇지 않다. 내년을 위해 이유를 알아야 한다”고 말했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>아부다비에 남은 싸움은 하위 순위뿐이었고, 드라이버·컨스트럭터 두 타이틀을 차지한 메르세데스는 이미 다음 시즌 준비에 깊이 들어가 있습니다. 그래서 이번 주말 메르세데스의 성적이 오히려 더 흥미롭다는 분석입니다.</p>
+              <p>메르세데스는 연습 주행에서 성능보다 시험을 우선했고, 예선에서는 두 차 모두 하자르에게 폴을 내줬습니다. 팀은 카타르에서 왜 그렇게 빨랐는지도 아직 완전히 설명하지 못합니다. 그래서 러셀과 안토넬리의 차에 사양을 섞어 달았고, 시즌 뒤 피렐리 타이어 테스트에서도 이 방식을 이어 갑니다.</p>
+              <p>가설 하나는 최신 사양이 아스팔트 거칠기에 더 민감해졌다는 것입니다. 배수를 위해 노면 결이 아주 ‘열린’ 말레이시아 세팡에서 이 사양을 처음 달았을 때 예상대로 움직이지 않았던 것도 이걸로 설명됩니다.</p>
+              <p>예선 2위 안토넬리는 “카타르만큼 강하지 않았다. FP1부터 카타르에서 아주 빨랐던 중속 코너와 비슷한 곳에서 그만큼 빠르지 않았다. 노면이 우리에게 손해를 주는 것 같다”며 “그래도 FP1부터 예선까지 차는 많이 좋아졌다”고 말했습니다.</p>
+              <p>연습 주행에서는 레드불과 맥라렌이 더 빨랐고, 기온이 내려간 예선에서 판도가 바뀌었습니다. F1 팀은 예상 밖의 좋은 성적도 그냥 ‘챙겨 둘’ 수 없습니다. 시뮬레이션과 실제가 어긋나면, 좋은 쪽으로 어긋나도 가상 연구 과정이 틀렸다는 신호이기 때문입니다.</p>
+              <p>그래서 안토넬리 차는 연습 주행 내내 이전 상부 차체에 최신 바닥(플로어)을 단 ‘혼합 사양’을 썼고, 러셀과 베스티는 최신 사양에 메르세데스판 ‘마카레나’ 회전식 리어 윙을 달았습니다. 메르세데스는 처음엔 이 윙이 금지될 거라 봤지만 결국 따라 했습니다.</p>
+              <p>메르세데스는 시즌 초 안토넬리가 다섯 경기 연속 우승하며 타이틀의 기반을 쌓았던 만큼의 압도적 출발을 내년에 기대하지 않습니다. 안토넬리는 “어떤 팀은 오래된 노면에서 뛰어나고, 우리는 새 노면에서 엄청나게 강하다. 더 전통적인 서킷에서 무엇을 더 잘할 수 있는지 알아야 한다”고 말했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.autosport.com/f1/news/how-mercedes-abu-dhabi-puzzle-could-affect-its-2027-f1-season/10880906/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+  </section>
+
+  <!-- ============================ 👤 드라이버/팀 ============================ -->
+  <section id="people" data-cat="people">
+    <div class="sec-head"><h2>👤 드라이버/팀</h2><span class="count">5건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://www.crash.net/sites/default/files/2026-12/xpb_1459550_hires.jpg?width=1600&amp;aspect_ratio=16:9" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>알론소 “마지막 순간이 가깝다, 내년 말일지도” — 은퇴를 처음 구체적으로 언급, 1월 다카르 준비는 시험 주행 없이</h3>
+        <p class="orig">Fernando Alonso provides F1 retirement hint in candid Martin Brundle interview</p>
+        <div class="meta"><span class="src">Crash.net</span><span>·</span><span>2026.12.06</span></div>
+        <p class="sum">45세 페르난도 알론소가 스카이 스포츠의 마틴 브런들(Martin Brundle)과의 인터뷰에서 2027년이 F1 마지막 해일 수 있다고 처음 내비쳤습니다. 그는 “그날이 가깝다는 걸 안다. 내년 말일지도 모르겠다”며 “운전석은 아니어도 F1 곁에는 남을 것”이라고 했습니다. 1월 다카르 랠리 준비는 12월 시험 주행 없이 치르게 됐습니다(GPFans 보도).</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>알론소는 최근 애스턴 마틴과 2027년까지 최소 1년을 더 뛰는 계약을 맺었습니다. 그는 올해 애스턴 마틴의 부진과 2026년 새 엔진 규정에 대한 불만 속에서 미래를 오래 고민했고, 2030년 V8 엔진 복귀 때까지 남지는 않겠다고 이미 밝혔었습니다.</p>
+            <p>2018년 말 F1을 떠날 때 정말 끝이라고 생각했냐는 질문에 그는 “그렇다고 생각했다. 하지만 완전한 은퇴가 아니라 두 시즌 쉰 것이었고, 그 2년 덕분에 커리어의 두 번째 부분을 이어 갈 힘을 얻었다”고 답했습니다. 그는 2021년 돌아왔습니다.</p>
+            <p>그는 “그날은 온다. 마지막 순간이 가깝다는 걸 안다. 내년 말일지도, 모르겠다. 그래도 곁에 있을 것이다. F1은 내게 너무 많은 걸 줬고 내 삶 전체가 이 패독이었다. 새 규정은 경험하겠지만 운전석이 아닌 곳에서일 것”이라고 말했습니다.</p>
+            <p>애스턴 마틴과 새 엔진 파트너 혼다에게 올해는 매우 힘든 시즌이었습니다. 그래도 알론소는 “2027년은 나아질 것이다. 이보다 더 어려울 수는 없다. 힘든 만큼 많이 배웠고, 올해 고칠 수 있는 건 고쳤다. 더 오래 걸리는 것들은 내년에 결과로 보일 것”이라고 자신했습니다.</p>
+            <p>알론소는 1월 다카르 랠리에 애스턴 마틴 팀으로 세바스티앵 로브(Sébastien Loeb) 등과 함께 나섭니다. 원래 12월에 시험 주행을 할 계획이었지만, 지난달 아부다비 사막 랠리가 예정대로 열리면서 차들이 그쪽에 쓰였고 이제 애스턴 마틴 사양으로 개조해야 해 12월에 탈 차가 없다고 합니다(GPFans 보도).</p>
+            <p>그는 “솔직히 시간이 부족하다. 다음에 차에 타는 건 포르투갈 첫 경기 때다. 12월은 완전히 비어 있다”며 “처음 몇 구간에서는 대가를 치러 기록표 아래쪽에 있을 것이다. 올해는 경험을 즐기고 오프로드에 익숙해지는 데 의미를 둔다”고 말했습니다. 그는 아부다비를 앞두고 “다음 주 월요일부터는 지금 차보다 더 튼튼한 차로 다카르를 생각할 것”이라고 농담하기도 했습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.crash.net/f1/news/1112106/1/fernando-alonso-provides-f1-retirement-hint-candid-martin-brundle-interview" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://sportsbase.io/images/gpfans/copy_1200x800/64d7fa5dcede5b2cf59d83e073555963bb9040aa.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>해밀턴의 시즌 뒤 계획은 “일단 쉬기” — “트리플, 트리플, 트리플… 미친 일정이었다”, 르클레르는 딸 태어나고 집에 열흘</h3>
+        <p class="orig">Lewis Hamilton reveals F1 post-season plan we can all relate to after 'brutal' 2026 schedule</p>
+        <div class="meta"><span class="src">GPFans</span><span>·</span><span>2026.12.06</span></div>
+        <p class="sum">해밀턴은 아부다비 팬 행사에서 시즌 뒤 계획을 묻자 무엇보다 쉬고 싶다고 했습니다. 바레인 GP가 말레이시아로 옮겨 10월 초에 열리면서 시즌 마지막은 세 주말 연속 경기(트리플 헤더)가 세 번, 11주에 9경기였습니다. 팀 동료 르클레르는 11월 3일 딸이 태어난 뒤 집에 열흘밖에 못 있었다고 했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>사우디아라비아 GP가 빠지긴 했지만 2026년 일정은 거의 그대로 진행돼 23개 그랑프리와 6번의 스프린트가 열렸습니다. 드라이버와 팀원이 특히 힘들어하는 건 세 주말을 연달아 뛰는 트리플 헤더입니다.</p>
+            <p>말레이시아 세팡에서 열린 바레인 GP가 10월 초로 옮겨지면서, 시즌 마지막에는 트리플 헤더가 세 번 이어져 11주 동안 9경기를 치렀습니다.</p>
+            <p>해밀턴은 지난주 카타르 GP 뒤 “해마다 이맘때면 근육이 빠지고 살이 빠지고 그냥 지친다. 온몸이 쑤신다. 너무 오래 떠나 있었고 가족이 그립다. 빨리 끝났으면 좋겠다”고 털어놓은 바 있습니다.</p>
+            <p>아부다비 팬 행사에서도 그는 “솔직히 해마다 이 시기가 되면 모두 지쳐 있다. 그런데 트리플 헤더들이 정말 가혹했다. 트리플, 트리플, 트리플로 끝나다니 미친 일정이었다”며 “고되지만 우리는 이 일을 할 수 있어 정말 운이 좋고 특권을 누리고 있다”고 말했습니다.</p>
+            <p>그 트리플 헤더 사이에 르클레르는 처음 아빠가 됐습니다. 딸 비앙카(Bianca)가 11월 3일 태어났지만 그 뒤 집에 머문 날은 열흘뿐이라, 아부다비가 끝나면 모나코로 돌아가길 기다리고 있다고 했습니다. 그는 “아이는 아주 잘 지낸다. 밤이 평소보다 좀 짧다”며 웃었습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.gpfans.com/en/f1-news/1093842/lewis-hamilton-f1-post-season-plan-sleep-2026-schedule-brutal/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 페르스타펜의 2026년 차 평가<span class="smeta">RaceFans · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://www.racefans.net/wp-content/uploads/2026/12/racefansdotnet-24-12-06-18-03-22-1-SI202612060455.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>페르스타펜 “이 차를 다시는 안 타도 돼서 정말 기쁘다” — 시즌 5승째 날에도 규정 비판, 시즌 뒤 테스트도 “절대 안 한다”</h3>
+          <p class="orig">Verstappen is “very happy that I never have to drive this car again”</p>
+          <div class="meta"><span class="src">RaceFans</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">페르스타펜은 시즌 다섯 번째 우승을 거둔 날에도 2026년 규정에 대한 생각을 바꾸지 않았습니다. 그는 FIA 기자회견에서 “이 차를 다시는 안 타도 돼서 정말 기쁘다. 이건 정상이 아니다”라며 “운전성이 끔찍하다”고 했습니다. 레드불이 시즌 뒤 테스트에 나오라고 했지만 “절대 안 한다. 이 차는 다시 안 만진다, 닦는 거라면 몰라도”라고 답했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>F1은 첫 네 경기 뒤 파워 유닛 규정을 일부 손봤고, 내년에 더 바꾼 뒤 2030년에는 완전히 새 엔진 규정으로 갑니다. 페르스타펜은 “내년은 조금 나아지고, 그다음 해도 조금 나아지겠지만 물론 충분하지 않다. 해마다 조금씩 더 행복해지다가 2030년엔 훨씬 행복해지길 바란다”고 말했습니다.</p>
+              <p>그는 2026년 차가 “전혀 자연스럽지 않다”며 “기어를 쓰는 방식, 가속 페달을 밟는 방식 때문에 자연스러운 운전이 다 죽는다. 운전성이 끔찍하다”고 비판했습니다.</p>
+              <p>다만 파워 유닛 제조사로 첫해를 보낸 레드불에 대해서는 칭찬했습니다. 그는 “사람들이 일을 못 했다는 게 아니다. 우리 사람들은 놀라운 일을 해냈다. 그냥 엔진 규정이 끔찍한 것”이라며 “이 차가 전혀 그립지 않을 거고, 오랫동안 안 타도 된다는 게 정말 기쁘다”고 했습니다.</p>
+              <p>그는 야스 마리나 시즌 뒤 테스트에 나서지 않는다고 레드불에 말했다고 밝혔습니다. “테스트는 빠진다. 팀이 물어봤는데 절대 안 된다고 했다. 이 차는 다시는 안 만진다. 닦는 것 정도면 몰라도.”</p>
+              <p>그는 이번 레이스에서 12번 코너 진입 전에 여러 번 추월한 비결을 묻자 “그 지점에서 배터리를 조금 더 쓸 수 있었을 뿐”이라고 답했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.racefans.net/2026/12/06/verstappen-is-very-happy-that-i-never-have-to-drive-this-car-again/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 알론소의 시즌 총평<span class="smeta">The Race · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2026/12/XPB_1460488_HiRes.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>알론소 “올해 애스턴 마틴으로 경주하는 건 위험의 경계였다” — 직선에서 시속 50~60km 차이, 데뷔 때 미나르디보다 힘들었다</h3>
+          <p class="orig">Racing in Aston Martin 'borderline unsafe' this year - Alonso</p>
+          <div class="meta"><span class="src">The Race</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">알론소는 혼다 엔진을 단 2026년 애스턴 마틴과 작별하며 “올해는 안전의 경계선에 있었다. 때로 시속 50~60km 차이가 나서 레이스 중 안전하다고 느끼지 못했다”고 말했습니다. 그는 2001년 데뷔한 미나르디 시절도 “직선에선 다른 차들과 같았다”며 올해와 비교했습니다. 애스턴 마틴은 시즌을 신생 팀 캐딜락만 앞선 채 마쳤습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>알론소는 올해 세 번 점수권에 들어 7점을 얻었습니다. 애스턴 마틴은 에이드리언 뉴이(Adrian Newey)가 기술 전체를 맡은 첫해였고 혼다와 처음 손잡았지만, 컨스트럭터 순위에서 신생 팀 캐딜락 하나만 앞섰습니다.</p>
+              <p>시즌 초 고전한 차체는 중반 업그레이드로 크게 좋아졌지만, 혼다 파워 유닛은 끝까지 큰 약점이었습니다. 2010년대 중반 맥라렌 시절에도 혼다 엔진으로 힘들었던 알론소는 이번 엔진에 대해서도 유난히 가차 없이 평가해 왔습니다.</p>
+              <p>그는 올해를 F1에서 가장 힘든 해 중 하나로 꼽으며 “처음 미나르디를 탔을 때도 직선에서는 다른 차들과 같아서 경쟁이 됐다. 올해는 위험의 경계였다. 때로 시속 50~60km 차이가 났다. 레이스 중 안전하지 않다고 느낀 적이 있다”고 말했습니다.</p>
+              <p>애스턴 마틴의 트랙 책임자 마이크 크랙(Mike Krack)은 올해 전기 출력 사용 규정이 미완성이었던 탓도 크다고 봤습니다. 그는 스즈카에서 베어먼과 프랑코 콜라핀토(Franco Colapinto)의 사고 뒤 FIA가 규정을 바꾼 것을 언급하며 “그 뒤 좀 더 안전해지는 조치가 있었다. 우리에게 출력 열세가 있는 건 부정할 수 없고, 다음 시즌을 위해 최대한 일하겠다”고 했습니다.</p>
+              <p>알론소는 아부다비에서 윌리엄스 두 대, 신인 하파엘 카마라(Rafael Camara)의 하스와 섞여 달렸지만 점수권과는 30초쯤 떨어져 있었습니다. 15위를 ‘괜찮은 마무리’라고 하자 그는 “누구에게? 나한테? 나는 챔피언을 두 번 했고 그랑프리도 몇 번 이겼고 시상대에 100번 넘게 올랐다. 윌리엄스와 싸우는 게…”라며 발끈했습니다.</p>
+              <p>그는 “아주 힘든 시즌이었다. 오늘이 시즌을 잘 요약한다. 직선에서는 아주 느리고 코너에서는 아주 빨라서, 하스와 윌리엄스를 상대로 가진 카드를 써야 했다”고 덧붙였습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.the-race.com/formula-1/alonso-says-racing-in-aston-martin-borderline-unsafe-in-2026/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 르클레르의 팀 내 역할 발언<span class="smeta">PlanetF1 · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F11%2F24144037%2Fcharles-leclerc-ferrari-las-vegas-gp-2026-planetf1-1.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>후속: 르클레르, 해밀턴의 ‘계획서’ 공개에 “나도 말한다, 다만 안에서만” — “팀이 내 말을 듣는다고 느낀다”</h3>
+          <p class="orig">Lewis Hamilton Ferrari ‘plan’ triggers Charles Leclerc response</p>
+          <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">지난 보도에서 해밀턴이 몬차 뒤 페라리에 두 드라이버의 경쟁 원칙을 담은 ‘계획서’를 냈다고 밝혔고 바스뢰르 대표가 답했는데, 이번에는 르클레르가 처음 입을 열었습니다. 그는 “나도 팀에 아무 말 안 하고 앉아 있는 게 아니다. 다만 그건 안에서만 하고 싶다”며 “팀이 내 말을 듣는다고 느끼고, 그게 나에게 유일하게 중요한 것”이라고 말했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>지난 보도 이후 새로 나온 것: 해밀턴의 공개 발언에 대해 르클레르가 직접 답했습니다. 해밀턴은 9월 이탈리아 GP에서 르클레르에게 첫 시케인 밖 자갈로 밀려난 뒤 페라리에 ‘계획서’를 냈다고 했고, 시즌 중에도 자신이 요청한 앞 서스펜션과 브레이크를 두 차가 모두 썼다고 여러 번 말해 왔습니다.</p>
+              <p>르클레르는 비슷한 계획서를 낼 필요를 느낀 적이 있냐는 질문에 “나는 여러 유형의 드라이버와 일해 봤고, 드라이버마다 어려움과 개선점을 다루는 방식이 다르다”며 “물론 나도 팀에 아무 말도 안 하고 앉아 있는 건 아니다. 하지만 내가 팀에 하는 말은 안에 머물렀으면 좋겠고, 여기서 이야기하고 싶지 않다”고 답했습니다.</p>
+              <p>2027년 차에 대한 두 사람의 영향력이 같으냐는 질문에는 “기술 회의는 늘 같이 한다. 나도 시뮬레이터에서 많은 시간을 보낸다. 우리 모두 요구를 분명히 한다”며 “솔직히 이런 혁신을 만들어 내는 팀에 더 많은 공을 돌리고 싶다. 마라넬로에서 밤낮없이 일하는 사람이 정말 많다”고 했습니다.</p>
+              <p>그는 “나는 내 몫을 하고 내 의견을 분명히 전한다. 늘 그래 왔다. 팀이 내 말을 듣는다고 느끼고, 그게 나에게 아주 중요하다. 정말 그것만이 중요하다”고 강조했습니다.</p>
+              <p>페라리는 카타르에서 컨스트럭터 2위를 확정했습니다. 내년에 더 강해질 수 있냐는 질문에 르클레르는 “그러길 바라지만 솔직히 모르겠다. 다른 팀이 내년 차와 엔진을 어디까지 개발했는지 전혀 알 수 없다”며 “다만 1년을 보내며 이 차를 훨씬 잘 이해하게 됐고, 파워 유닛에서 무엇이 모자란지는 분명하다. 차체도 특정 코너에서 약하다는 게 카타르에서 드러났다”고 말했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.planetf1.com/news/lewis-hamilton-ferrari-plan-charles-leclerc-response" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+  </section>
+
+  <!-- ============================ ⚖️ FIA/거버넌스 ============================ -->
+  <section id="fia" data-cat="fia">
+    <div class="sec-head"><h2>⚖️ FIA/거버넌스</h2><span class="count">1건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://storage.ghost.io/c/dd/af/ddafbd99-2ccd-468c-b622-4b3cccf80b49/content/images/size/w1200/2026/12/XPB_1430969_HiRes.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>후속: 맥라렌 브라운도 캐딜락 대주주 지분 매각설 비판 — “TWG는 F1에 좋지 않다, 차익 일부는 FIA에 돌려야”</h3>
+        <p class="orig">'Dirty money' - McLaren joins Cadillac F1 sale talk criticism</p>
+        <div class="meta"><span class="src">The Race</span><span>·</span><span>2026.12.06</span></div>
+        <p class="sum">지난 보도에서 메르세데스 토토 볼프(Toto Wolff)가 캐딜락 대주주의 지분 매각설을 비판하고 캐딜락이 반박했는데, 이번에는 맥라렌 CEO 잭 브라운이 비판에 가세했습니다. 그는 “TWG는 F1에 좋지 않다. GM(제너럴 모터스)이 안쓰럽다”며 “만약 팔린다면 그 돈 일부는 FIA나 GM에 돌아가야 한다”고 말했습니다. 또 FIA가 신규 팀의 최소 보유 기간 같은 규칙을 고민해야 한다고 제안했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>지난 보도 이후 새로 나온 것: 볼프에 이어 맥라렌까지 공개 비판에 나섰고, 브라운은 구체적인 제도 개선안(최소 보유 기간, 상황 변화 시 참가비 조정)까지 꺼냈습니다.</p>
+            <p>배경: 캐딜락 F1의 대주주인 TWG 글로벌의 마크 월터(Mark Walter) CEO가 팀 지분을 팔려 한다는 관측이 이어지고 있습니다. 월터의 보험 회사들은 금융 거래 문제로 미국 법무부 조사를 받고 있고, TWG는 잘못이 없다고 하지만 월터는 프리미어리그 축구와 NBA 관련 지분 등을 팔아 왔습니다. TWG가 약 67%, GM이 30%, 댄 토리스(Dan Towriss) CEO가 3%를 가진 것으로 알려졌습니다.</p>
+            <p>볼프는 카타르에서 “한 점도 못 딴 팀을 1년 반 만에 팔아 참가권을 되파는 주주에게는 동정심이 없다. 우리가 바라지 않았던 바로 그것”이라고 했고, 캐딜락의 마르친 부드코프스키(Marcin Budkowski) 대표는 “추측에 추측을 얹은 불필요한 소음”이라고 반박했습니다.</p>
+            <p>브라운은 일요일 아침 아부다비에서 “캐딜락이 F1에 있는 건 좋은 일이다. 역사도 깊고 인디카에서 우리 파트너이고 르망에도 나간다”면서도 “읽은 것들을 보면 TWG는 F1에 좋지 않다. GM이 좀 안쓰럽다. 이런 소음을 바라고 들어온 건 아닐 것”이라고 말했습니다.</p>
+            <p>그는 “F1이 이렇게 커진 건 F1, FIA, 그리고 원래 있던 10개 팀 덕분이다. 누군가 들어와서 큰 이익을 남기고 지분을 되파는 건 옳지 않아 보인다. 스포츠에 기여해야 한다”며 “합의 내용을 정확히는 모르지만, 그렇게 된다면 그 돈 일부는 FIA로 가서 스포츠 성장에 쓰이거나 GM을 지원하는 데 쓰이는 게 맞다”고 했습니다. 그는 이 일이 넷플릭스의 ‘Drive to Survive’가 될지 ‘Dirty Money’가 될지 모르겠다고 꼬집기도 했습니다.</p>
+            <p>브라운은 GM의 F1 참가 자체는 지지한다며 “이렇게 빨리 떠날지도 모를 사람이 들어오는 건 지지하지 않았을 것”이라고 했습니다. 이어 “규정에는 늘 의도치 않은 결과가 생긴다. 최소 보유 기간을 둬야 하는지, 상황이 바뀌면 참가비를 바꿔야 하는지는 FIA와 팀, F1이 함께 생각해 볼 문제”라고 제안했습니다.</p>
+            <p>볼프는 금요일 자신의 비판을 그대로 유지하느냐는 질문에 “마르친은 팀을 맡아 차를 빠르게 만드는 데 최선을 다하는 어려운 처지다. 소유 문제와는 거리가 있다”며 부드코프스키 개인을 겨냥한 말은 아니라는 뜻을 비쳤습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.the-race.com/formula-1/mclaren-joins-mercedes-in-criticising-rumoured-cadillac-f1-sale/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============================ 📰 기타 ============================ -->
+  <section id="etc" data-cat="etc">
+    <div class="sec-head"><h2>📰 기타</h2><span class="count">3건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://www.racefans.net/wp-content/uploads/2025/12/racefansdotnet-24-12-08-23-20-26-2-SI202512070434.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>아부다비 GP, 10년 연장 계약으로 2040년까지 F1에 남는다 — 올해는 미국·이란 충돌로 이몰라 대체 개최까지 준비했던 곳</h3>
+        <p class="orig">New 10-year deal keeps Abu Dhabi on Formula 1 calendar until 2040</p>
+        <div class="meta"><span class="src">RaceFans</span><span>·</span><span>2026.12.06</span></div>
+        <p class="sum">아부다비 GP 주최 측이 F1과 계약을 10년 늘려 최소 2040년까지 야스 마리나에서 경기를 열게 됐습니다. 지금 계약은 2030년까지였습니다. 올해 경기는 미국과 이란의 충돌 여파로 몇 달 동안 불투명했고, F1은 중동에서 열지 못할 경우 이탈리아 이몰라로 최종전을 옮길 준비까지 했었습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>야스 마리나 서킷은 F1을 위해 10억 달러 넘게 들여 지은 곳으로 알려져 있습니다. 하지만 코스 구성에 대한 불만이 커서 5년 전 대대적으로 고쳤습니다.</p>
+            <p>F1은 그 무렵 마지막으로 계약을 연장해 2030년까지 이곳에서 경기를 열기로 했었고, 이번 계약으로 다시 10년이 늘었습니다.</p>
+            <p>스테파노 도메니칼리(Stefano Domenicali) F1 CEO는 아부다비 GP를 “우리 스포츠에서 가장 상징적인 행사 중 하나로, 잊지 못할 순간을 만들고 혁신·엔터테인먼트·팬 경험의 새 기준을 세워 왔다”고 평가했습니다.</p>
+            <p>올해 경기는 미국과 이란 사이 충돌이 지역에 미친 영향으로 몇 달 동안 열릴지 불확실했습니다. F1은 중동에서 경기를 못 하게 될 경우에 대비해 최종전을 이탈리아 이몰라로 옮기는 방안을 마련해 두었습니다.</p>
+            <p>아랍에미리트 출신인 모하메드 빈 술라옘(Mohammed Ben Sulayem) FIA 회장은 “에미리트 사람으로서 아부다비 GP가 2040년까지 F1 캘린더에 자리를 확보한 것이 특히 자랑스럽다”고 말했습니다. RaceFans 독자 댓글에서는 서킷이 지루하다는 불만과 함께, 스파·잔드보르트·이몰라 같은 전통 서킷이 순환 개최되거나 빠지는 상황과 비교하는 목소리가 많았습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.racefans.net/2026/12/06/new-10-year-deal-keeps-abu-dhabi-on-formula-1-calendar-until-2040/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/2y7Qan96/s6/max-verstappen-verstappen-raci.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>페르스타펜의 데이토나, 알론소의 다카르 — F1 드라이버가 다른 대회에 뛰어들던 옛 전통이 돌아온다</h3>
+        <p class="orig">How Verstappen and Alonso's Daytona and Dakar adventures bring back an old F1 tradition</p>
+        <div class="meta"><span class="src">Autosport</span><span>·</span><span>2026.12.03</span></div>
+        <p class="sum">1월에는 F1 경기가 없지만 볼거리는 있습니다. 페르스타펜은 데이토나 24시에, 알론소는 다카르 랠리에 나갑니다. Autosport는 고도로 전문화된 요즘 F1에서 드라이버가 다른 대회에 도전하던 옛 전통이 두 챔피언을 앞세워 되살아나고 있다고 분석했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>글쓴이 로날트 보르딩(Ronald Vording)은 4년 전 데이토나 서킷 투어 때 가이드가 F1 기자라는 말을 듣자마자 후안 파블로 몬토야(Juan Pablo Montoya)를 떠올렸다고 회상합니다. 2012년 데이토나 500에서 몬토야의 차가 서스펜션 고장으로 트랙 건조 차량을 들이받아 불이 났고, 그 자리 노면을 새로 깔아야 했다는 이야기였습니다.</p>
+            <p>1월에는 페르스타펜이 데이토나 24시(롤렉스 24)에 처음 나갑니다. 알론소는 2019년 이곳에서 프로토타입(경주 전용 차)으로 우승했지만, 페르스타펜은 일단 GT3 차로 겨루는 GTD 프로 클래스에 나섭니다. 뉘르부르크링 24시 때처럼 관심이 크게 몰릴 것으로 보입니다.</p>
+            <p>페르스타펜이 이런 대회에 나가는 건 화제를 위해서가 아니라 내구 레이스를 정말 좋아해서입니다. 그는 주요 내구 레이스를 모두 이기겠다는 목표가 있고, 데이토나는 F1과 함께 할 수 있는 몇 안 되는 대회입니다. 내년엔 스파 24시와 뉘르부르크링 재도전도 꼽히지만, 르망은 “하이퍼카로만 하고 싶어서 준비가 훨씬 복잡하다”며 미뤘습니다.</p>
+            <p>F1 시즌이 너무 길다던 사람이 쉬는 달에 또 달리느냐는 농담에 그는 “F1 시즌은 물론 충분히 길다. 하지만 가족과 함께 갈 수 있는 이런 대회라면 해 보려 한다”며 “F1 밖에서 다른 대회를 즐기는 드라이버들을 보는 게 늘 좋다”고 답했습니다.</p>
+            <p>알론소는 F1, 내구 레이스, 인디500에 이어 다카르까지 나서며 이 흐름을 가장 멀리 끌고 가고 있습니다. 그는 2028년 인디카가 새 차로 바뀔 때 인디500에 돌아갈 수도 있다고 했습니다. 다카르에 대해서는 “처음 시험 주행한 날 밤 두통이 왔다. 너무 집중해서다. 너덧 시간 동안 눈을 깜빡일 수 없다. F1은 같은 환경을 반복하지만 다카르는 매 미터가 처음 보는 길”이라고 설명했습니다.</p>
+            <p>다른 드라이버들도 자극을 받고 있습니다. 노리스는 올해 맥라렌 하이퍼카를 시험해 보고 더 하고 싶다고 했고, 안토넬리는 볼프에게서 페르스타펜과 뉘르부르크링에 나가도 좋다는 허락을 받았습니다. 가슬리도 꼭 나가고 싶은 대회가 있다고 밝혔습니다. 글쓴이는 1979~1980년 F1 서포트 레이스로 열린 BMW M1 프로카 챔피언십 같은 대회가 돌아오면 좋겠다는 바람으로 글을 맺었습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.autosport.com/f1/news/how-verstappen-and-alonsos-daytona-and-dakar-adventures-bring-back-an-old-f1-tradition/10880046/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> F2 최종전 결과<span class="smeta">RaceFans · 2026.12.06</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://www.racefans.net/wp-content/uploads/2026/12/racefansdotnet-24-12-06-14-35-31-1-7c1a5ba6-80b2-4c04-9735-36da954fd885.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>알렉스 던, 59점 차를 뒤집고 F2 챔피언 — 경쟁자 촐로프가 첫 랩에 사고로 리타이어</h3>
+          <p class="orig">Former McLaren junior Dunne wins Formula 2 title on first lap as Tsolov crashes out</p>
+          <div class="meta"><span class="src">RaceFans</span><span>·</span><span>2026.12.06</span></div>
+          <p class="sum">전 맥라렌 주니어 알렉스 던(Alex Dunne)이 F2 챔피언이 됐습니다. 경쟁자 니콜라 촐로프(Nikola Tsolov)가 최종전 피처 레이스 첫 랩에 리타이어하면서 타이틀이 정해졌습니다. 던은 20번째 경기 뒤 59점이나 뒤져 있었지만 바쿠와 루사일 피처 레이스 우승으로 역전했고, 최종전 피처 레이스도 우여곡절 끝에 우승으로 기록됐습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>던은 20번째 경기를 마쳤을 때 촐로프에게 59점 뒤져 있었습니다. 촐로프의 기세가 꺾인 사이 하파엘 카마라가 7점 차 선두로 올라섰지만, 카마라는 하스의 F1 레이스 드라이버가 되며 F2를 떠났습니다.</p>
+              <p>그 뒤 레드불 주니어 촐로프가 사실상 선두였지만, 던이 바쿠와 루사일 피처 레이스를 이기며 선두를 빼앗았습니다. 촐로프는 야스 마리나 스프린트 레이스에서 3점을 좁혔지만, 피처 레이스 첫 랩 리타이어로 꿈이 끝났습니다.</p>
+              <p>던은 피처 레이스도 1위로 들어왔지만 트랙 리밋 위반으로 5초 페널티를 받아 2위로 내려갔습니다. 그러자 또 다른 전 맥라렌 주니어 우고 우고추쿠(Ugo Ugochukwu)가 1위가 됐는데, 우고추쿠가 기술 규정 위반으로 실격되면서 결국 던의 우승으로 정리됐습니다.</p>
+              <p>던은 “시즌 중반엔 전혀 예상 못 한 일이다. 그래도 이렇게 흐름을 바꾸고 점수 차를 뒤집은 건 꽤 대단하고, 나와 팀이 정말 자랑스러워할 일”이라며 “카타르 전후로 우승 못 하더라도 이만큼 따라온 것만으로 자랑스럽다고 스스로 말했다. 그 마음가짐 덕에 조금 편해졌다. 챔피언으로 여기 있는 기분이 꽤 좋다”고 말했습니다.</p>
+              <p>던은 맥라렌 주니어 시절 F1 연습 주행에도 나섰습니다. 레드불 육성 프로그램으로 간다는 보도와 함께 맥라렌을 떠났지만 그 이적은 이뤄지지 않았고, 올해 초 알핀의 주니어(테스트 드라이버)가 됐습니다. 촐로프는 피처 레이스가 레드 플래그로 멈췄을 때 던에게 축하를 건넸습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.racefans.net/2026/12/06/former-mclaren-junior-dunne-wins-formula-2-title-on-first-lap-as-tsolov-crashes-out/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+  </section>
+
+  <section id="glossary" data-cat="glossary">
+    <div class="sec-head"><h2>📖 오늘의 용어</h2><span class="count">15개</span></div>
+    <dl class="glossary">
+      <div class="term"><dt>원스톱 · 투스톱 <span>(One-stop · Two-stop)</span></dt><dd>결승에서 타이어를 한 번(원스톱) 또는 두 번(투스톱) 바꾸는 전략입니다. 피트 스톱이 적으면 시간을 아끼지만 타이어가 더 닳습니다.</dd></div>
+      <div class="term"><dt>타임 페널티 <span>(Time penalty)</span></dt><dd>규정을 어긴 드라이버의 기록에 몇 초를 더하는 벌칙입니다. 피트 스톱 때 그 시간만큼 서 있거나, 최종 기록에 더해집니다.</dd></div>
+      <div class="term"><dt>스튜어드 <span>(Stewards)</span></dt><dd>경기 중 사고와 규정 위반을 조사하고 페널티를 정하는 심판단입니다.</dd></div>
+      <div class="term"><dt>가상 세이프티카 <span>(Virtual Safety Car, VSC)</span></dt><dd>실제 안전 차량 없이 모든 차가 정해진 속도 이하로 달리게 하는 조치입니다. 이때 피트 스톱을 하면 잃는 시간이 줄어듭니다.</dd></div>
+      <div class="term"><dt>하베스팅 · 디플로이먼트 <span>(Harvesting · Deployment)</span></dt><dd>하베스팅은 달리면서 배터리를 충전하는 것, 디플로이먼트는 모아 둔 전기 힘을 쓰는 것입니다. 2026년 차는 이 배분이 랩 타임을 크게 좌우합니다.</dd></div>
+      <div class="term"><dt>다운포스 · 에어로 저하 <span>(Downforce · Aero degradation)</span></dt><dd>다운포스는 공기가 차를 바닥으로 눌러 주는 힘입니다. 차체에 먼지나 타이어 찌꺼기가 붙어 이 힘이 줄어드는 것을 에어로 저하라고 합니다.</dd></div>
+      <div class="term"><dt>텔레메트리 <span>(Telemetry)</span></dt><dd>주행 중 속도·가속·제동 같은 차 데이터를 실시간으로 기록하는 것입니다. 랩을 구간별로 비교할 때 씁니다.</dd></div>
+      <div class="term"><dt>슬립스트림 <span>(Slipstream · Tow)</span></dt><dd>앞차 바로 뒤에서 공기 저항이 줄어 직선 속도가 오르는 효과입니다.</dd></div>
+      <div class="term"><dt>가든 리브 <span>(Gardening leave)</span></dt><dd>다른 팀으로 옮기기 전 일정 기간 일하지 않고 급여만 받는 휴직 기간입니다. 옛 팀의 최신 정보가 넘어가는 걸 막으려는 장치입니다.</dd></div>
+      <div class="term"><dt>레이스 엔지니어 <span>(Race engineer)</span></dt><dd>경기 중 무전으로 드라이버와 소통하며 차 세팅과 전략을 함께 챙기는 담당 엔지니어입니다.</dd></div>
+      <div class="term"><dt>트리플 헤더 <span>(Triple-header)</span></dt><dd>세 주말 연속으로 그랑프리가 열리는 일정입니다. 팀과 드라이버에게 가장 고된 구간입니다.</dd></div>
+      <div class="term"><dt>영 드라이버 테스트 <span>(Young driver test)</span></dt><dd>시즌 뒤 신인 드라이버에게 F1 차를 맡기는 공식 테스트입니다. 올해는 그랑프리 출전이 두 번 미만인 드라이버가 대상입니다.</dd></div>
+      <div class="term"><dt>GT3 · GTD 프로 <span>(GT3 · GTD Pro)</span></dt><dd>GT3는 시판 스포츠카를 바탕으로 만든 경주차 규격이고, GTD 프로는 데이토나 24시에서 프로 드라이버들이 GT3 차로 겨루는 클래스입니다.</dd></div>
+      <div class="term"><dt>다카르 랠리 <span>(Dakar Rally)</span></dt><dd>사막과 험로를 2주가량 달리는 세계 최고 난도의 오프로드 랠리입니다. 매일 처음 보는 길을 달려야 합니다.</dd></div>
+      <div class="term"><dt>F2 피처 레이스 <span>(F2 Feature race)</span></dt><dd>F1 바로 아래 단계인 F2의 주말 메인 경기입니다. 짧은 스프린트 레이스보다 점수가 많습니다.</dd></div>
+    </dl>
+  </section>
+
+  <footer>
+    <span class="brand">Claude</span>가 번역·정리한 F1 뉴스 · 2026.12.07<br>
+    원문 저작권은 각 매체에 있으며, 핵심 요약만 제공합니다.
+  </footer>
+
+
+</div>
+<script>
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-cat]'));
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var cat = chip.dataset.cat;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      sections.forEach(function (s) { s.classList.toggle('hidden', cat !== 'all' && s.dataset.cat !== cat); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  var btn = document.getElementById('unlockAll');
+  var spoilers = Array.prototype.slice.call(document.querySelectorAll('details.spoiler'));
+  function render(open) { btn.setAttribute('aria-pressed', String(open)); btn.textContent = open ? '🔒 스포일러 모두 접기' : '🔓 스포일러 모두 펼치기'; }
+  btn.addEventListener('click', function () { var open = btn.getAttribute('aria-pressed') !== 'true'; spoilers.forEach(function (d) { d.open = open; }); render(open); });
+  spoilers.forEach(function (d) { d.addEventListener('toggle', function () { render(spoilers.every(function (x) { return x.open; })); }); });
+  render(false);
+})();
+</script>
+
+</body>
+</html>
