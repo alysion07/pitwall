@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-08",
+    updatedAt: "2026-12-09",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-09", file: "briefings/f1-news-2026-12-09.html", count: 20, spoilers: 8,
+      headline: "2026년 마지막 주행, 시즌 뒤 테스트는 하자르가 가장 빨랐다 — 페라리는 두 번 멈춰 · 맥라렌, 주니어 프로그램 대개편 — 미카 하키넨의 딸 엘라는 F1 아카데미로 · 허타, 2027년 인디 500은 펜스키 차로" },
     { date: "2026-12-08", file: "briefings/f1-news-2026-12-08.html", count: 21, spoilers: 17,
       headline: "크라크, 5년 만에 애스턴 마틴 떠난다 — 새 팀 대표로 휘틀리 유력 · 오늘 야스 마리나 시즌 뒤 테스트, 사인츠 “안 타는 드라이버들이 놀랍다” · 영국 채널 4, 10년 만에 F1 자체 제작 중계 종료" },
     { date: "2026-12-07", file: "briefings/f1-news-2026-12-07.html", count: 21, spoilers: 13,
