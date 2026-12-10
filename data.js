@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-10",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-10", file: "briefings/f1-news-2026-12-10.html", count: 22, spoilers: 15,
+      headline: "전 F1 기술 책임자 윌리스, 800마력 V10 시리즈 ‘포뮬러 VX’ 출범 · FIA, GM에 캐딜락 F1 대주주가 되라고 권한다 · 2027년 24경기 시작 시간 확정, 스프린트는 10번으로" },
     { date: "2026-12-09", file: "briefings/f1-news-2026-12-09.html", count: 20, spoilers: 8,
       headline: "2026년 마지막 주행, 시즌 뒤 테스트는 하자르가 가장 빨랐다 — 페라리는 두 번 멈춰 · 맥라렌, 주니어 프로그램 대개편 — 미카 하키넨의 딸 엘라는 F1 아카데미로 · 허타, 2027년 인디 500은 펜스키 차로" },
     { date: "2026-12-08", file: "briefings/f1-news-2026-12-08.html", count: 21, spoilers: 17,
