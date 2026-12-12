@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-11",
+    updatedAt: "2026-12-12",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-12", file: "briefings/f1-news-2026-12-12.html", count: 25, spoilers: 10,
+      headline: "2028년부터 F1 공기 흐름 계산에 GPU 허용 · FIA, 임원 나이 제한 폐지 — 벤 술라옘 장기 재임 길 열려 · 허타가 캐딜락 F1 리저브를 거절한 이유" },
     { date: "2026-12-11", file: "briefings/f1-news-2026-12-11.html", count: 22, spoilers: 10,
       headline: "애스턴 마틴, 조너선 휘틀리를 새 팀 대표로 공식 발표 · 페레스 “이게 내 마지막 계약” — 2029년 말 은퇴 · 2030년 V8 복귀, 세계 모터스포츠 평의회 최종 승인" },
     { date: "2026-12-10", file: "briefings/f1-news-2026-12-10.html", count: 22, spoilers: 15,
