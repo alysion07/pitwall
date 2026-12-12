@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-12",
+    updatedAt: "2026-12-13",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-13", file: "briefings/f1-news-2026-12-13.html", count: 25, spoilers: 14,
+      headline: "쓰노다 “인디카 최상위 팀 제안도 거절했다” — F1 복귀만 본다 · 쿨사드, 2026년 규정 밀어붙인 F1의 고집 비판 · F1의 아프리카 복귀, 르완다 서킷은 아직 설계도 확정 전" },
     { date: "2026-12-12", file: "briefings/f1-news-2026-12-12.html", count: 25, spoilers: 10,
       headline: "2028년부터 F1 공기 흐름 계산에 GPU 허용 · FIA, 임원 나이 제한 폐지 — 벤 술라옘 장기 재임 길 열려 · 허타가 캐딜락 F1 리저브를 거절한 이유" },
     { date: "2026-12-11", file: "briefings/f1-news-2026-12-11.html", count: 22, spoilers: 10,
