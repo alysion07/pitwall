@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-13",
+    updatedAt: "2026-12-14",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-14", file: "briefings/f1-news-2026-12-14.html", count: 24, spoilers: 15,
+      headline: "애스턴 마틴, 이스라엘 군용 드론 업체와 후원 계약 한 달도 안 돼 해지 · 2030년 V8 세부 규정, 합의 안 되면 FIA가 정한다 · 독일 F1 중계권, RTL도 2028년부터 손 뗀다" },
     { date: "2026-12-13", file: "briefings/f1-news-2026-12-13.html", count: 25, spoilers: 14,
       headline: "쓰노다 “인디카 최상위 팀 제안도 거절했다” — F1 복귀만 본다 · 쿨사드, 2026년 규정 밀어붙인 F1의 고집 비판 · F1의 아프리카 복귀, 르완다 서킷은 아직 설계도 확정 전" },
     { date: "2026-12-12", file: "briefings/f1-news-2026-12-12.html", count: 25, spoilers: 10,
