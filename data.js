@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-14",
+    updatedAt: "2026-12-15",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-15", file: "briefings/f1-news-2026-12-15.html", count: 23, spoilers: 14,
+      headline: "바쇠르, 페라리 팀 대표 전격 사임 — CEO 비냐가 임시로 맡는다 · 페라리 후임 후보로 아프릴리아의 리볼라 급부상 · 페르스타펜 “은퇴할 때가 되면 알게 될 것”" },
     { date: "2026-12-14", file: "briefings/f1-news-2026-12-14.html", count: 24, spoilers: 15,
       headline: "애스턴 마틴, 이스라엘 군용 드론 업체와 후원 계약 한 달도 안 돼 해지 · 2030년 V8 세부 규정, 합의 안 되면 FIA가 정한다 · 독일 F1 중계권, RTL도 2028년부터 손 뗀다" },
     { date: "2026-12-13", file: "briefings/f1-news-2026-12-13.html", count: 25, spoilers: 14,
