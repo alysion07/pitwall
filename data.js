@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-17",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-17", file: "briefings/f1-news-2026-12-17.html", count: 25, spoilers: 15,
+      headline: "비냐 “큰 이름이 아니라 리더십” — 페라리 2027년 차 SF-27은 2월 17일 공개 · 르노, 알핀 F1 팀 지분 100% 확보 보도 · 캐딜락 대주주, 미국 형사 수사 대상에서 빠져" },
     { date: "2026-12-16", file: "briefings/f1-news-2026-12-16.html", count: 28, spoilers: 13,
       headline: "람비아세, 2027년 7월 1일 맥라렌 합류 — 페르스타펜의 새 레이스 엔지니어는 톰 하트 · 캐딜락, 하인스·시먼즈와도 결별 · 페르스타펜, 포르티망에서 옛 DTM 메르세데스 시험 주행" },
     { date: "2026-12-15", file: "briefings/f1-news-2026-12-15.html", count: 23, spoilers: 14,
