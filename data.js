@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-18",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-18", file: "briefings/f1-news-2026-12-18.html", count: 21, spoilers: 11,
+      headline: "리볼라, 12월 20일 엘칸 회장과 만난다 — 비냐 “새 대표는 개막 전에 알게 될 것” · 2027년 새 차, 2월 18일 밀라노에서 한꺼번에 도색 공개 · 하스, 첫 일본인 F1 아카데미 드라이버 사토 고코로 발탁" },
     { date: "2026-12-17", file: "briefings/f1-news-2026-12-17.html", count: 25, spoilers: 15,
       headline: "비냐 “큰 이름이 아니라 리더십” — 페라리 2027년 차 SF-27은 2월 17일 공개 · 르노, 알핀 F1 팀 지분 100% 확보 보도 · 캐딜락 대주주, 미국 형사 수사 대상에서 빠져" },
     { date: "2026-12-16", file: "briefings/f1-news-2026-12-16.html", count: 28, spoilers: 13,
