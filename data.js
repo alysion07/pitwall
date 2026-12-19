@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-20",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-20", file: "briefings/f1-news-2026-12-20.html", count: 23, spoilers: 13,
+      headline: "비냐 “바쇠르는 팀을 스스로 꾸렸다, 새 대표도 같은 자율권” · 두한, 2027년 일본 슈퍼 GT 도요타 공식 팀으로 풀시즌 · 마사의 2008년 타이틀 소송, 2월 영국 법원서 다시 심리" },
     { date: "2026-12-19", file: "briefings/f1-news-2026-12-19.html", count: 27, spoilers: 12,
       headline: "페라리, 리볼라에게 팀 대표 자리 정식 제안 보도 — 리볼라는 권한 보장 요구 · 캐딜락·GM, 2030년 F1 V8 엔진 공장 문 열어 · 페라리, 트랙 엔지니어링 책임자 토니날리와 결별 공식 발표" },
     { date: "2026-12-18", file: "briefings/f1-news-2026-12-18.html", count: 21, spoilers: 11,
