@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>F1 데일리 브리핑 — 2026.12.21</title>
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../favicon-192.png">
+<style>
+  :root {
+    --bg:#ffffff; --bg-soft:#f7f7f9; --card:#ffffff; --card-hover:#fbfbfc;
+    --text:#14141a; --text-mid:#4a4a57; --text-dim:#86868f;
+    --border:#e6e6ec; --border-soft:#f0f0f4;
+    --accent:#E10600; --accent-soft:rgba(225,6,0,.08);
+    --spoiler-bg:#fbf7f7; --spoiler-border:#ecdcdc; --chip-bg:#f2f2f5;
+    --shadow:0 1px 2px rgba(20,20,26,.04),0 8px 24px -12px rgba(20,20,26,.10);
+    --bar-bg:rgba(255,255,255,.82);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0e0e11; --bg-soft:#141419; --card:#16161b; --card-hover:#1b1b21;
+      --text:#f0f0f3; --text-mid:#b6b6c0; --text-dim:#82828e;
+      --border:#26262e; --border-soft:#1e1e25;
+      --accent:#FF3B30; --accent-soft:rgba(255,59,48,.12);
+      --spoiler-bg:#1a1416; --spoiler-border:#3a2528; --chip-bg:#1e1e25;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+      --bar-bg:rgba(14,14,17,.82);
+    }
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; letter-spacing:-0.01em;
+  }
+  .wrap { max-width:720px; margin:0 auto; padding:0 24px; }
+  header { padding:72px 0 32px; }
+  .kicker { display:flex; align-items:center; gap:10px; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:18px; }
+  .kicker .dot { width:5px; height:5px; border-radius:50%; background:var(--accent); }
+  h1 { font-size:clamp(34px,7vw,46px); line-height:1.12; margin:0 0 20px; font-weight:800; letter-spacing:-0.035em; }
+  h1 .accent { color:var(--accent); }
+  .lede { font-size:15px; color:var(--text-mid); margin:0; padding-bottom:28px; border-bottom:1px solid var(--border); }
+  .lede b { color:var(--text); font-weight:600; }
+  .digest { margin:28px 0 0; padding:20px 22px; background:var(--bg-soft); border:1px solid var(--border-soft); border-radius:14px; }
+  .digest h2 { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text-dim); margin:0 0 12px; }
+  .digest ol { margin:0; padding-left:20px; }
+  .digest li { font-size:14.5px; color:var(--text-mid); margin-bottom:7px; }
+  .digest li:last-child { margin-bottom:0; }
+  .digest li b { color:var(--text); font-weight:600; }
+  .bar { position:sticky; top:0; z-index:20; margin:36px 0 8px; padding:12px 0; background:var(--bar-bg); backdrop-filter:saturate(180%) blur(14px); -webkit-backdrop-filter:saturate(180%) blur(14px); border-bottom:1px solid var(--border-soft); }
+  .bar-inner { display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; }
+  .chips { display:flex; gap:7px; flex-wrap:wrap; flex:1 1 auto; scrollbar-width:none; -ms-overflow-style:none; padding:2px 0; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex:0 0 auto; border:1px solid var(--border); background:var(--chip-bg); color:var(--text-mid); font:inherit; font-size:13px; font-weight:500; padding:6px 13px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .15s,color .15s,border-color .15s; }
+  .chip:hover { color:var(--text); }
+  .chip[aria-pressed="true"] { background:var(--text); color:var(--bg); border-color:var(--text); }
+  .chip .n { opacity:.5; margin-left:4px; font-variant-numeric:tabular-nums; }
+  .unlock { flex:0 0 auto; border:1px solid var(--spoiler-border); background:var(--spoiler-bg); color:var(--accent); font:inherit; font-size:13px; font-weight:600; padding:6px 13px; border-radius:999px; cursor:pointer; white-space:nowrap; transition:background .15s; }
+  .unlock:hover { background:var(--accent-soft); }
+  section { padding-top:44px; scroll-margin-top:70px; }
+  section.hidden { display:none; }
+  .sec-head { display:flex; align-items:baseline; gap:10px; margin-bottom:20px; padding-bottom:12px; border-bottom:2px solid var(--text); }
+  .sec-head h2 { font-size:19px; font-weight:750; margin:0; letter-spacing:-0.02em; }
+  .sec-head .count { font-size:12px; color:var(--text-dim); font-variant-numeric:tabular-nums; margin-left:auto; font-weight:500; }
+  .art { display:flex; flex-direction:column; align-items:stretch; gap:16px; padding:26px 0; border-bottom:1px solid var(--border-soft); }
+  .art:last-child { border-bottom:none; }
+  .thumb { width:100%; height:340px; border-radius:14px; overflow:hidden; background:linear-gradient(135deg,var(--accent) 0%,#600 100%); border:1px solid var(--border-soft); }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .art-body { min-width:0; }
+  .art h3 { font-size:21px; font-weight:750; line-height:1.36; margin:0 0 6px; letter-spacing:-0.025em; }
+  .orig { font-size:13px; color:var(--text-dim); margin:0 0 11px; font-style:italic; line-height:1.45; }
+  .meta { display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px; color:var(--text-dim); margin-bottom:12px; }
+  .src { font-weight:650; color:var(--accent); background:var(--accent-soft); padding:2px 8px; border-radius:5px; font-size:11.5px; }
+  .sum { font-size:15px; color:var(--text-mid); margin:0 0 4px; line-height:1.75; }
+  details.more { margin:8px 0 14px; }
+  details.more > summary { list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:650; color:var(--accent); padding:7px 0; user-select:none; }
+  details.more > summary::-webkit-details-marker { display:none; }
+  details.more > summary .caret { transition:transform .18s; font-size:10px; }
+  details.more[open] > summary .caret { transform:rotate(90deg); }
+  .detail-body { margin-top:2px; }
+  .detail-body p { margin:0 0 12px; font-size:15px; color:var(--text-mid); line-height:1.75; }
+  .detail-body p:last-child { margin-bottom:0; }
+  .go { display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:600; color:var(--text); text-decoration:none; border:1px solid var(--border); padding:7px 14px; border-radius:8px; transition:border-color .15s,background .15s; }
+  .go:hover { border-color:var(--text); background:var(--bg-soft); }
+  .go svg { width:11px; height:11px; }
+  details.spoiler { position:relative; border-bottom:1px solid var(--border-soft); }
+  section > details.spoiler:last-child { border-bottom:none; }
+  details.spoiler > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:20px 0; user-select:none; }
+  details.spoiler > summary::-webkit-details-marker { display:none; }
+  details.spoiler > summary .lock { flex:0 0 auto; width:44px; height:44px; border-radius:11px; display:grid; place-items:center; font-size:17px; background:var(--spoiler-bg); border:1px solid var(--spoiler-border); }
+  details.spoiler > summary .label { flex:1 1 auto; min-width:0; font-size:15px; font-weight:650; color:var(--text); line-height:1.45; letter-spacing:-0.015em; }
+  details.spoiler > summary .label .tag { color:var(--accent); font-weight:700; margin-right:4px; }
+  details.spoiler > summary .smeta { display:block; margin-top:3px; font-size:12px; font-weight:500; color:var(--text-dim); }
+  details.spoiler > summary .hint { flex:0 0 auto; font-size:12.5px; font-weight:650; color:var(--accent); background:var(--spoiler-bg); border:1px solid var(--spoiler-border); padding:7px 13px; border-radius:8px; transition:background .15s; }
+  details.spoiler > summary:hover .hint { background:var(--accent-soft); }
+  details.spoiler > summary .hint::after { content:"펼쳐 보기"; }
+  details.spoiler[open] > summary { position:absolute; top:38px; right:12px; z-index:2; padding:0; }
+  details.spoiler[open] > summary .hint { background:var(--card); box-shadow:var(--shadow); }
+  details.spoiler[open] > summary .lock, details.spoiler[open] > summary .label { display:none; }
+  details.spoiler[open] > summary .hint::after { content:"다시 접기"; }
+  details.spoiler .art { border-bottom:none; }
+  @media (max-width:560px) { details.spoiler > summary { gap:11px; } details.spoiler > summary .lock { width:38px; height:38px; font-size:15px; } }
+  .glossary { margin-top:12px; }
+  .term { padding:14px 0; border-bottom:1px solid var(--border-soft); }
+  .term:last-child { border-bottom:none; }
+  .term dt { font-size:14.5px; font-weight:700; margin-bottom:3px; }
+  .term dt span { color:var(--text-dim); font-weight:500; font-size:13px; }
+  .term dd { margin:0; font-size:14px; color:var(--text-mid); line-height:1.65; }
+  footer { margin-top:64px; padding:28px 0 56px; border-top:1px solid var(--border); font-size:12.5px; color:var(--text-dim); text-align:center; }
+  footer .brand { color:var(--accent); font-weight:650; }
+  @media (max-width:560px) {
+    .wrap { padding:0 18px; }
+    header { padding:48px 0 24px; }
+    .thumb { height:210px; }
+    .art h3 { font-size:19px; }
+    .sec-head h2 { font-size:17px; }
+    .bar-inner { flex-wrap:nowrap; flex-direction:column; align-items:stretch; }
+    .chips { flex-wrap:nowrap; overflow-x:auto; width:100%; }
+    .unlock { width:100%; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker"><span class="dot"></span> 2026년 12월 21일 월요일 <a href="../index.html" style="margin-left:auto;color:var(--text-dim);text-decoration:none;font-weight:600;letter-spacing:0;text-transform:none">← PIT WALL</a></div>
+    <h1>F1 데일리 <span class="accent">브리핑</span></h1>
+    <p class="lede">해외 매체 <b>5곳</b>(GPFans · PlanetF1 · Motorsport.com · RacingNews365 · Formula1.com)의 기사 <b>23건</b>을 정리했습니다. 시즌이 끝난 휴식기라 페라리 새 대표 찾기와 시즌 돌아보기 인터뷰가 대부분입니다. 같은 소식을 다룬 기사(피아스트리 인터뷰 세 건, 어바인 인터뷰 두 건, 애스턴 마틴 평가 두 건, 퍼메인 수상 두 건)는 한 장으로 합쳤습니다. 본문에 시즌 순위나 결과가 섞인 <b>14건</b>은 접어 두어 바로 읽을 수 있는 기사는 <b>9건</b>입니다. 리볼라와 엘칸 회장의 12월 20일 면담 결과는 아직 보도되지 않았습니다.</p>
+    <div class="digest">
+      <h2>오늘의 요약</h2>
+      <ol>
+        <li><b>페라리:</b> 새 대표 후보로 거론되던 콜레타가 엘칸 회장에게 “F1은 맡지 않겠다”고 거듭 밝혔다는 보도가 나왔습니다. 가제타는 페라리에 준비된 대안이 없었다며 드라이버 화합·FIA 협상력·바쇠르가 데려온 사람들을 새 대표의 숙제로 꼽았고, 버튼은 팀이 “서로 들이받지 마라”고 분명히 말해야 한다고 했습니다.</li>
+        <li><b>그 밖의 소식:</b> 랄프 슈마허는 모든 팀이 돈과 옛 차를 내 F2 챔피언에게 자리를 보장하는 ‘팀 12’를 제안했습니다. 해밀턴은 미 공군 F-16을 타고 9G를 버틴 사진을 공개했고, 페르스타펜의 데이토나 동료 훈카델라는 “막스는 규정의 틈을 안다”고 했습니다. 브런들은 세나를 역대 최고로 꼽았습니다.</li>
+        <li>🏁 시즌 정리 관련 소식 <b>14건</b> — 아래 스포일러 섹션을 열어 확인하세요.</li>
+      </ol>
+    </div>
+  </header>
+  <div class="bar">
+    <div class="bar-inner">
+      <div class="chips" role="group" aria-label="카테고리 필터">
+        <button class="chip" data-cat="all" aria-pressed="true">전체<span class="n">23</span></button>
+        <button class="chip" data-cat="transfer" aria-pressed="false">🔄 이적/계약<span class="n">1</span></button>
+        <button class="chip" data-cat="tech" aria-pressed="false">🔧 기술/규정<span class="n">5</span></button>
+        <button class="chip" data-cat="people" aria-pressed="false">👤 드라이버/팀<span class="n">12</span></button>
+        <button class="chip" data-cat="fia" aria-pressed="false">⚖️ FIA/거버넌스<span class="n">1</span></button>
+        <button class="chip" data-cat="etc" aria-pressed="false">📰 기타<span class="n">4</span></button>
+        <button class="chip" data-cat="glossary" aria-pressed="false">📖 용어</button>
+      </div>
+      <button class="unlock" id="unlockAll" aria-pressed="false">🔓 스포일러 모두 펼치기</button>
+    </div>
+  </div>
+
+  <!-- ============================ 🔄 이적/계약 ============================ -->
+  <section id="transfer" data-cat="transfer">
+    <div class="sec-head"><h2>🔄 이적/계약</h2><span class="count">1건</span></div>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 스카이 F1 올해의 팀 대표 선정과 로슨 재계약 뒷이야기<span class="smeta">PlanetF1 · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F11%2F15144835%2Fliam-lawson-racing-bulls-brazil-2026-planetf1-1.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>후속: 스카이 F1 ‘올해의 팀 대표’는 퍼메인 — “로슨 자리를 지키려고 싸운 사람은 그였다”</h3>
+          <p class="orig">Liam Lawson save in spotlight as Racing Bulls boss wins Sky F1 award</p>
+          <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">영국 방송 스카이 F1(Sky F1)이 시즌 결산에서 레이싱 불스(Racing Bulls) 대표 앨런 퍼메인(Alan Permane)을 ‘올해의 팀 대표’로 뽑았습니다. 카룬 찬독(Karun Chandhok)은 “로슨의 자리가 왜 위협받는지 다들 의아해하던 시기에, 그를 지키려고 싸운 사람이 퍼메인이었다”고 말했습니다. 레이싱 불스는 올해 컨스트럭터 순위 5위로 팀 역대 최고 성적을 냈습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>지난 보도(12월 19·20일 브리핑) 이후 바뀐 점: 그때는 로슨 본인의 바람과 팀 동료 맞대결 결산이 중심이었습니다. 이번에는 스카이 F1 해설진이 재계약 과정에서 퍼메인이 레드불 본사와 맞섰다는 증언을 내놓고, 그를 올해의 팀 대표로 뽑았습니다.</p>
+              <p>투표는 세 사람이 했습니다. 전 애스턴 마틴 전략가 버니 콜린스(Bernie Collins)는 레드불 대표 로랑 메키스(Laurent Mekies)를 골랐습니다. “작년만 해도 누가 떠나느냐, 막스가 떠나느냐 하는 불안이 컸는데 지금은 안정됐고, 두 번째 드라이버도 제 몫을 한다”는 이유였습니다.</p>
+              <p>찬독은 퍼메인을 택했습니다. “로슨의 자신감을 다시 세워 줬다. 헬무트 마르코(Helmut Marko)가 아직 있었고, 20대 초반 드라이버에게 ‘너무 늙었다’고 말하던 방식이 계속됐다면 로슨이 지금 그리드에 있었을지 모르겠다. 레드불의 사고방식이 바뀌었다는 시험대였다”고 했습니다.</p>
+              <p>그는 신인 아르비드 린드블라드(Arvid Lindblad)를 키운 방식도 칭찬했습니다. “금요일 연습 계획으로는 최선이 아니어도, 어린 두 드라이버에게 랩을 많이 주자고 정했다. 엔지니어들에게 ‘내가 책임질 테니 성능을 내는 데 필요한 걸 하라’고 믿음을 줬다”는 것입니다.</p>
+              <p>중계 캐스터 데이비드 크로프트(David Croft)도 퍼메인에게 표를 줬습니다. “요란하게 떠들지도, 과하게 약속하지도 않았다. ‘레드불 오스트리아 본사와 CEO들이 F1 팀 운영을 안다고 생각하겠지만, 대표는 나다. 드라이버는 린드블라드와 로슨이어야 한다’고 고개를 들고 말한 사람”이라고 했습니다. 진행자 사이먼 라젠비(Simon Lazenby)까지 퍼메인을 고르면서 수상이 정해졌습니다.</p>
+              <p>GPFans 보도로는 로슨이 올해 드라이버 순위 9위로, 상위 네 팀 밖 드라이버 가운데 가장 높았고 바로 아래 피에르 가슬리(Pierre Gasly)보다 37점 앞섰습니다. 팀 동료 린드블라드와는 53점 차였습니다. 그런데도 레드불 주니어 니콜라 촐로프(Nikola Tsolov)의 승격설 때문에 재계약은 남은 경기가 세 번뿐이던 11월에야 발표됐습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.planetf1.com/news/liam-lawson-support-alan-permane-sky-f1-award" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+  </section>
+
+  <!-- ============================ 🔧 기술/규정 ============================ -->
+  <section id="tech" data-cat="tech">
+    <div class="sec-head"><h2>🔧 기술/규정</h2><span class="count">5건</span></div>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 2027년 상반기 팀별 공기역학 시험 허용량<span class="smeta">GPFans · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://sportsbase.io/images/gpfans/copy_1200x800/66330cbc6494548aaa673830701d61b87d33a315.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>2027년 상반기 윈드터널 시간표 확정 — 메르세데스 70%, 애스턴 마틴·캐딜락은 상한 115%</h3>
+          <p class="orig">Aston Martin set for major F1 boost as Mercedes facing setback</p>
+          <div class="meta"><span class="src">GPFans</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">FIA의 공기역학 시험 제한(ATR) 규정에 따라 2027년 상반기 각 팀이 쓸 수 있는 윈드터널·CFD 시간이 정해졌습니다. 2026년 컨스트럭터 순위 1위 메르세데스는 기준치의 70%만 쓰고, 최하위권 애스턴 마틴과 캐딜락은 상한인 115%를 받습니다. 윌리엄스는 2025년 비용 상한 위반 벌칙으로 1.5%포인트가 깎였습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>ATR은 한 시즌을 여섯 구간(ATP)으로 나눕니다. 1~3구간은 직전 시즌 최종 컨스트럭터 순위로, 4~6구간은 2027년 6월 27일 시점 순위로 허용량이 정해집니다. 첫 구간은 2027년 1월 1일부터 3월 7일까지 9주 남짓이고, 3월 8일에 두 번째 구간이 시작됩니다.</p>
+              <p>기준은 7위 팀으로, 올해는 하스(Haas)가 100%를 받습니다. 7위보다 한 계단 위일 때마다 5%씩 줄어 6위 알핀은 95%, 1위 메르세데스는 70%가 됩니다. 반대로 한 계단 아래일 때마다 5%씩 늘지만 상한이 115%라, 순위가 한 칸 다른 애스턴 마틴과 캐딜락이 같은 115%를 받습니다.</p>
+              <p>5%가 작아 보여도 차이는 큽니다. 애스턴 마틴과 캐딜락은 구간마다 메르세데스보다 윈드터널 가동 144회, 사용 시간 180시간을 더 씁니다. 시즌 중반까지 합치면 432회, 540시간 차이입니다.</p>
+              <p>맥라렌도 이득을 봅니다. 레드불에 컨스트럭터 3위를 내주면서 허용량이 85%로 정해져, 따라잡으려는 상대 메르세데스보다 구간마다 60시간, 48회를 더 시험할 수 있습니다.</p>
+              <p>윌리엄스는 원래 110%를 받을 순위였지만 2025년 비용 상한 위반에 대한 FIA 벌칙으로 108.5%가 됐습니다. 기사는 메르세데스가 “성공 때문에 발목이 잡힌 셈”이지만 그것이 바로 이 규정의 목적이라고 정리했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.gpfans.com/en/f1-news/1094463/aston-martin-major-boost-f1-mercedes-setback-aerodynamic-testing-2027" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 레드불 2027년 차 개발 방향과 시즌 막판 흐름<span class="smeta">RacingNews365 · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn.racingnews365.com/2026/Mekies-Brazil.jpg?v=1793992470&amp;width=1200&amp;height=630&amp;quality=75&amp;crop=3840%2C2016%2C0%2C272" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>메키스 “조심하면 우승 가능성 0” — 레드불, 2027년 차 RB23에 ‘엄청난 위험’을 건다</h3>
+          <p class="orig">Exclusive: Red Bull to take 'huge amount of risk' with new F1 car</p>
+          <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">레드불 대표 로랑 메키스(Laurent Mekies)는 2027년 차 RB23의 섀시와 파워 유닛 모두에 “엄청난 위험”을 걸어야 한다고 말했습니다. 시즌 후반 반등이 내년 우위를 보장하지 않는다는 것입니다. 그는 2027년이 메르세데스·레드불·맥라렌·페라리 네 팀의 싸움이 될 것이라고 내다봤습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>레드불은 2년 연속 시즌 중반에 흐름을 뒤집었습니다. 기사에 따르면 두 시즌 동안 네덜란드 GP 이후 열린 17경기에서 막스 페르스타펜(Max Verstappen)이 11승을 거뒀습니다. 지난해에는 그 반등으로 2점 차까지 쫓아갔지만, 올해는 시즌 초반에 잃은 것이 너무 컸습니다. 한때 메르세데스 W17에 1.5초 넘게 뒤졌는데도, 마지막 17경기만 놓고 보면 페르스타펜이 누구보다 많은 점수를 냈습니다.</p>
+              <p>메키스는 시즌 최종전 전에 한 인터뷰에서 “올해의 흐름이 내년 우위를 보장한다고 생각하는 사람은 아무도 없다. 경쟁력은 내년 차로 다시 벌어야 하고, 그 방법은 차와 파워 유닛 모두에 큰 위험을 거는 것뿐”이라고 말했습니다.</p>
+              <p>그는 “위험을 안 지면 우승 경쟁 가능성은 0이다. 위험을 지면 기회는 생긴다. 보장은 없다”며 “모두 위험을 지고 싶어 하지만 대가는 치르고 싶어 하지 않는다. 위험을 지면 넘어질 수 있다는 걸 안다. 넘어지고, 다시 일어나서 또 밀어붙여야 한다”고 했습니다.</p>
+              <p>경쟁자도 만만치 않습니다. 메르세데스는 카타르 루사일의 고속 코너에서 W17의 강점을 다시 보여 줬고, 맥라렌 MCL40은 여름 휴식기 앞뒤의 헝가리·잔드보르트에서 독보적이었습니다. 페라리 SF-26도 시즌 초반에는 엔진이 약한 대신 코너링이 뛰어났습니다.</p>
+              <p>메키스는 “내년에는 메르세데스 대 레드불, 페라리 대 맥라렌 같은 구도가 아니라 네 팀의 싸움이 될 것이다. 첫해 후반에 격차가 얼마나 줄었는지 봤다. 그 뒤로는 다섯 번째, 여섯 번째 강팀이 합류할 수도 있다”고 말했습니다.</p>
+              <p>포드와 함께 만든 레드불의 첫 자체 파워 유닛 부서도 랩타임을 찾는 데 한몫해야 합니다. 메키스는 “카타르에서는 최근 경기보다 훨씬 약했으니 볼 것이 많다. 그래도 은빛 총알(한 방에 해결하는 비법)을 기다린 사람은 없다. 모두 편한 자리에서 나와 조금씩 랩타임을 보탰고, 그 정신이 내년 차 개발을 이끈다”고 했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://racingnews365.com/exclusive-red-bull-to-take-huge-amount-of-risk-with-2027-f1-car" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 메르세데스가 본 2027년 규정 변화와 판도<span class="smeta">PlanetF1 · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F12%2F19134103%2Fmercedes-f1-2027-challenge.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>메르세데스 로드 “2027년엔 네 팀이 싸운다” — 엔진 비율 53:47→58:42, 바닥·리어 윙도 바뀐다</h3>
+          <p class="orig">Why Mercedes’ title-winning advantage could vanish under F1 2027 rules</p>
+          <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">메르세데스 부대표 브래들리 로드(Bradley Lord)는 2027년에 네 팀이 우승을 다툴 수 있다고 내다봤습니다. 올해 시즌 초반의 큰 우위는 최종전 무렵 많이 줄었고, 내년 규정 변화도 작지 않다는 것입니다. 엔진은 전기 비중이 줄고, 공기역학은 바닥과 T-트레이 부분이 단순해집니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>메르세데스는 새 규정 첫해 출발이 가장 좋았습니다. 키미 안토넬리(Kimi Antonelli)와 조지 러셀(George Russell)이 개막 6연승을 합작했고, 안토넬리는 10승으로 챔피언이 됐으며 러셀은 3승을 보탰습니다. 다만 승리 대부분이 시즌 전반에 몰렸고, 후반에는 페르스타펜이 8경기 중 5승을 거뒀습니다.</p>
+              <p>랜도 노리스(Lando Norris)는 헝가리·네덜란드 연승에 이어 브라질에서도 이겼고, 스페인 GP는 아깝게 놓쳤습니다. 페라리는 루이스 해밀턴(Lewis Hamilton)과 샤를 르클레르(Charles Leclerc)가 1승씩 거뒀습니다. 시즌이 흐를수록 판도가 촘촘해진 셈입니다.</p>
+              <p>로드는 스카이 F1에 “좋은 우위를 안고 시즌을 시작해 그걸 살려 올해 두 타이틀을 땄다. 2027년 초에는 모두 같은 걸 노릴 것”이라며 “막스 대 키미 대 조지가 바퀴를 맞대는 싸움이 될 테고, 맥라렌과 페라리도 있다. 네 팀에 놀라운 재능이 있다”고 말했습니다.</p>
+              <p>2027년에는 MGU-K(브레이크·감속 에너지를 전기로 바꾸고 다시 힘으로 쓰는 장치)의 최대 출력이 줄고, 에너지 회수량과 연료 유량은 늘어납니다. 엔진과 전기의 출력 비율이 53:47에서 58:42로 바뀝니다. 바닥과 T-트레이 부분은 단순해지고, 리어 윙도 조금 얕아집니다.</p>
+              <p>로드는 “올해 말 흐름이 내년에도 이어진다고 가정하면 안 된다. 공기역학 변화도 크고 엔진 규정도 크게 바뀐다. 모든 팀이 신뢰성과 성능을 함께 잡아야 하는 큰 과제를 안고 있다. 규정 주기가 지나면 격차는 줄기 마련”이라고 했습니다.</p>
+              <p>2027년 결승 거리는 약 290km로 줄었다가 2028년에 원래의 305km로 돌아갑니다. 프리시즌 테스트는 4일뿐이고, 시즌은 3월 14일 바레인에서 시작합니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.planetf1.com/news/mercedes-f1-2027-advantage-rules" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 애스턴 마틴 시즌 평가 — 콜린스·데 라 로사 인터뷰<span class="smeta">PlanetF1 · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F12%2F19101121%2Ffernando-alonso-aston-martin-abu-dhabi-2026-planetf1.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>콜린스 “혼다 탓만은 아니다, 애스턴 마틴은 ‘다음 큰 것’만 좇았다” — 데 라 로사는 “너무 솔직했던 게 옳았다”</h3>
+          <p class="orig">Former Aston Martin figure defends Honda in 'massive failure' theory</p>
+          <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">전 애스턴 마틴 전략 책임자 버니 콜린스(Bernie Collins)는 팀의 2026년 부진을 혼다 엔진 탓으로만 돌릴 수 없다고 말했습니다. 몇 년 동안 새 공장·새 윈드터널·뉴이 영입·새 엔진·새 기어박스를 한꺼번에 좇으며 메르세데스에서 쌓은 경험을 버린 것이 “거대한 실패”였다는 것입니다. 팀 앰배서더 페드로 데 라 로사(Pedro de la Rosa)는 어려움을 숨기지 않은 것이 옳았다고 말했습니다(RacingNews365 보도).</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>애스턴 마틴은 올해 컨스트럭터 순위 10위였고, 팀의 7점은 모두 페르난도 알론소(Fernando Alonso)가 냈습니다. 23경기에서 리타이어가 22번이었습니다. 라스베이거스에서 랜스 스트롤(Lance Stroll)은 직선에서 2초가 필요하다고 했고, 알론소는 랩당 3초 가까이 뒤진다며 “거의 위험하다고 느낄 정도”라고 말했습니다.</p>
+              <p>콜린스는 스카이의 ‘The F1 Show’ 팟캐스트에서 “모두 혼다 탓은 아니다. 지난 몇 년간 팀에 하나의 분명한 방향이 없었다. 늘 ‘다음 큰 것이 뭐냐’였다”고 말했습니다. 그는 2015년 포스 인디아 시절 팀에 들어와 2022년까지 일했습니다.</p>
+              <p>그는 “에이드리언 뉴이(Adrian Newey)도 분명 그 일부다. 새 공장, 새 윈드터널, 뉴이 합류, 새 엔진, 새 기어박스. 예전엔 기어박스·리어 서스펜션처럼 규정상 살 수 있는 건 다 메르세데스에서 샀다. 그 경험과 점수를 다 버리고 대본을 새로 쓰면 더 잘할 거라 했는데, 거대한 실패였다”고 했습니다. 또 “옛 동료들이 ‘내년엔 나아진다’는 꿈으로 버텼는데, 아마 아주 오랜만에 최악의 해였을 것이다. 많이 무너져 있다”고 전했습니다.</p>
+              <p>카룬 찬독은 애스턴 마틴을 올해 “가장 큰 실망”으로 꼽으면서도 “결국 출력이 없으면 기회도 없다”고 했습니다. 콜린스가 “다른 엔진을 얹어도 그 섀시로는 우승 못 한다”고 하자, 찬독은 “알지만 동기 문제가 크다. 새 프런트 윙을 연구하면서 ‘두 시간 더 남아서 할까’를 고민하게 된다”고 답했습니다.</p>
+              <p>데 라 로사는 RacingNews365에 “바레인 테스트에서 일찍부터 기대와 한참 멀다는 걸 알았다. 그렇게까지 뒤처질 줄은 몰랐다”고 말했습니다. 팀은 로런스 스트롤(Lawrence Stroll) 회장과 뉴이가 처음부터 어려움을 공개했고, 한때는 “너무 솔직하다”는 비판까지 받았습니다.</p>
+              <p>그는 “돌아보면 옳은 방법이었다. 기대와도, 경쟁자와도 너무 멀었기 때문에 팬·공급사·파트너를 실망시킬 수 없었다. 그렇게 회복이 시작됐다”고 했습니다. 팀은 바르셀로나 셰이크다운에 늦게 도착했고, 바레인 테스트 전 몇 바퀴밖에 못 돌았으며, 초반에는 진동 때문에 두 드라이버 모두 몸이 저리다고 호소했습니다. 헝가리 GP에서 16개 부품 업그레이드, 네덜란드 GP에서 혼다 엔진 개선이 들어간 뒤 조금씩 점수를 되찾았습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.planetf1.com/news/aston-martin-massive-failure-f1-2026-bernie-collins" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 맥라렌의 무전 전략과 시즌 성적<span class="smeta">PlanetF1 · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F12%2F05130736%2FIMAGE-WITH-COLOUR-NEON-18.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>잭 브라운 “노리스에게 타이어 상태를 거짓으로 말하라고 한다” — 상대 무전은 AI로 사진을 분석해 가려낸다</h3>
+          <p class="orig">Inside McLaren’s secret Lando Norris radio bluff to fool F1 rivals</p>
+          <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">맥라렌 CEO 잭 브라운(Zak Brown)은 경쟁 팀을 헷갈리게 하려고 랜도 노리스(Lando Norris)에게 무전으로 타이어 상태를 일부러 틀리게 말하게 할 때가 있다고 밝혔습니다. 팀끼리 서로 무전을 듣기 때문입니다. 반대로 다른 팀의 무전이 진짜인지는 AI로 타이어 사진을 분석해 판단합니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>브라운은 미국 매체 세마포(Semafor) 인터뷰에서 맥라렌이 생산·시뮬레이션·규정 해석·전략에 AI를 폭넓게 쓴다고 설명했습니다. 맥라렌은 2022년부터 구글과 협력하고 있습니다.</p>
+              <p>그는 “몇 분의 1초 안에 결정해야 할 때가 있다. 무전은 야구의 3루 코치 사인과 비슷하다”며 “어느 주말에는 노리스에게 ‘타이어라는 말 뒤에는 틀린 답을 하라’고 정해 둔다. 모든 팀이 서로 무전을 들으니, 상대를 다른 전략으로 끌어들이려는 것”이라고 말했습니다.</p>
+              <p>브라운은 “노리스는 시속 200마일로 달리면서 ‘실제 상태와 다른 답을 해야지’ 하고 떠올려야 한다”고 덧붙였습니다.</p>
+              <p>반대 상황도 있습니다. 브라운은 “다른 팀이 우리에게 같은 수를 쓸 때는 클라우드에서 영상을 받아 AI에게 타이어에 그레이닝(타이어 표면이 뜯기듯 일어나는 현상) 같은 이상이 있는지 보게 한다. ‘드라이버는 이렇게 불평하는데 실제로 보이는 건 뭐냐’를 빨리 판단해야 한다. ‘다섯 바퀴 뒤에 들어갈까’가 아니라 ‘지금 들어갈까’의 문제”라고 했습니다.</p>
+              <p>기사는 맥라렌이 2026년에 드라이버·컨스트럭터 타이틀을 모두 놓쳤지만 2027년을 앞두고 좋은 흐름으로 시즌을 마쳤다고 정리했습니다. 시즌 초반에는 신뢰성 문제와 파워 유닛 이해 부족에 발목이 잡혔고, 노리스는 3승을 거뒀습니다. 오스카 피아스트리(Oscar Piastri)는 라스베이거스·카타르·아부다비에서 연속 포디움에 올랐고, 아부다비 최종전에서는 막판에 치고 올라온 페르스타펜에게 우승을 내줬습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.planetf1.com/news/lando-norris-mclaren-radio-lying-tyres" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+  </section>
+
+  <!-- ============================ 👤 드라이버/팀 ============================ -->
+  <section id="people" data-cat="people">
+    <div class="sec-head"><h2>👤 드라이버/팀</h2><span class="count">12건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://sportsbase.io/images/gpfans/copy_1200x800/0e911ca24ec728a77f9b3a6002907c10720150c8.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>후속: 페라리 대표 후보 콜레타 “F1은 맡지 않겠다” — 엘칸 회장과 여러 번 만나 직접 거절</h3>
+        <p class="orig">Ferrari facing major rejection as team principal target wants 'no involvement in F1'</p>
+        <div class="meta"><span class="src">GPFans</span><span>·</span><span>2026.12.20</span></div>
+        <p class="sum">바쇠르 후임 후보로 꾸준히 거론되던 페라리 내구 레이스·고객 레이싱 책임자 안토넬로 콜레타(Antonello Coletta)가 F1 팀을 맡을 생각이 없다고 밝혔다는 보도입니다. 이탈리아 모터스포트의 프랑코 누녜스(Franco Nugnes)에 따르면 콜레타는 존 엘칸(John Elkann) 회장과 여러 번 만난 자리에서 이 뜻을 분명히 했습니다. 지금 맡은 일이 회사에 너무 중요해 옮기는 것 자체가 위험이라는 분석도 붙었습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>지난 보도(12월 15~18일 브리핑) 이후 바뀐 점: 그때는 콜레타가 마시모 리볼라(Massimo Rivola) 다음가는 내부 후보로 소개됐습니다. 이번에는 콜레타 본인이 F1 자리를 원하지 않는다는 구체적인 보도가 나왔습니다. 리볼라가 12월 20일 엘칸 회장을 만나기로 했다는 이전 보도의 결과는 아직 나오지 않았습니다.</p>
+            <p>59세인 콜레타는 페라리의 내구 레이스(WEC)와 코르세 클리엔티(Corse Clienti·고객에게 경주차를 팔고 운영을 돕는 부서)를 이끌며 큰 성과를 냈고, 마라넬로 안에서 평가가 매우 높습니다. 외부 후보로는 크리스티안 호너(Christian Horner)가 가장 큰 이름입니다.</p>
+            <p>누녜스는 “콜레타는 엘칸 회장과 거듭 만난 자리에서 F1에 관여하고 싶지 않다고 분명히 했다. WEC에 남아 하던 일을 잇고 싶어 한다”고 썼습니다. WEC에서는 지금 2030년 규정을 두고, 제조사가 FIA 공인 업체에 기대지 않고 섀시를 직접 만들 권리를 지키려는 치열한 싸움이 벌어지고 있습니다.</p>
+            <p>누녜스는 “게다가 콜레타는 GT, 코르세 클리엔티, 챌린지(원메이크 시리즈) 프로그램의 ‘황금알을 낳는 거위’다. 이 프로그램들은 꾸준히 큰 예산을 벌어들인다”며 “F1 쪽 문제를 풀려다 다른 쪽에 문제를 만들게 된다. 결국 콜레타는 자기가 원하는 자리에 남는 게 맞다”고 결론지었습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.gpfans.com/en/f1-news/1094464/ferrari-f1-team-principal-coletta-rejection" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://sportsbase.io/images/gpfans/copy_1200x800/6c85ecb13b02d40aea8c8b9e2130167a1c8ca9da.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>가제타 “페라리는 대안이 없었다” — 새 대표가 개막 전 풀어야 할 숙제는 화합, FIA 협상력, 바쇠르 사람들</h3>
+        <p class="orig">Ferrari were stunned by Vasseur bombshell - now the clock is ticking</p>
+        <div class="meta"><span class="src">GPFans</span><span>·</span><span>2026.12.20</span></div>
+        <p class="sum">이탈리아 일간지 가제타 델로 스포르트(Gazzetta dello Sport)의 알레산드로 밀리오(Alessandro Miglio)는 바쇠르의 사임이 페라리에게도 뜻밖이어서 “준비된 대안이 없었다”고 썼습니다. 개막전(3월 14일 바레인)까지 석 달밖에 남지 않았고, 새 대표가 풀어야 할 숙제가 여럿입니다. 드라이버 간 화합, FIA와의 협상력, 바쇠르가 데려온 사람들과의 관계가 꼽혔습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>프레데리크 바쇠르(Frédéric Vasseur·58)는 지난주 개인 사정을 이유로 4년 만에 팀 대표에서 물러났습니다. 지금은 CEO 베네데토 비냐(Benedetto Vigna)가 임시로 팀을 맡고 있고, 새 시즌 전에 후임을 정할 계획입니다.</p>
+            <p>밀리오는 첫 숙제로 차고 안의 평화를 꼽았습니다. “새 대표는 먼저 차고를 진정시키고 두 드라이버의 경쟁을 관리해야 한다.” 샤를 르클레르와 루이스 해밀턴은 시즌 막판 몇 주 동안 눈에 띄는 충돌을 여러 번 겪었습니다.</p>
+            <p>두 번째는 시간입니다. 2027년 차 SF-27은 이미 충돌 시험을 통과할 만큼 개발이 많이 진행돼, 새 대표가 바레인에 나올 차에 영향을 줄 여지는 거의 없습니다.</p>
+            <p>세 번째는 정치력입니다. 밀리오는 “페라리는 장 토드(Jean Todt)와 미하엘 슈마허(Michael Schumacher) 시절 누리던 권위를 잃었다. 새 대표는 책상을 내리치지 않고도 FIA와 협상을 잘하는 사람이어야 한다”고 썼습니다. 그는 2026년에 바뀐 출발 절차를 예로 들며, 출발이 유난히 좋던 페라리에 불리한 변경이었다며 “정치적 힘이 더 있었다면 이런 일은 없었을지 모른다”고 했습니다.</p>
+            <p>마지막은 사람입니다. 새 대표는 바쇠르가 뽑아 온 핵심 인물들을 물려받습니다. 밀리오는 “4년 동안 바쇠르는 마라넬로를 자기 사람으로 채웠다. 예컨대 기술 부서는 바쇠르가 직접 데려온 로이크 세라(Loïc Serra)가 이끈다”고 짚었습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.gpfans.com/en/f1-news/1094466/ferrari-f1-fred-vasseur-resignation-race-against-time-2027-season" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn.racingnews365.com/2026/Hamilton/Hamilton-Leclerc-Qatar.jpg?v=1795772842&amp;width=1200&amp;height=630&amp;quality=75&amp;crop=5003%2C2627%2C0%2C354" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>버튼 “페라리는 ‘서로 들이받지 마라’고 분명히 말해야 한다” — 해밀턴·르클레르 신경전에 쓴소리</h3>
+        <p class="orig">Jenson Button hands Ferrari unmistakeable instruction over Hamilton-Leclerc dilemma</p>
+        <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.20</span></div>
+        <p class="sum">2009년 챔피언 젠슨 버튼(Jenson Button)은 페라리가 루이스 해밀턴과 샤를 르클레르를 충분히 강하게 다잡지 못해 두 사람 관계가 “무례해 보일 때가 있다”고 말했습니다. 그는 “너희는 개인이기 전에 우리를 위해 일한다”는 선을 팀이 분명히 그어야 한다고 했습니다. 다만 둘이 트랙에서 겨루는 것 자체는 정해진 범위 안에서 허용해야 한다는 입장입니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>버튼은 2010~2012년 맥라렌에서 해밀턴의 팀 동료였습니다. 그는 당시 팀 오더(팀이 드라이버 순서를 정해 주는 지시)가 필요 없었다며 해밀턴을 “아주 공정한 드라이버”라고 불렀습니다. 그 생각은 지금도 같다고 했습니다.</p>
+            <p>페라리 두 드라이버는 트랙 밖에서는 사이가 좋지만, 시즌 후반 세 번의 충돌을 겪으며 트랙 위 관계가 엉망이 됐습니다. 당시 팀 대표 프레데리크 바쇠르는 특히 르클레르의 행동을 “용납할 수 없다”고 했고, 두 사람을 “관리할 수 없다”고까지 말했습니다.</p>
+            <p>버튼은 바쇠르 사임 전 스카이 스포츠 F1에 “정리해야 한다. 너무 오래 끌었다. 한 팀이다”라며 “각자 상대를 이기고 싶겠지만 때로는 좀 무례해 보였다. 챔피언십을 다투고 싶다면 하나로 움직여야 한다”고 말했습니다.</p>
+            <p>그는 “팀이 ‘서로 들이받지 마라’고 말해야 하는데 충분히 강하지 않아 보인다. 특히 페라리는 늘 팀이 가장 중요하고 개인이 아니라는 곳인데, 매 주말 개인이 하고 싶은 대로 하게 둔다. 좀 놀랍다”고 했습니다.</p>
+            <p>버튼은 “팀이 ‘너희는 우리를 위해 일한다. 각자 커리어에서 많은 걸 이뤘지만 결국 우리 말을 들어야 한다’고 말해야 한다”고 덧붙였습니다. 새 대표가 누가 되든 이 문제를 가장 먼저 떠안게 됩니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://racingnews365.com/jenson-button-hands-ferrari-unmistakeable-instruction-over-hamilton-leclerc-dilemma" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/YvKBayx6/s6/lewis-hamilton-ferrari-a10884028-b708-2.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>해밀턴, 미 공군 F-16 타고 9G 넘게 버텼다 — 미국 GP 전 비행, “전체 영상은 곧 공개”</h3>
+        <p class="orig">Lewis Hamilton teases huge reveal after fighter jet flight with USA demonstration team</p>
+        <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.20</span></div>
+        <p class="sum">루이스 해밀턴(Lewis Hamilton)이 10월 미국 GP를 앞두고 미 공군 F-16 시범비행팀(Viper Demonstration Team)과 함께 전투기를 탄 사진을 인스타그램에 올렸습니다. 그는 “전투기를 탈 기회는 절대 거절하지 마라. 9G 넘는 힘을 버텼다”며 전체 영상을 곧 공개하겠다고 했습니다. 비행을 함께한 조종사는 팀 지휘관이자 시범비행 조종사인 테일러 히스터(Taylor Hiester) 소령입니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>사진은 서킷 오브 디 아메리카스(COTA) 경기로부터 두 달 가까이 지나, 시즌이 끝난 뒤 시범비행팀·조종사와 함께 올린 공동 게시물로 공개됐습니다. 해밀턴은 비행 중 무슨 일이 있었는지는 말하지 않았고, 크리스마스 무렵 영상이 나올 수 있다고 기사는 전했습니다.</p>
+            <p>미 공군 자료에 따르면 히스터 소령은 2024년부터 팀의 시범비행 조종사로 북·남미, 유럽, 아시아에서 200회 넘는 공중 시범을 펼쳤고, 2017년부터 F-16을 몰았습니다.</p>
+            <p>9G는 해밀턴이 페라리 차에서 견디는 힘과 성격이 다릅니다. F1에서는 주로 코너와 제동 때 몇 초씩 옆이나 앞으로 힘이 걸립니다. 전투기가 세게 선회할 때는 몸이 좌석 아래로 눌리고 피가 머리에서 빠져나가, 조종사들은 의식을 잃지 않으려고 특별한 호흡법과 근육 긴장법을 훈련합니다.</p>
+            <p>히스터는 해밀턴 게시물 2주 전인 12월 4일에 이미 힌트를 줬습니다. 페라리, F1, 라스베이거스 GP, 해밀턴의 브랜드 +44를 태그한 사진에 “공개 대기 중”이라는 글을 붙였습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.motorsport.com/f1/news/lewis-hamilton-teases-f-16-fighter-jet-video-after-9g-flight-with-usa-demonstration-team/10884028/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn.racingnews365.com/2026/Verstappen/GT3/SI202612090001.jpg?v=1796896914&amp;width=1200&amp;height=630&amp;quality=75&amp;crop=2096%2C1100%2C0%2C38" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>페르스타펜의 데이토나 동료 훈카델라 “막스는 규정의 틈을 아는 사람” — IMSA의 엄격한 벌칙도 금방 익힐 것</h3>
+        <p class="orig">Max Verstappen team-mate spies unique talent ahead of 24 Hours of Daytona</p>
+        <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.20</span></div>
+        <p class="sum">1월 데이토나 24시에서 막스 페르스타펜(Max Verstappen)과 같은 차를 모는 다니 훈카델라(Dani Juncadella)는 페르스타펜이 처음 겪는 IMSA 규정에도 빨리 적응할 것이라고 말했습니다. 규정을 잘 알고 작은 이점을 찾아내는 능력이 스포츠카 레이스에서도 통한다는 것입니다. 훈카델라는 “막스는 그냥 참가해 주목받으러 오는 게 아니라 이기러 온다”고 했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>데이토나 24시를 주관하는 IMSA(미국의 스포츠카 대회)는 페르스타펜이 뛰어 본 뉘르부르크링 노르트슐라이페나 포르티망 대회보다 규정이 까다롭고 엄격한 편입니다. 피트 레인 절차, 세이프티카 운영, 클래스별 규정이 F1과 많이 다릅니다.</p>
+            <p>페르스타펜은 훈카델라, 쥘 구농(Jules Gounon)과 함께 론 스타 레이싱(Lone Star Racing)이 운영하는 메르세데스-AMG GT3 에보로 GTD 프로 클래스에 나갑니다. 훈카델라와 구농은 2023년 이 클래스에서 우승한 경험이 있습니다.</p>
+            <p>훈카델라는 IMSA 엔듀런스 아워 팟캐스트에서 “올해는 IMSA에 안 나가서 나도 다시 기억해야 할 게 많다. 드라이버 브리핑 때 메모를 많이 한다. 꼭 기억해야 할 특별한 규칙이 많아 경기 전에 스포츠 규정을 따로 짚는다”고 말했습니다.</p>
+            <p>그는 “IMSA는 피트에서 실수하면 벌칙이 아주 가혹하다. 나도 예전에 피트 출구 빨간불을 지나친 적이 있다. 다른 대회에서 온 젊은 드라이버들에게 꼭 상기시켜야 할 부분”이라고 했습니다.</p>
+            <p>그래도 페르스타펜은 걱정하지 않습니다. 훈카델라는 “막스는 이런 레이스를 정말 좋아하고 진심으로 신경 쓴다. F1에서 봐도 늘 영리하다. 규칙을 알고, 작은 허점을 안다. 출발이 늦어지는데 누가 움직이면 바로 무전으로 ‘저건 안 된다’고 말하는 걸 봤다. 이런 작은 부분에서 그는 다른 사람보다 훨씬 앞서 있다”고 말했습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://racingnews365.com/max-verstappen-team-mate-spies-unique-talent-ahead-of-24-hours-of-daytona" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn.racingnews365.com/2026/Albon/Albon-Verstappen.jpg?v=1797519463&amp;width=1200&amp;height=630&amp;quality=75&amp;crop=5185%2C2722%2C0%2C369" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>알본 “2024년 데이토나 24시 출전, 며칠 차이로 놓쳤다” — “페르스타펜처럼 마음껏 여러 대회를 뛰고 싶다”</h3>
+        <p class="orig">Alex Albon shares hope to 'go crazy' and emulate Max Verstappen</p>
+        <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.20</span></div>
+        <p class="sum">윌리엄스의 알렉스 알본(Alex Albon)이 2024년 데이토나 24시에 나갈 뻔했다고 밝혔습니다. 제임스 볼스(James Vowles) 대표와 이사회도 적극적이었지만 며칠 차이로 기회가 지나갔다고 합니다. 그는 옛 레드불 동료 막스 페르스타펜처럼 언젠가 “미친 듯이” 여러 대회를 달리고 싶다고 했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>알본은 아부다비 최종전을 앞두고 취재진에게 “2024년에 데이토나 출전이 정말 가까웠다. 며칠 차이였을 것”이라며 “제임스와 이사회가 정말 하고 싶어 했다. GTP(최상위 프로토타입 클래스) 쪽이었던 것 같다. 지금도 정말 관심이 있다”고 말했습니다.</p>
+            <p>알본은 레드불에서 밀려나 F1을 쉰 2021년에 독일 DTM(지붕 있는 GT 차 대회)을 뛰어 스포츠카 경험이 있습니다.</p>
+            <p>그는 페르스타펜이 내구 레이스에 나갈 때마다 챙겨 본다고 했습니다. “막스가 달릴 때 많이 따라 본다. 그의 레이스를 보는 게 즐겁고 어떻게 하는지 궁금하다. 앞으로 언젠가는 정말 마음껏, 할 수 있는 만큼 많이 달려 보고 싶다.”</p>
+            <p>페르스타펜은 1월 말 데이토나 24시에 처음 나갑니다. 알본이 언젠가 그와 같은 팀이 될지, 상대로 만날지는 아직 알 수 없습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://racingnews365.com/alex-albon-shares-hope-to-go-crazy-and-emulate-max-verstappen" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 피아스트리 시즌 돌아보기와 2027년 전망<span class="smeta">Motorsport.com · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/0mXyoQk6/s6/oscar-piastri-mclaren-a10884058-b706-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>피아스트리 “내년 차가 마법처럼 내 문제를 풀어 주진 않는다” — 무승 시즌, ‘나와 안 맞는 서킷’이 거꾸로 늘었다</h3>
+          <p class="orig">Oscar Piastri under "no illusion" McLaren's 2027 F1 car will "magically solve all my problems"</p>
+          <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">맥라렌의 오스카 피아스트리(Oscar Piastri)는 2026년을 우승 없이 드라이버 순위 7위(200점)로 마쳤습니다. 팀 동료이자 2025년 챔피언 랜도 노리스보다 84점 적었습니다. 시즌 막판 라스베이거스·카타르 3위, 아부다비 2위로 3연속 포디움에 올랐지만, 그는 내년 차가 모든 걸 해결해 주리라 기대하지 않는다며 바뀌어야 할 쪽은 자신이라고 말했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>피아스트리는 아부다비 경기 전 “쉬운 해가 아니었던 건 분명하다. 마지막 예닐곱 경기, 아마 바쿠 무렵부터는 나아졌는데 마지막 두어 주말 전까지는 결과로 보여 주지 못했다”고 말했습니다.</p>
+              <p>시즌 막판 차의 특성이 2027년에도 이어지겠느냐는 질문에 그는 “방향은 맞을 것이다. 하지만 내년 차가 내 문제를 마법처럼 다 풀어 줄 거라는 환상은 없다. 규정도, 타이어도 영향을 주고, 우리가 통제할 수 없는 것들”이라고 답했습니다. 팀이 차를 “조금 더 다루기 쉽게” 만들어 주길 바라지만 “차와 팀이 다 해 주길 바라기보다 내가 바꿔서 중간에서 만나야 한다”고 했습니다.</p>
+              <p>PlanetF1 인터뷰에서는 ‘보기 트랙(bogey track·유난히 안 풀리는 서킷)’ 이야기를 꺼냈습니다. “작년엔 내가 자연스럽게 하는 대로 하면 잘 되는 서킷이 많고 안 되는 곳이 몇 군데였다. 올해는 거의 반대였다. 자연스러운 방식이 그럭저럭 통하는 곳은 몇 곳뿐이고, 나머지 많은 곳에서 적응해야 했다.”</p>
+              <p>피아스트리는 2025년 7승을 거두며 챔피언 경쟁을 했지만 미국·멕시코·브라질에서 유독 고전했습니다. 그는 “작년에 그 서킷들이 왜 어려웠는지 많이 분석했다. 올해 오스틴은 여전히 어려웠지만 멕시코와 브라질은 결과가 안 나왔어도 올바른 방향이었다”며 “그때 힘들었던 차와 타이어의 움직임이 올해는 매 주말 나온다. 어느 서킷에서든 그걸 풀면 보기 트랙은 더 이상 보기 트랙이 아니게 된다”고 설명했습니다.</p>
+              <p>그는 “올해는 처음부터 힘들었지만 시즌 끝으로 갈수록 내가 만족하는 수준에 가까워졌다. 비시즌에는 좀 쉬면서도 그 부분을 잡으려고 정말 열심히 해야 한다”며 “올해를 바탕으로 내년엔 훨씬 구체적인 비교가 가능하다. 우리 차가 지금 아주 다루기 쉬운 차는 아니라는 것도 안다. 여기저기 조금씩 정리하면 생각보다 큰 차이가 날 것”이라고 말했습니다(PlanetF1 보도).</p>
+              <p>안드레아 스텔라(Andrea Stella) 맥라렌 대표는 시즌 중반 헝가리에서 “오스카도 낮은 그립의 2026년 차에 맞춰 가고 있고, 후반기에는 아주 강한 오스카를 보게 될 것”이라고 말했습니다. 실제로 피아스트리는 마지막 세 경기 연속 포디움에 올랐고, 라스베이거스에서는 맥라렌의 시즌 최고 성적인 1·3위를 함께 만들었습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsport.com/f1/news/oscar-piastri-under-no-illusion-mclarens-2027-f1-car-will-magically-solve-all-my-problems/10884058/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 에디 어바인이 본 슈마허와 페르스타펜<span class="smeta">Motorsport.com · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/YMdLRRl2/s6/eddie-irvine-2nd-position-mich-a10884031-b708-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>어바인 “슈마허가 남달랐던 건 노력? 헛소리, 재능이다” — “지금 그런 차이를 내는 건 페르스타펜뿐, 매 랩 괴물”</h3>
+          <p class="orig">Eddie Irvine dismisses "bulls**t" idea that Michael Schumacher's work ethic set him apart</p>
+          <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">1996~1999년 페라리에서 미하엘 슈마허(Michael Schumacher)의 팀 동료였던 에디 어바인(Eddie Irvine)은 슈마허의 성공 비결이 엄청난 노력이었다는 통념을 “헛소리”라고 일축했습니다. “열심히 하긴 했지만 재능, 재능, 재능이다”라는 것입니다. 지금 그런 차이를 만드는 드라이버로는 막스 페르스타펜 한 명만 꼽았습니다(Motorsport.com 12월 19일 기사 포함).</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>어바인은 F1 공식 사이트 인터뷰에서 2026년 챔피언 키미 안토넬리(Kimi Antonelli)의 타고난 능력을 이야기하다 슈마허를 떠올렸습니다. “사람들은 미하엘이 페라리에서 더 열심히 일했고, 팀과 어쩌고 했다고 말한다. 헛소리다. 열심히는 했지만 재능이다. 세나처럼 미하엘도 말도 안 되는 재능이 있었다.”</p>
+              <p>그는 1990년 마카오 F3 그랑프리를 기억했습니다. 이미 F3000에 있던 어바인은 이 경기를 위해 F3로 내려왔고 3위를 했습니다. 우승은 미카 하키넨(Mika Häkkinen)이 추월하다 사고를 낸 뒤 레이나드 차를 몬 슈마허였습니다. “그를 따라 돌고 들어와서 ‘저 파란 레이나드 탄 사람 누구야? 믿을 수 없다’고 했다.”</p>
+              <p>1991년 여름 일본 F3000에서도 다시 봤습니다. 슈마허는 스파(Spa)에서 F1에 데뷔하기 4주 전 스고(Sugo) 경기에 한 번 나와 2위를 했습니다. 어바인은 “S자 코너에서 그를 지켜봤는데 다른 세상 같았다”고 했습니다.</p>
+              <p>어바인은 1996년 첫 시즌을 함께하며 자신이 몰아 본 최악의 차 가운데 하나로 슈마허가 3승을 거뒀다고 했습니다. 그 성능 차이 때문에 슈마허가 나머지 드라이버를 다 합친 것보다 많은 돈을 받을 수 있었다는 것입니다. 지금 그런 존재가 누구냐는 질문에 “그런 사람은 막스 페르스타펜뿐이다. 키미 안토넬리도 언젠가 그렇게 될 가능성은 크다. 그래도 그 수준인지는 모르겠다. 미하엘은 차이가 말도 안 됐다”고 답했습니다.</p>
+              <p>그는 페라리 두 드라이버와도 선을 그었습니다. “해밀턴도 때때로 놀라웠고 르클레르도 때때로 놀라웠다. 하지만 페르스타펜은 늘 훌륭하고, 매 랩 괴물이다.” Motorsport.com은 페르스타펜이 2025년에는 노리스에게 2점 차로, 2026년에는 341점으로 안토넬리(442점)에 이어 2년 연속 준우승했다고 정리했습니다. 올해도 10월에야 첫 승을 거둔 뒤 마지막 8경기 중 5승(바레인·싱가포르·멕시코시티·라스베이거스·아부다비)을 했습니다. 해밀턴과 르클레르는 페라리의 2승을 하나씩 나눠 가졌고 순위는 5·6위였습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.motorsport.com/f1/news/eddie-irvine-dismisses-bullst-idea-that-michael-schumachers-work-ethic-set-him-apart/10884031/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 로즈버그가 본 해밀턴·르클레르 맞대결<span class="smeta">PlanetF1 · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F12%2F19141203%2Flewis-hamilton-ferrari-nico-rosberg-mexico-2026-planetf1.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>로즈버그 “르클레르가 상대하는 건 전성기 해밀턴이 아니다” — 해밀턴은 “대사 나이가 2년 반 젊어졌다”</h3>
+          <p class="orig">Charles Leclerc not facing peak Lewis Hamilton at Ferrari, says Rosberg</p>
+          <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">니코 로즈버그(Nico Rosberg)는 41세 루이스 해밀턴이 “역대 최고”이지만 31세 때만큼 빠르지는 않을 것이라고 말했습니다. 그래도 2026년 새 규정의 혜택을 본 드라이버로 해밀턴과 키미 안토넬리를 꼽았습니다. 해밀턴은 올해 르클레르보다 21점 앞서 시즌을 마쳤습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>해밀턴의 페라리 첫해(2025년)는 르클레르에게 크게 밀렸지만, 2026년에는 바르셀로나 GP에서 페라리 첫 우승, 멕시코시티에서 첫 폴 포지션을 거두며 반등했습니다. 두 사람의 성능 차이는 거의 없었습니다.</p>
+              <p>로즈버그는 스카이 F1에서 “루이스는 역대 최고지만 더 이상 어리지 않다. 언젠가는 느려진다. 지금의 루이스가 31살 때만큼 좋지 않을 거라고 확신한다. 자연스러운 일”이라고 말했습니다. 두 사람은 2013~2016년 메르세데스에서 팀 동료였습니다.</p>
+              <p>그렇다면 어떻게 젊은 팀 동료를 앞섰느냐는 질문에는 규정 변화를 들었습니다. “작년 차는 칼날 위에 서 있는 듯해서 극도의 감각이 중요했다. 이번에 크게 바뀌었다. 큰 수혜자는 작년에 전혀 안 풀리다 올해 날아다닌 키미 안토넬리, 그리고 루이스 해밀턴이다. 크게 손해 본 쪽은 랜도 노리스, 오스카 피아스트리, 조지 러셀이다.”</p>
+              <p>그는 “르클레르는 여전히 아주 잘하고 있다. 루이스와 비교했을 때 그렇다는 것뿐”이라며 “작년 차는 한 바퀴 예선에서 가장 극단적이었고, 막스 페르스타펜 같은 드라이버가 가장 큰 차이를 낼 수 있었다. 그게 조금 바뀌었다”고 덧붙였습니다.</p>
+              <p>해밀턴은 최종전 뒤 몸 관리 비결을 공개했습니다. “매일 아침 일어나 스트레칭을 하고, 아직 얼음 욕조가 없어 찬물 샤워를 한다. 명상이 도움이 되고, 잠은 아직 완벽하지 않다. 처음 쟀을 때 대사 나이가 실제보다 네 살 많았는데 지금은 두 살 반 젊다. 꾸준함, 훈련, 식단이다.”</p>
+              <p>그는 멕시코시티 폴이 “속도는 여전히 있다”는 증거라며 2027년에도 팀과 환경에 “아주 낙관적”이라고 했습니다. 목표는 여전히 기록이 될 여덟 번째 타이틀입니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.planetf1.com/news/lewis-hamilton-past-peak-ferrari-nico-rosberg" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 랄프 슈마허의 해밀턴 계약 지적과 페라리 시즌 성적<span class="smeta">PlanetF1 · 2026.12.19</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F12%2F04141605%2FLewis-Hamilton-F1-Abu-Dhabi-GP-2.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>랄프 슈마허 “형 미하엘 계약엔 ‘1번 드라이버’ 조항이 있었다, 해밀턴엔 왜 없나” — 해밀턴 “한 번도 요구한 적 없다”</h3>
+          <p class="orig">Lewis Hamilton Ferrari contract missing key Michael Schumacher element, says Ralf</p>
+          <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.19</span></div>
+          <p class="sum">랄프 슈마허(Ralf Schumacher)는 해밀턴의 페라리 계약에 ‘1번 드라이버’ 조항이 있었다면 르클레르와의 충돌은 없었을 것이라고 주장했습니다. 그의 기억으로는 형 미하엘의 페라리 계약에 그런 조항이 있었다는 것입니다. 해밀턴은 최근 “1번이 되겠다고 요구한 적은 한 번도 없다”고 밝혔습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>해밀턴은 올해 페라리 첫 폴(멕시코)과 첫 우승(바르셀로나)을 거두며 르클레르보다 21점 앞서 시즌을 마쳤고, 두 사람은 페라리를 컨스트럭터 2위로 이끌었습니다. 하지만 몬차·멕시코시티·라스베이거스에서 서로 부딪혔고, 바쇠르는 라스베이거스 뒤 두 사람을 “관리할 수 없다”고 했습니다.</p>
+              <p>랄프는 스카이 독일·RTL 인터뷰에서 “7회 챔피언 해밀턴을 무슨 일을 했다고 집에 보낼 수는 없다. 그러려면 정말 큰일을 저질러야 한다”며 “실력이 비슷한 드라이버 둘이 있으니 이제 정신 차리고 모두 같은 방향으로 가게 해야 한다. 분명한 건 누구도 상대보다 크게 낫지 않다는 것”이라고 말했습니다.</p>
+              <p>그는 “형 시절은 완전히 달랐다. 미하엘은 옆에 있던 어떤 팀 동료보다 훨씬 뛰어났고, 그래서 확실한 1번이었다. 내 기억이 맞다면 계약서에도 그렇게 적혀 있었다”고 했습니다.</p>
+              <p>랄프는 “해밀턴 계약에 왜 그런 게 없는지 설명할 수가 없다. 있었다면 이런 논쟁 자체가 없었을 것”이라며 “어쩌면 해밀턴이 메르세데스를 완전히 자기 뜻으로 떠난 게 아니고, 페라리에 자리를 찾은 것을 다행으로 여겼다는 뜻일 수도 있다”고 덧붙였습니다.</p>
+              <p>해밀턴은 시즌 중 팀의 지원을 요청한 적은 있지만 1번 대우를 원한 건 아니라고 했습니다. “한 번도 1번이 되겠다고 요구한 적이 없다. 한때 내가 40점 넘게 앞섰고, 키미와 싸우던 건 나였다. 오랫동안 2위였으니 키미를 이기려면 지원이 필요했다. 예를 들어 잔드보르트처럼 지원이 있었다면 키미를 이길 수 있었던 순간이 있었다.”</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.planetf1.com/news/lewis-hamilton-ferrari-contract-michael-schumacher-number-one-ralf-schumacher" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 안토넬리 영상 논란에 대한 볼프의 입장<span class="smeta">PlanetF1 · 2026.12.19</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://images.ps-aws.com/c?url=https%3A%2F%2Fd3cm515ijfiu6w.cloudfront.net%2Fwp-content%2Fuploads%2F2026%2F12%2F18122231%2Fkimi-antonelli-mercedes-pit-wall-look-planetf1.jpg" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>볼프 “안토넬리 영상에 정치적 의도는 없었다” — 멜로니 총리 행사 영상에 쏟아진 악플은 “터무니없다”</h3>
+          <p class="orig">Toto Wolff hits out at 'absurd' abuse in 'harsh reminder' for Kimi Antonelli</p>
+          <div class="meta"><span class="src">PlanetF1</span><span>·</span><span>2026.12.19</span></div>
+          <p class="sum">메르세데스 대표 토토 볼프(Toto Wolff)는 키미 안토넬리가 이탈리아 조르자 멜로니(Giorgia Meloni) 총리가 참석한 행사에 보낸 영상 메시지에 정치적 의미가 없었다고 강하게 해명했습니다. 영상은 집권당이 이끄는 우파 축제 ‘아트레유(Atreju)’에서 상영됐고, 총리와 당 계정이 공유하면서 일부 팬의 반발과 악플이 이어졌습니다. 볼프는 이번 일이 안토넬리가 얼마나 유명해졌는지 보여 주는 “쓰라린 경고”라고 했습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>영상에서 안토넬리는 정치 이야기를 하지 않았습니다. 젊은이들에게 “절대 포기하지 말고, 늘 믿어라. 특히 길이 길고 힘들어 보일 때”라고 말했을 뿐입니다. 그러나 행사 성격 때문에 총리와 정치 성향이 다른 팬들 사이에서 반발이 일었습니다.</p>
+              <p>볼프는 이탈리아 일간지 가제타 델로 스포르트에 “전혀 아니다. 그는 레이서이고 스포츠맨이며 올바른 가치를 가진 젊은 선수다. 정치에는 관여하지 않는다”고 말했습니다.</p>
+              <p>그는 “젊은이들에게 보낸 메시지였고, 우파도 좌파도 겨냥하지 않았다. 젊은이들과 총리로서의 멜로니 총리에게 보내는 인사였다”며 “월요일에 키미와 함께 총리를 공식 방문하는데, 물론 정치적 입장을 밝히려는 뜻은 없다”고 설명했습니다.</p>
+              <p>볼프는 “이번 일은 키미와 주변 모두에게 쓰라린 경고다. 지난 몇 달 사이 너무 유명해져서 그가 하는 말과 행동이 모두 검증받는다. 요즘은 그게 모욕과 온라인 악플로 이어진다”며 “그저 달리고 최선을 다해 이기고 싶은, 이렇게 차분하고 긍정적인 친구에게 그러는 건 터무니없다”고 했습니다.</p>
+              <p>안토넬리는 올해 네 경기를 남기고 첫 드라이버 타이틀을 확정해 F1 역사상 가장 어린 챔피언이 됐습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.planetf1.com/news/toto-wolff-absurd-abuse-kimi-antonelli-video" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 윌리엄스 볼스 대표의 시즌 회고<span class="smeta">RacingNews365 · 2026.12.19</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://cdn.racingnews365.com/2026/Vowles.jpg?v=1797676379&amp;width=1200&amp;height=630&amp;quality=75&amp;crop=5238%2C2750%2C0%2C371" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>볼스 “커리어 최악의 시즌, 그래도 가장 보람 있었다” — 무게 보고서가 끊긴 날이 진짜 나쁜 소식이었다</h3>
+          <p class="orig">Exclusive: Williams reveal scale of F1 team concerns after huge backward step</p>
+          <div class="meta"><span class="src">RacingNews365</span><span>·</span><span>2026.12.19</span></div>
+          <p class="sum">윌리엄스 대표 제임스 볼스(James Vowles)는 2026년이 25년 F1 경력에서 가장 힘든 시즌이었다고 말했습니다. 2025년 컨스트럭터 5위로 8년 만의 최고 성적을 냈던 팀은 올해 16점, 9위로 물러섰습니다. 볼스는 2025년 10월부터 이상 신호가 있었고, 차 무게를 추적하던 보고서가 크리스마스 직전 끊긴 것이 진짜 나쁜 소식이었다고 털어놨습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>윌리엄스는 2026년 규정 변경을 강팀과의 격차를 좁힐 기회로 봤지만, 오히려 뒤로 물러섰습니다. 시즌 내내 점수권에 들기 어려웠고, 바르셀로나 프리시즌 셰이크다운에 유일하게 불참한 팀이었습니다.</p>
+              <p>볼스는 RacingNews365에 “커리어에서 가장 힘든 시즌이었지만 이상하게도 가장 보람 있다. 나와 팀이 배운 양이 엄청나다. 트랙 결과로는 안 보이겠지만 안쪽은 다른 팀이 됐다. 그렇게 힘든 겨울이 없었다면 여기까지 오지 못했을 것”이라고 말했습니다.</p>
+              <p>문제는 일찍부터 있었습니다. 볼스는 “10월 초쯤 웅성거림이 있었다. 그런데 100명에게 물어봐야 상황을 알 수 있다는 것 자체가 데이터와 정보가 어디 있었는지를 보여 준다. 사람에게 듣는 순간 전달 과정에서 뜻이 흐려진다”고 했습니다.</p>
+              <p>그는 “서면 보고서 중에 내년 차 무게를 추적하는 것이 있었다. 11월쯤엔 4kg 정도 무겁다고 나왔고, 몇 주마다 조금씩 늘더니 보고서가 멈췄다. 사업을 해 본 사람은 안다. 보고서가 멈추면 그게 진짜 나쁜 소식이다. 크리스마스 직전 일이었고 그 뒤로 다시 나오지 않았다”고 털어놨습니다. 윌리엄스 차는 시즌 초 크게 무거웠고, 1년 내내 이를 줄이려 애썼습니다.</p>
+              <p>볼스는 “1월 말에야 얼마나 아플지 분명해졌다. 그때 물었어도 실제로 겪은 고통에는 한참 못 미쳤을 것이다. 문제가 문제를 낳으며 눈덩이처럼 커졌고, 올해 대부분을 그걸 처리하는 데 썼다”고 했습니다.</p>
+              <p>그는 “지금 아는 걸 그때 알았다면 더 잘했겠지만 그래도 어려웠을 것”이라며 “모든 문제에 근본 원인 분석을 했고 바꿨다. 사람보다는 절차와 구조의 문제였다. 빠른 차가 나올지 알려고 100명을 찾아다녀야 하는 일은 다시는 없게 하겠다”고 말했습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://racingnews365.com/exclusive-williams-reveal-scale-of-f1-team-concerns-after-huge-backward-step" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+  </section>
+
+  <!-- ============================ ⚖️ FIA/거버넌스 ============================ -->
+  <section id="fia" data-cat="fia">
+    <div class="sec-head"><h2>⚖️ FIA/거버넌스</h2><span class="count">1건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://sportsbase.io/images/gpfans/copy_1200x800/11c2e388706be981016fee32053c89c3b5d49b22.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>랄프 슈마허의 ‘팀 12’ 제안 — 모든 팀이 돈과 옛 차를 내서 F2 챔피언에게 자리를 보장하자</h3>
+        <p class="orig">12th F1 team: Ralf Schumacher proposes radical idea to fix major dilemma facing the sport</p>
+        <div class="meta"><span class="src">GPFans</span><span>·</span><span>2026.12.20</span></div>
+        <p class="sum">랄프 슈마허가 F1의 12번째 팀으로 기존 팀들이 함께 돈을 내는 ‘공동 주니어 팀’을 만들자고 제안했습니다. 두 F2 드라이버가 겨뤄 나은 쪽만 최대 2년 남는 방식으로, 해마다 F2 챔피언에게 적어도 한 자리를 보장하자는 것입니다. 최근 F2 챔피언 알렉스 던(Alex Dunne)이 F1 대신 인디카로 가면서 나온 이야기입니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>최근 다섯 명의 F2 챔피언 가운데 F1 정식 시트를 얻은 사람은 가브리에우 보르툴레투(Gabriel Bortoleto) 한 명뿐입니다. 그 전 다섯 명은 모두 어떤 식으로든 F1에 올라갔습니다. 올해 챔피언 던은 2027년 데일 코인 레이싱(Dale Coyne Racing)에서 인디카를 뜁니다.</p>
+            <p>랄프는 독일 일간지 빌트(Bild)에 “레이싱 팀이 하나 더 필요하다. ‘팀 12’라고 부르자. F1이 자기 주니어 팀을 가져야 한다는 게 지금 상황에서 내린 논리적 결론”이라며 “모든 팀이 수입에 비례해 공동 기금에 돈을 내고, 각 팀이 1년 된 옛 차를 하나씩 제공한다”고 말했습니다.</p>
+            <p>운영 방식도 내놨습니다. “이 팀에서 F2 드라이버 두 명이 맞붙는다. 나은 쪽이 남고, 최대 2년까지다. 진 쪽은 자리를 비운다. 그러면 해마다 F2 챔피언에게 적어도 한 자리는 열린다. 젊은 드라이버는 실력을 보여 주고, 다른 팀은 그중 한 명을 데려갈지 정하면 된다.”</p>
+            <p>그는 이 팀이 정비사·엔지니어, 그리고 여성 드라이버가 처음 기회를 얻는 곳이 될 수도 있다고 했습니다. 이어 “카트부터 1,000만~1,500만 유로를 쏟으면 결국 F1에 갈 수 있다는 약속을 곧 아무도 믿지 않게 될 것이다. F3와 F2에서 이기면 F1 기회를 받아야 한다. 지금은 그렇지 않다”고 강조했습니다.</p>
+            <p>GPFans는 최근 다섯 시즌 동안 F2 출신 11명이 F1 정식 시트를 얻었지만 그중 F2 챔피언은 3명뿐이었다고 짚었습니다. 1등보다는 F1 팀 육성 프로그램 소속 드라이버가 올라가는 경우가 많다는 것입니다. 한편 FIA 회장 모하메드 벤 술라옘(Mohammed Ben Sulayem)은 12번째 팀이 생긴다면 중국 팀이어야 한다는 뜻을 이미 밝힌 바 있습니다(12월 16일 브리핑, PlanetF1 12월 19일 재보도).</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.gpfans.com/en/f1-news/1094465/12th-f1-team-ralf-schumacher-proposes-radical-idea-fix-major-dilemma-f2-champions" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- ============================ 📰 기타 ============================ -->
+  <section id="etc" data-cat="etc">
+    <div class="sec-head"><h2>📰 기타</h2><span class="count">4건</span></div>
+
+    <article class="art">
+      <div class="thumb"><img src="https://cdn-1.motorsport.com/images/amp/24Qe79AY/s6/ayrton-senna-mclaren-a10884054-b708-2.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>브런들이 꼽은 역대 최고는 세나 — “그립이 어디 있는지 코너에 들어가기 전에 알았다, 슈마허는 머리로 달렸다”</h3>
+        <p class="orig">Why Martin Brundle names Ayrton Senna as greatest F1 driver</p>
+        <div class="meta"><span class="src">Motorsport.com</span><span>·</span><span>2026.12.20</span></div>
+        <p class="sum">스카이 스포츠 해설자 마틴 브런들(Martin Brundle)이 영국 버진 라디오 ‘크리스 에번스 브렉퍼스트 쇼’에서 아일톤 세나(Ayrton Senna)를 역대 최고 드라이버로 꼽았습니다. 11년 가까이 맞붙어 본 드라이버 가운데 “타고난 재능이 가장 컸다”는 이유입니다. 그는 세나는 마음으로, 미하엘 슈마허는 머리로 달렸다고 비교했습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>브런들은 재키 스튜어트(Jackie Stewart)와 스털링 모스(Stirling Moss)가 후안 마누엘 판지오(Juan Manuel Fangio)를 최고로 꼽았고 그 생각은 존중받아야 한다고 했습니다. 그러면서 “자기 시대를 떠올리게 된다. 좀 이기적일지 모르지만 가장 잘 아는 시대니까. 내게는 아일톤이다. 내가 맞붙은 누구보다 타고난 재능이 컸다”고 말했습니다.</p>
+            <p>두 사람은 1983년 영국 F3 타이틀을 두고 맞붙은 것이 시작이었고, 세나가 최종전에서 우승을 확정했습니다. 브런들은 “그는 코너에 들어가기 전과 도는 동안 그립이 어디 있는지 알았다. 우리는 코너를 돌고 나서, 생각해 볼 여유가 생겨야 알았다”고 설명했습니다.</p>
+            <p>진행자가 세나가 로퍼를 신고 혼다 NSX를 시험 주행하던 유명한 영상을 꺼내자 브런들은 “말도 안 된다”고 했습니다. 이어 1992년 베네통에서 팀 동료였던 슈마허와 비교했습니다. “세나는 마음으로 달렸고, 미하엘은 머리로 달렸다. 미하엘이 더 만능형이었다.”</p>
+            <p>브런들은 “아일톤은 언제나 온 세상이 자기에게 맞선다고 믿었다. 그게 그를 움직인 힘의 일부였다”며 “영국 F3에서 맞붙을 때는 영국 체계가 자기에게 불리하다고 생각했고, F1에서는 상대가 프랑스인 알랭 프로스트(Alain Prost)라 FIA가 자기에게 맞선다고 생각했다. 그는 감정으로 움직였고, 미하엘은 머리로 움직였다”고 말했습니다.</p>
+            <p>세나는 1994년 사고로 세상을 떠나기 전까지 세 번 챔피언에 올랐고, 슈마허는 일곱 번 챔피언이 됐습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.motorsport.com/f1/news/why-martin-brundle-names-ayrton-senna-as-greatest-f1-driver/10884054/" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <article class="art">
+      <div class="thumb"><img src="https://sportsbase.io/images/gpfans/copy_1200x800/0eac9c975cf443a17ad6fd34af9a9f4591128df1.jpg" alt="" loading="lazy"></div>
+      <div class="art-body">
+        <h3>F1이 뽑은 2026년 ‘베스트 드레서’ 12명 — 해밀턴은 로에베 후드 재킷, 보타스는 카우보이모자</h3>
+        <p class="orig">F1 named its best-dressed drivers of 2026 - Lewis Hamilton and Max Verstappen made the list</p>
+        <div class="meta"><span class="src">GPFans</span><span>·</span><span>2026.12.20</span></div>
+        <p class="sum">경기가 없는 연말, F1 공식 인스타그램이 2026년 패독에서 가장 멋졌던 옷차림을 골라 올렸습니다. 드라이버 12명이 뽑혔고 루이스 해밀턴과 막스 페르스타펜도 들어갔습니다. 기사는 패션 브랜드와 F1의 협업이 빠르게 늘고 있다고 덧붙였습니다.</p>
+        <details class="more">
+          <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+          <div class="detail-body">
+            <p>해밀턴은 예상대로 맨 앞에 섰습니다. 크림색 오버사이즈 후드 재킷(로에베·Loewe)에 더블 버튼, 굵은 흰색 끈, 고무 밴드 소매가 달린 옷이었고, 반짝이는 검은 선글라스와 작은 다이아몬드 꽃 귀걸이를 맞췄습니다.</p>
+            <p>페르스타펜은 훨씬 평범했습니다. 회색 누빔 봄버 재킷 안에 흰 티셔츠, 파란 청바지를 입고, 고무 밑창 흰 운동화와 사각 시계, 파란 배낭으로 마무리했습니다.</p>
+            <p>그 밖에 페르난도 알론소는 깔끔한 검정 정장, 발테리 보타스(Valtteri Bottas)는 카우보이모자로 미국풍을 냈고, 아르비드 린드블라드는 넉넉한 캐주얼 정장 차림으로 뽑혔습니다.</p>
+            <p>명품 브랜드도 F1이 주는 세계적 무대를 알아봤습니다. F1은 2025년 루이뷔통 등이 속한 LVMH와 10년 파트너십을 시작했고, 2027년에는 구찌(Gucci)가 알핀의 타이틀 스폰서가 돼 팀 이름이 ‘구찌 알핀 레이싱’이 됩니다. 메르세데스와 레드불은 아디다스와, 캐딜락은 타미 힐피거와 손잡고 있습니다.</p>
+          </div>
+        </details>
+        <a class="go" href="https://www.gpfans.com/en/f1-news/1094467/f1-named-best-dressed-drivers-2026-lewis-hamilton-max-verstappen-featured" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+      </div>
+    </article>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 이탈리아 기자가 돌아본 안토넬리의 시즌<span class="smeta">Formula1.com · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://media.formula1.com/image/upload/c_lfill,w_2048/q_auto/v1740000001/fom-website/2026/Miscellaneous/GettyImages-2303040947-1.webp" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>눈물의 신인에서 최연소 챔피언으로 — 이탈리아 기자 친케로가 본 안토넬리, 그리고 이탈리아가 받은 선물</h3>
+          <p class="orig">What Antonelli’s breakthrough F1 title win means to Italy</p>
+          <div class="meta"><span class="src">Formula1.com</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">키미 안토넬리는 2026년 20세에 F1 역사상 가장 어린 챔피언이 됐고, 이탈리아인으로는 세 번째 챔피언입니다. 폴 7회, 10승, 포디움 18회로 2위 막스 페르스타펜에게 100점 넘게 앞섰습니다. F1 공식 사이트가 카트 시절부터 그를 지켜본 이탈리아 기자 로베르토 친케로(Roberto Chinchero)와 그 여정을 돌아봤습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>친케로는 2024년 4월 레드불링에서 열린 안토넬리의 첫 F1 비공개 테스트를 몰래 지켜봤습니다. 토토 볼프와 브래들리 로드가 “아무것도 쓰지 말고 누구에게도 말하지 말라”는 조건으로 허락했다고 합니다. “도착하니 눈이 왔다. 첫날 오후엔 아버지 차로 눈 덮인 트랙을 돌며 장난을 쳤다. 학생 같았다.”</p>
+              <p>“F1 차에 탈 때 손이 조금 떨렸다. 비 속에서 풀 웨트 타이어로 나간 첫 주행이었다.” 메르세데스 시뮬레이션 책임자 리카르도 무스코니(Riccardo Musconi)는 몇 해 전 같은 트랙의 보타스 빗길 데이터와 비교하며 “젖은 노면에서 좋은 라인을 어떻게 아느냐”고 놀랐습니다. 친케로는 “차에서 내리자 엔지니어 대여섯 명이 둘러싸고 질문을 쏟아냈는데, 열일곱 살이 마치 오래 해 온 사람 같았다”고 기억했습니다.</p>
+              <p>2025년 신인 시즌은 순탄치 않았습니다. 벨기에 GP에서는 속도가 안 나와 방송 인터뷰 구역에서 눈물을 흘렸고, 몬차에서는 볼프에게 “기대 이하”라는 말을 들었습니다. 친케로는 “알핀이나 윌리엄스로 보낸다는 소문까지 돌아 무너져 있었다. 새 차, 새 환경, 강한 팀 동료, 불확실한 미래. 어린 친구에게는 너무 많았다”며 “재계약이 발표되고 한두 경기 뒤 완전히 다른 사람이 됐다”고 했습니다.</p>
+              <p>겨울 동안 안토넬리는 1월 첫 주부터 공장에서 살다시피 했습니다. 부기술감독 시모네 레스타(Simone Resta)와 저녁을 먹으며 “올해는 챔피언십을 노리겠다”고 말했는데, 당시 그는 그랑프리 우승이 한 번도 없었습니다. 친케로는 “새 규정으로 모두가 0에서 출발한 큰 기회였고, 그는 그걸 아주 잘 썼다”고 평가했습니다.</p>
+              <p>친케로는 멜버른 개막전 전날 저녁 “첫 두 경기 중 하나는 이겨라, 일본은 내가 못 가니까. 이기면 내 영웅 짐 클라크처럼 세리머니를 하라”고 내기를 걸었습니다. 안토넬리는 2라운드 중국에서 이탈리아의 2009년 이후 첫 폴, 2006년(잔카를로 피지켈라) 이후 첫 우승을 거두며 약속을 지켰습니다.</p>
+              <p>그는 모나코 우승을 챔피언 가능성을 확신한 순간으로, 19번 그리드에서 출발해 이긴 몬차를 마지막 장으로 꼽았습니다. “포디움 아래 페라리 옷을 입은 사람들이 ‘키미, 키미’를 외쳤다.” 안토넬리는 주세페 파리나(1950년), 알베르토 아스카리(1952·1953년)에 이어 이탈리아의 세 번째 챔피언이 됐습니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.formula1.com/en/latest/article/how-antonelli-turned-rookie-tears-into-an-f1-world-title-and-what-his-success-means-to-italy.aOqbneq3JQei9dTG7xXDH" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+    <details class="spoiler">
+      <summary><span class="lock">🔒</span><span class="label"><span class="tag">스포일러</span> 2027년 그리드 드라이버들의 레이스 번호 이야기<span class="smeta">Formula1.com · 2026.12.20</span></span><span class="hint"></span></summary>
+      <article class="art">
+        <div class="thumb"><img src="https://media.formula1.com/image/upload/c_lfill,w_2048/q_auto/v1740000001/fom-website/2026/Miscellaneous/RussellAbuDhabiPostSeason.webp" alt="" loading="lazy"></div>
+        <div class="art-body">
+          <h3>안토넬리는 1번 대신 12번을 지킨다 — “1번은 달 때마다 일이 안 풀렸다”, 22명 드라이버의 번호 사연</h3>
+          <p class="orig">Why each F1 driver chose their racing number</p>
+          <div class="meta"><span class="src">Formula1.com</span><span>·</span><span>2026.12.20</span></div>
+          <p class="sum">F1 공식 사이트가 2027년 그리드 드라이버 22명이 왜 지금의 번호를 골랐는지 정리했습니다. 새 챔피언 키미 안토넬리는 챔피언만 쓸 수 있는 1번을 마다하고 아일톤 세나가 첫 타이틀 때 단 12번을 계속 쓰겠다고 했습니다. 해밀턴의 44번, 러셀의 63번, 피아스트리의 81번에도 저마다 사연이 있습니다.</p>
+          <details class="more">
+            <summary><span class="caret">▶</span> 상세 번역 보기</summary>
+            <div class="detail-body">
+              <p>2014년부터 드라이버는 경력 내내 쓸 번호를 직접 고를 수 있습니다. 1번은 직전 챔피언만 쓸 수 있고, 나머지는 2~99번 가운데 고르되 쥘 비앙키(Jules Bianchi)를 기려 영구 결번된 17번은 쓸 수 없습니다. 최근 두 시즌 안에 그리드에서 쓰인 번호도 고를 수 없습니다.</p>
+              <p>안토넬리는 “12번을 지키겠다. 내게 아주 특별한 번호이고, 겸손하게 땅에 발을 붙이고 다시 새로 시작하는 방법”이라며 “솔직히 미신을 많이 믿는다. 1번은 달 때마다 일이 정말 안 풀렸다”고 말했습니다. 세나가 1988년 맥라렌에서 첫 타이틀을 딸 때 번호가 12번이었습니다.</p>
+              <p>조지 러셀의 63번은 형 벤지(Benjy)가 카트 시절 배정받은 번호로, 그 뒤 가족 번호가 됐습니다. 해밀턴의 44번은 여덟 살 때 신문 광고를 보고 산 낡은 중고 카트에서 시작됐습니다. 아버지가 번호를 몰라 자기 차 번호판의 ‘F44’를 땄고, 해밀턴은 번호 자유 선택이 생기자 “모든 게 시작된 번호로 돌아갔다”고 했습니다. 30년 넘게 차고에 있던 그의 페라리 F40 엔진에도 같은 번호가 찍혀 있었습니다.</p>
+              <p>샤를 르클레르는 7번을 원했지만 키미 라이코넨(Kimi Räikkönen)이, 10번은 피에르 가슬리가 쓰고 있어 1+6=7인 16번을 택했습니다. 페르스타펜은 2021년 챔피언 뒤 1번을 달았고, 원래 3번을 원했지만 대니얼 리카도(Daniel Ricciardo) 때문에 3을 두 번 쓴 33번을 썼습니다. 2025년 노리스에게 타이틀을 내준 뒤 2026년부터는 3번을 씁니다.</p>
+              <p>노리스는 2026년 내내 1번을 달았지만 안토넬리에게 타이틀이 넘어가 예전 4번으로 돌아갈 가능성이 큽니다. 원래 11번과 31번을 원했지만 이미 쓰이고 있었고, 4번이 로고에 잘 맞았다고 합니다. 이자크 하자르(Isack Hadjar)의 6번은 처음 산 카트의 번호이고, 피아스트리의 81번은 카트 가게에 숫자 1 스티커밖에 없어 11번을 쓰다가 대회에서 겹치자 앞의 1을 8로 바꾼 것입니다.</p>
+              <p>리엄 로슨의 30번은 여덟 살 때 자신을 돌봐 준 카트 멘토의 번호입니다. 아르비드 린드블라드의 41번은 레드불 관계자가 이름에서 따 41·45·51을 제안했고, 그중 가장 멋져 보이고 다른 종목에서 잘 쓰이지 않는 번호라 골랐다고 합니다. 가슬리의 10번은 2013년 유로컵 포뮬러 르노 우승 때 번호입니다.</p>
+            </div>
+          </details>
+          <a class="go" href="https://www.formula1.com/en/latest/article/why-each-f1-driver-chose-their-racing-number.7msNT4IyCBFVPHE8VnTRj2" target="_blank" rel="noopener">원문 보기 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+        </div>
+      </article>
+    </details>
+
+  </section>
+
+  <section id="glossary" data-cat="glossary">
+    <div class="sec-head"><h2>📖 오늘의 용어</h2><span class="count">16개</span></div>
+    <dl class="glossary">
+      <div class="term"><dt>공기역학 시험 제한 <span>(ATR, Aerodynamic Testing Restrictions)</span></dt><dd>팀이 윈드터널과 CFD(컴퓨터 공기 흐름 계산)를 쓸 수 있는 양을 순위에 따라 다르게 정하는 FIA 규정입니다. 잘한 팀일수록 덜 씁니다.</dd></div>
+      <div class="term"><dt>윈드터널 <span>(Wind tunnel)</span></dt><dd>차 모형에 바람을 불어 공기 흐름과 다운포스를 재는 시설입니다. F1 팀의 공기역학 개발 핵심 도구입니다.</dd></div>
+      <div class="term"><dt>비용 상한 <span>(Cost cap)</span></dt><dd>한 팀이 1년에 쓸 수 있는 돈의 한도입니다. 어기면 벌금이나 개발 시간 삭감 같은 벌칙을 받습니다.</dd></div>
+      <div class="term"><dt>컨스트럭터 순위 <span>(Constructors' Championship)</span></dt><dd>드라이버가 아니라 팀(차를 만드는 회사)끼리 점수를 겨루는 순위입니다. 두 드라이버 점수를 합칩니다.</dd></div>
+      <div class="term"><dt>MGU-K <span>(Motor Generator Unit – Kinetic)</span></dt><dd>감속할 때 생기는 에너지를 전기로 바꿔 모았다가, 가속할 때 다시 힘으로 쓰는 장치입니다.</dd></div>
+      <div class="term"><dt>T-트레이 <span>(T-tray)</span></dt><dd>차 바닥 앞쪽, 운전석 아래에 있는 판입니다. 바닥 아래 공기 흐름을 다듬어 다운포스에 영향을 줍니다.</dd></div>
+      <div class="term"><dt>그레이닝 <span>(Graining)</span></dt><dd>타이어 표면 고무가 잘게 뜯기듯 일어나 그립이 떨어지는 현상입니다. 피트 스톱 시점을 정하는 데 중요합니다.</dd></div>
+      <div class="term"><dt>팀 오더 <span>(Team orders)</span></dt><dd>팀이 무전으로 드라이버에게 순서를 바꾸거나 싸우지 말라고 지시하는 것입니다.</dd></div>
+      <div class="term"><dt>1번 드라이버 <span>(Number one driver)</span></dt><dd>팀이 공식적으로 우선 지원하는 드라이버입니다. 전략·부품에서 먼저 혜택을 받고, 동료는 그를 돕습니다.</dd></div>
+      <div class="term"><dt>코르세 클리엔티 <span>(Corse Clienti)</span></dt><dd>페라리가 고객에게 경주차를 팔고 트랙 주행과 대회 운영을 도와주는 부서입니다.</dd></div>
+      <div class="term"><dt>WEC <span>(World Endurance Championship)</span></dt><dd>르망 24시간 등이 포함된 FIA 세계 내구 선수권입니다. 여러 드라이버가 한 차를 번갈아 몹니다.</dd></div>
+      <div class="term"><dt>IMSA · GTD 프로 <span>(IMSA · GTD Pro)</span></dt><dd>IMSA는 데이토나 24시를 여는 미국 스포츠카 대회입니다. GTD 프로는 시판차를 바탕으로 한 GT3 차로 프로 드라이버가 겨루는 클래스입니다.</dd></div>
+      <div class="term"><dt>데이토나 24시 <span>(24 Hours of Daytona)</span></dt><dd>매년 1월 미국 플로리다 데이토나에서 24시간 동안 달리는 내구 레이스입니다.</dd></div>
+      <div class="term"><dt>F2 <span>(Formula 2)</span></dt><dd>F1 바로 아래 단계의 육성 대회입니다. 여기서 잘하면 F1 슈퍼 라이선스 점수를 많이 받습니다.</dd></div>
+      <div class="term"><dt>주니어 팀 <span>(Junior team)</span></dt><dd>젊은 드라이버를 키우려고 운영하는 팀이나 프로그램입니다. 레드불의 레이싱 불스가 대표적입니다.</dd></div>
+      <div class="term"><dt>G(중력가속도) <span>(G-force)</span></dt><dd>몸에 걸리는 힘을 지구 중력의 몇 배인지로 나타낸 값입니다. 9G면 몸무게의 아홉 배 힘을 받습니다.</dd></div>
+    </dl>
+  </section>
+  <footer>
+    <span class="brand">Claude</span>가 번역·정리한 F1 뉴스 · 2026.12.21<br>
+    원문 저작권은 각 매체에 있으며, 핵심 요약만 제공합니다.
+  </footer>
+
+
+</div>
+<script>
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-cat]'));
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var cat = chip.dataset.cat;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+      sections.forEach(function (s) { s.classList.toggle('hidden', cat !== 'all' && s.dataset.cat !== cat); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+  var btn = document.getElementById('unlockAll');
+  var spoilers = Array.prototype.slice.call(document.querySelectorAll('details.spoiler'));
+  function render(open) { btn.setAttribute('aria-pressed', String(open)); btn.textContent = open ? '🔒 스포일러 모두 접기' : '🔓 스포일러 모두 펼치기'; }
+  btn.addEventListener('click', function () { var open = btn.getAttribute('aria-pressed') !== 'true'; spoilers.forEach(function (d) { d.open = open; }); render(open); });
+  spoilers.forEach(function (d) { d.addEventListener('toggle', function () { render(spoilers.every(function (x) { return x.open; })); }); });
+  render(false);
+})();
+</script>
+
+</body>
+</html>
