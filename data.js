@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-23", file: "briefings/f1-news-2026-12-23.html", count: 22, spoilers: 7,
+      headline: "페라리 엘칸 회장, 호너와 다시 대화 보도 — 리볼라 만남은 전화로, 결정은 1월 중순 · 알핀, 2027년 ‘구찌 레이싱 알핀’으로 새 출발 — 2월 17일 밀라노 공개 · 중국 지리, FIA와 12번째 팀 논의 — 로터스 복귀 가능성" },
     { date: "2026-12-22", file: "briefings/f1-news-2026-12-22.html", count: 24, spoilers: 11,
       headline: "애스턴 마틴 코웰 연말 퇴사 — 혼다 출신 데이비드 조지가 엔진 연결 맡는다 · 중국 BYD, 2030년 F1 진출 위해 레이싱 불스 인수·윌리엄스 제휴 검토 보도 · 2027년 새 차 이름 총정리, 윌리엄스는 50주년 맞아 FW50" },
     { date: "2026-12-21", file: "briefings/f1-news-2026-12-21.html", count: 23, spoilers: 14,
