@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-24",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-24", file: "briefings/f1-news-2026-12-24.html", count: 29, spoilers: 17,
+      headline: "슈타이너 “호너가 페라리에 가도 행복하지 않을 것” · 2027년 엔진 공급 지도 — 11팀 모두 그대로, 2030년 ‘제조사당 2팀’ 제한이 변수 · 브랜즈 해치 포뮬러 E 개조, 영국 환경청이 반대" },
     { date: "2026-12-23", file: "briefings/f1-news-2026-12-23.html", count: 22, spoilers: 7,
       headline: "페라리 엘칸 회장, 호너와 다시 대화 보도 — 리볼라 만남은 전화로, 결정은 1월 중순 · 알핀, 2027년 ‘구찌 레이싱 알핀’으로 새 출발 — 2월 17일 밀라노 공개 · 중국 지리, FIA와 12번째 팀 논의 — 로터스 복귀 가능성" },
     { date: "2026-12-22", file: "briefings/f1-news-2026-12-22.html", count: 24, spoilers: 11,
