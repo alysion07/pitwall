@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-25",
+    updatedAt: "2026-12-26",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-26", file: "briefings/f1-news-2026-12-26.html", count: 27, spoilers: 17,
+      headline: "페르스타펜 “패덕이 동물원에 가까워졌다” · 알론소, 인디 500 재도전 가능성 열어 둬 · 맨셀 “드라이버에게 힘을 주고 실력을 보이게 하라”" },
     { date: "2026-12-25", file: "briefings/f1-news-2026-12-25.html", count: 29, spoilers: 19,
       headline: "호너, 팀 지분 없이도 페라리로 갈 뜻 있다는 보도 — 빌뇌브는 “가혹한 자리” 경고 · 겨울 휴무 중 F1 팀이 해도 되는 일, 안 되는 일 · 해밀턴이 2030년 V8에 바라는 두 가지 — 좋은 소리와 끊기지 않는 힘" },
     { date: "2026-12-24", file: "briefings/f1-news-2026-12-24.html", count: 29, spoilers: 17,
