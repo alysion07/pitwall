@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-27",
+    updatedAt: "2026-12-28",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-28", file: "briefings/f1-news-2026-12-28.html", count: 28, spoilers: 20,
+      headline: "페라리 새 대표에 ‘내부 승진’ 카드, 부대표 담브로시오 부상 보도 · 슈타이너 “2030년 V8에 옛날 소리를 기대하지 마라” · 사토 다쿠마, 1월 도쿄에서 혼다의 첫 F1 우승차를 몬다" },
     { date: "2026-12-27", file: "briefings/f1-news-2026-12-27.html", count: 30, spoilers: 15,
       headline: "2027년 F1 달라지는 것 — 엔진 비율 58 대 42, 결승 290km, 스프린트 10번 · 알론소 “느려졌다고 느낄 때 그만둔다” · 캐딜락 브레이크가 한 해 내내 뜨거웠던 이유" },
     { date: "2026-12-26", file: "briefings/f1-news-2026-12-26.html", count: 27, spoilers: 17,
