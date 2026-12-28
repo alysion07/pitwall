@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-28",
+    updatedAt: "2026-12-29",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2026-12-29", file: "briefings/f1-news-2026-12-29.html", count: 29, spoilers: 12,
+      headline: "레드불, 기술 책임자 바셰·엔진 책임자 호지킨슨과 재계약 · BBC “페라리가 호너에게 접촉했다” — 쟁점은 돈이 아니라 권한 · 브래드 피트의 F1 영화 속편 제작 중, 2029년 목표" },
     { date: "2026-12-28", file: "briefings/f1-news-2026-12-28.html", count: 28, spoilers: 20,
       headline: "페라리 새 대표에 ‘내부 승진’ 카드, 부대표 담브로시오 부상 보도 · 슈타이너 “2030년 V8에 옛날 소리를 기대하지 마라” · 사토 다쿠마, 1월 도쿄에서 혼다의 첫 F1 우승차를 몬다" },
     { date: "2026-12-27", file: "briefings/f1-news-2026-12-27.html", count: 30, spoilers: 15,
