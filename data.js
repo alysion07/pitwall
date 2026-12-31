@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2027-01-01", file: "briefings/f1-news-2027-01-01.html", count: 30, spoilers: 13,
+      headline: "“호너가 오면 물러나겠다” 페라리 최고경영자가 맞섰다는 보도 · 포뮬러 E와 WEC의 F1 면허 점수, 오늘부터 같아진다 · 2026년 규정에서 잘못된 여덟 가지" },
     { date: "2026-12-31", file: "briefings/f1-news-2026-12-31.html", count: 30, spoilers: 13,
       headline: "FIA 회장 “중동에 안 오면 다른 드라이버에게 자격을 주겠다고 했다” · 노리스, 영국 신년 서훈에서 MBE 수훈 · 페라리 F1 팀 가치 100억 달러, 11팀 합계 594억 달러" },
     { date: "2026-12-30", file: "briefings/f1-news-2026-12-30.html", count: 27, spoilers: 14,
