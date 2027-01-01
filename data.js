@@ -6,13 +6,15 @@ window.F1DATA = {
 
   // 마지막 갱신 정보
   meta: {
-    updatedAt: "2027-01-01",
+    updatedAt: "2027-01-02",
     season: 2026,
     standingsAsOf: { round: 23, name: "아부다비 GP" }   // 순위표 기준 시점 (결과 노출 없음)
   },
 
   // 날짜별 브리핑 목록 — 최신이 위. 파일은 briefings/ 폴더에.
   briefings: [
+    { date: "2027-01-02", file: "briefings/f1-news-2027-01-02.html", count: 28, spoilers: 16,
+      headline: "FIA “2027년 규정, 시뮬레이터를 탄 드라이버들이 확실히 다르다고 한다” · 휘틀리, 새해 첫날 애스턴 마틴 대표로 첫 출근 · 페르스타펜 “이번이 F1 마지막 계약일 수 있다”" },
     { date: "2027-01-01", file: "briefings/f1-news-2027-01-01.html", count: 30, spoilers: 13,
       headline: "“호너가 오면 물러나겠다” 페라리 최고경영자가 맞섰다는 보도 · 포뮬러 E와 WEC의 F1 면허 점수, 오늘부터 같아진다 · 2026년 규정에서 잘못된 여덟 가지" },
     { date: "2026-12-31", file: "briefings/f1-news-2026-12-31.html", count: 30, spoilers: 13,
